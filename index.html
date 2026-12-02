@@ -47,10 +47,17 @@ header.mainhead{position:sticky;top:0;z-index:60;background:#131921;color:#fff;b
 .cartbtn{position:relative;background:rgba(255,180,0,.14);color:#fff;border:2px solid #ffb400;border-radius:9px;padding:9px 14px;font-weight:800;cursor:pointer;font-size:.95rem;transition:background .15s ease}
 .cartbtn:hover{background:rgba(255,180,0,.28)}
 .cartbtn .count{position:absolute;top:-8px;right:-6px;background:#f08804;color:#fff;border-radius:999px;min-width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:900;padding:0 5px;border:2px solid #131921}
-.subnav{background:#232f3e;color:#fff}
-.subnav .wrap{display:flex;gap:4px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
-.subnav a{color:#fff;text-decoration:none;font-weight:600;font-size:.88rem;padding:7px 10px;border-radius:5px}
-.subnav a:hover{outline:1px solid #fff}
+.menubtn{background:#232f3e;color:#fff;border:2px solid rgba(255,255,255,.55);border-radius:9px;padding:9px 18px;font-weight:800;cursor:pointer;font-size:.95rem;white-space:nowrap;transition:background .15s ease,border-color .15s ease}
+.menubtn:hover{background:#37475a}
+.menubtn[aria-expanded="true"]{background:#febd69;color:#131921;border-color:#febd69}
+.mainmenu{position:absolute;top:100%;right:0;left:0;background:#232f3e;color:#fff;box-shadow:0 18px 34px rgba(0,0,0,.4);z-index:70}
+.mainmenu[hidden]{display:none}
+.mainmenu .wrap{display:flex;flex-direction:column;padding-top:8px;padding-bottom:12px}
+.mainmenu a{color:#fff;text-decoration:none;font-weight:700;font-size:1rem;padding:12px 12px;border-radius:7px;border-bottom:1px solid rgba(255,255,255,.12)}
+.mainmenu a:last-child{border-bottom:0}
+.mainmenu a:hover,.mainmenu a:focus-visible{background:#37475a;outline:none}
+header.mainhead{position:sticky}
+@media(max-width:640px){.mainmenu a{font-size:1.05rem;padding:14px 12px}}
 .bottomnav{position:static;background:#fff;border-bottom:1px solid var(--line);display:none;grid-template-columns:repeat(4,1fr);padding:6px 4px}
 .bottomnav a{text-decoration:none;color:#111;text-align:center;font-size:.74rem;font-weight:700;padding:4px}
 .bottomnav a span{display:block;font-size:1.25rem;line-height:1}
@@ -510,8 +517,7 @@ footer .footmail:hover{background:rgba(255,255,255,.16);text-decoration:none}
 .cartbtn{white-space:nowrap;flex-shrink:0}
 .searchbar{min-width:0}
 .searchbar select{flex:none}
-.subnav a{white-space:nowrap}
-.subnav .wrap{row-gap:2px;align-items:center}
+.mainmenu a{white-space:nowrap}
 .hero h1{overflow-wrap:break-word}
 .qrcard .qdom,.hangtag .tdom{overflow-wrap:anywhere}
 @media(max-width:1080px){
@@ -545,14 +551,15 @@ footer .footmail:hover{background:rgba(255,255,255,.16);text-decoration:none}
       <a class="hlink hideM" href="#cuenta"><small>Devoluciones</small><b>y pedidos</b></a>
       <a class="hlink" href="#pedido"><small>Pedir</small><b>por internet</b></a>
       <button class="cartbtn" id="openCart" aria-label="Abrir carrito">🛒 Carrito<span class="count" id="cartCount" hidden>0</span></button>
+      <button class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="mainMenu">Menú</button>
     </div>
   </div>
-  <nav class="subnav"><div class="wrap">
-    <a href="#inicio">☰ Todo · Inicio</a><a href="#dtf">Camisas DTF</a><a href="#impresion3d">Impresión 3D</a><a href="#bordado">Bordado</a><a href="#pintura">Pintura y Limpieza</a><a href="#ofertas">Ofertas</a><a href="#pago">Pago</a><a href="#terminos">Términos</a><a href="#about">About Us</a><a href="mailto:K.R.MULTISERVICESPRO@gmail.com" aria-label="Escríbenos por correo">✉ Escríbenos</a>
+  <nav class="mainmenu" id="mainMenu" hidden aria-label="Menú principal"><div class="wrap">
+    <a href="#inicio">Inicio</a><a href="#dtf">Camisas DTF</a><a href="#impresion3d">Impresión 3D</a><a href="#bordado">Bordado</a><a href="#pintura">Pintura y Limpieza</a><a href="#ofertas">Ofertas</a><a href="#pago">Pago</a><a href="#terminos">Términos</a><a href="#about">About Us</a><a href="mailto:K.R.MULTISERVICESPRO@gmail.com" aria-label="Escríbenos por correo">✉ Escríbenos</a>
   </div></nav>
 </header>
 <nav class="bottomnav" aria-label="Navegación inferior">
-  <a href="#inicio"><span>⌂</span>Inicio</a><a href="#cuenta"><span>👤</span>Tú · Mi cuenta</a><a href="#cuenta" id="bottomCartLink"><span>🛒</span>Carrito y pedidos</a><a href="#dtf"><span>☰</span>Explorar</a>
+  <a href="#inicio"><span>⌂</span>Inicio</a><a href="#cuenta"><span>👤</span>Tú · Mi cuenta</a><a href="#cuenta" id="bottomCartLink"><span>🛒</span>Carrito y pedidos</a><a href="#dtf"><span>▦</span>Explorar</a>
 </nav>
 
 <div class="view active" id="view-home">
@@ -1207,6 +1214,22 @@ footer .footmail:hover{background:rgba(255,255,255,.16);text-decoration:none}
 <div class="toast" id="toast"></div>
 
 <script>
+/* Menú principal: escondido por defecto; se abre y se cierra con el botón "Menú" (arriba a la derecha). */
+(function(){
+  var btn = document.getElementById("menuBtn"), menu = document.getElementById("mainMenu");
+  if(!btn || !menu) return;
+  function close(){ menu.hidden = true; btn.setAttribute("aria-expanded","false"); }
+  function toggle(){
+    var open = menu.hidden;
+    menu.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  btn.addEventListener("click", function(e){ e.stopPropagation(); toggle(); });
+  menu.addEventListener("click", function(e){ if(e.target.closest("a")) close(); });
+  document.addEventListener("click", function(e){ if(!menu.hidden && !menu.contains(e.target) && e.target !== btn) close(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") close(); });
+})();
+
 /* Contacto del negocio: solo por correo, sin teléfono. */
 var BUSINESS_EMAIL = "K.R.MULTISERVICESPRO@gmail.com";
 /* Impuesto de ventas de Lehi, Utah y envío estándar (recoger en Utah County: $0). */

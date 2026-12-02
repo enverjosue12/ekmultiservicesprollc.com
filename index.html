@@ -50,6 +50,17 @@ header.mainhead{position:sticky;top:0;z-index:60;background:#131921;color:#fff;b
 .menubtn{background:#232f3e;color:#fff;border:2px solid rgba(255,255,255,.55);border-radius:9px;padding:9px 18px;font-weight:800;cursor:pointer;font-size:.95rem;white-space:nowrap;transition:background .15s ease,border-color .15s ease}
 .menubtn:hover{background:#37475a}
 .menubtn[aria-expanded="true"]{background:#febd69;color:#131921;border-color:#febd69}
+.searchbtn{background:#232f3e;color:#fff;border:2px solid rgba(255,255,255,.55);border-radius:9px;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none;transition:background .15s ease,border-color .15s ease}
+.searchbtn svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+.searchbtn:hover{background:#37475a}
+.searchbtn[aria-expanded="true"]{background:#febd69;border-color:#febd69}
+.searchbtn[aria-expanded="true"] svg{stroke:#131921}
+.searchpanel{position:absolute;top:100%;left:0;right:0;background:#232f3e;box-shadow:0 18px 34px rgba(0,0,0,.4);z-index:70;padding:12px 0}
+.searchpanel[hidden]{display:none}
+.searchpanel .wrap{display:flex;gap:10px;align-items:stretch}
+.searchpanel .searchbar{flex:1 1 auto;order:0;min-width:0}
+.searchclose{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55);border-radius:8px;padding:0 15px;font-weight:800;cursor:pointer;font-size:1rem;flex:none}
+.searchclose:hover{background:#37475a}
 .mainmenu{position:absolute;top:100%;right:0;left:0;background:#232f3e;color:#fff;box-shadow:0 18px 34px rgba(0,0,0,.4);z-index:70}
 .mainmenu[hidden]{display:none}
 .mainmenu .wrap{display:flex;flex-direction:column;padding-top:8px;padding-bottom:12px}
@@ -541,17 +552,23 @@ footer .footmail:hover{background:rgba(255,255,255,.16);text-decoration:none}
 <header class="mainhead">
   <div class="wrap hbar">
     <a class="brand" href="#inicio"><span class="mark">E&amp;K</span><span>MULTISERVICES <em>PRO LLC</em><small>ekmultiservicesprollc.com · Utah County</small></span></a>
-    <form class="searchbar" id="searchForm" role="search">
-      <select id="searchCat" aria-label="Categoría de búsqueda"><option value="">Todo</option><option value="dtf">Camisas DTF</option><option value="p3d">Impresión 3D</option><option value="emb">Bordado</option><option value="pintura">Pintura</option></select>
-      <input id="searchInput" type="search" placeholder="Buscar en E&amp;K: camisas, gorras, soportes 3D, bordado…" aria-label="Buscar productos" />
-      <button type="submit" aria-label="Buscar">⌕</button>
-    </form>
     <div class="hlinks">
+      <button class="searchbtn" id="searchBtn" aria-expanded="false" aria-controls="searchPanel" aria-label="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg></button>
       <a class="hlink hideM" href="#cuenta"><small>Hola, bienvenido</small><b>Mi cuenta</b></a>
       <a class="hlink hideM" href="#cuenta"><small>Devoluciones</small><b>y pedidos</b></a>
       <a class="hlink" href="#pedido"><small>Pedir</small><b>por internet</b></a>
       <button class="cartbtn" id="openCart" aria-label="Abrir carrito">🛒 Carrito<span class="count" id="cartCount" hidden>0</span></button>
       <button class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="mainMenu">Menú</button>
+    </div>
+  </div>
+  <div class="searchpanel" id="searchPanel" hidden>
+    <div class="wrap">
+      <form class="searchbar" id="searchForm" role="search">
+        <select id="searchCat" aria-label="Categoría de búsqueda"><option value="">Todo</option><option value="dtf">Camisas DTF</option><option value="p3d">Impresión 3D</option><option value="emb">Bordado</option><option value="pintura">Pintura</option></select>
+        <input id="searchInput" type="search" placeholder="Buscar en E&amp;K: camisas, gorras, soportes 3D, bordado…" aria-label="Buscar productos" />
+        <button type="submit" aria-label="Buscar">⌕</button>
+      </form>
+      <button class="searchclose" id="searchClose" aria-label="Ocultar búsqueda">✕</button>
     </div>
   </div>
   <nav class="mainmenu" id="mainMenu" hidden aria-label="Menú principal"><div class="wrap">
@@ -1227,6 +1244,21 @@ footer .footmail:hover{background:rgba(255,255,255,.16);text-decoration:none}
   btn.addEventListener("click", function(e){ e.stopPropagation(); toggle(); });
   menu.addEventListener("click", function(e){ if(e.target.closest("a")) close(); });
   document.addEventListener("click", function(e){ if(!menu.hidden && !menu.contains(e.target) && e.target !== btn) close(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") close(); });
+})();
+
+/* Buscador: solo se ve el icono de la lupa; la barra aparece al tocarla y se oculta de nuevo sin ocupar espacio. */
+(function(){
+  var btn = document.getElementById("searchBtn"), panel = document.getElementById("searchPanel"),
+      closeBtn = document.getElementById("searchClose"), input = document.getElementById("searchInput"),
+      form = document.getElementById("searchForm");
+  if(!btn || !panel) return;
+  function close(){ panel.hidden = true; btn.setAttribute("aria-expanded","false"); }
+  function open(){ panel.hidden = false; btn.setAttribute("aria-expanded","true"); if(input) setTimeout(function(){ input.focus(); },30); }
+  btn.addEventListener("click", function(e){ e.stopPropagation(); if(panel.hidden) open(); else close(); });
+  if(closeBtn) closeBtn.addEventListener("click", function(){ close(); btn.focus(); });
+  if(form) form.addEventListener("submit", close);
+  document.addEventListener("click", function(e){ if(!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) close(); });
   document.addEventListener("keydown", function(e){ if(e.key === "Escape") close(); });
 })();
 

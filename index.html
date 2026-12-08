@@ -368,7 +368,9 @@ footer .bigbrand em{font-style:normal;color:var(--yellow)}
 .gf-photo-preview{position:relative;border-radius:14px;overflow:hidden;background:var(--surface2)}
 .gf-photo-preview img{width:100%;height:300px;object-fit:cover;object-position:top center;display:block}
 .gf-zone{position:absolute;border:2.5px dashed var(--yellow);background:rgba(255,194,31,.35);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:Archivo,sans-serif;font-weight:900;font-size:.8rem;line-height:1.15;color:#231a00;text-align:center;padding:4px}
-#gfDetail,#ebDetail,#tdDetail,#gfGrid,#ebGrid,#tdGrid,#cotizar{scroll-margin-top:84px}
+#gfDetail,#ebDetail,#tdDetail,#gfGrid,#ebGrid,#tdGrid{scroll-margin-top:84px}
+#cotizar{scroll-margin-top:124px}
+.catnote{margin:14px 0 0;color:var(--ink2);font-size:.92rem}
 
 .finderbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
 .finderbox{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
@@ -478,7 +480,7 @@ footer .bigbrand em{font-style:normal;color:var(--yellow)}
         <span><b>4</b> servicios en un solo lugar</span>
         <span>Recoger en persona — <b>gratis</b></span>
         <span>Envío a <b>todo USA</b></span>
-        <span>Cupón <b>EK10</b> en tu primer pedido</span>
+        <span>Cupón&nbsp;<b>EK10</b> en tu primer pedido</span>
       </div>
     </div>
     <svg class="wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32 C240 64 480 0 720 24 C960 48 1200 8 1440 36 L1440 64 L0 64 Z" fill="#f4f7fc" id="wavePath"/></svg>
@@ -650,6 +652,8 @@ footer .bigbrand em{font-style:normal;color:var(--yellow)}
                 <option value="Pintura — casa completa">Pintura — casa completa</option>
                 <option value="Touch up (retoques)">Touch up (retoques)</option>
                 <option value="Limpieza de casas">Limpieza de casas</option>
+                <option value="Pintura — exterior de casa">Pintura — exterior de casa</option>
+                <option value="Limpieza profunda">Limpieza profunda</option>
               </select>
             </label>
             <label>Tamaño aproximado o n.º de habitaciones<input name="tamano" id="qTamano" placeholder="Ej. 3 habitaciones, casa de 2 pisos" /></label>
@@ -887,6 +891,8 @@ footer .bigbrand em{font-style:normal;color:var(--yellow)}
             <option value="Solo retoques">Solo retoques</option>
             <option value="Exterior">Exterior</option>
             <option value="Interior">Interior</option>
+            <option value="Limpieza de casas">Limpieza de casas</option>
+            <option value="Limpieza profunda">Limpieza profunda</option>
           </select>
         </label>
         <label>¿Qué tamaño? / ¿Cuántas habitaciones?
@@ -1048,7 +1054,7 @@ footer .bigbrand em{font-style:normal;color:var(--yellow)}
 </aside>
 
 <div class="toast" id="toast" role="status"></div>
-<div class="coupontoast" id="couponToast">🎉 Cupón <b>EK10</b>: 10% de descuento en tu cotización</div>
+<div class="coupontoast" id="couponToast">🎉 Cupón&nbsp;<b>EK10</b>: 10% de descuento en tu cotización</div>
 
 <script>
 (function(){
@@ -1156,7 +1162,10 @@ var PRODUCTS = [
   { id:"e5", cat:"emb", name:"Bordado grande en la espalda", desc:"Diseño grande bordado en la espalda de camisas o chamarras. Para equipos, clubes y negocios que quieren destacar.", meta:["Espalda grande","Diseño a medida","3–5 días"], time:"3–5 días" },
   { id:"s1", cat:"pintura", name:"Pintura — Casas de producción", desc:"Pintura completa de casas nuevas o en producción, con máquinas de spray para un acabado parejo y rápido.", meta:["Cotización gratis","Con spray","A domicilio"], time:"Según proyecto" },
   { id:"s2", cat:"pintura", name:"Pintura — Touch up (retoques)", desc:"Retoques y reparaciones de pintura para que tu casa se vea como nueva, sin pintar todo de nuevo.", meta:["Cotización gratis","Retoques","A domicilio"], time:"Según proyecto" },
-  { id:"s3", cat:"pintura", name:"Limpieza de casas", desc:"Limpieza de casas en Utah County, con el mismo cuidado con el que tratamos la nuestra.", meta:["Cotización gratis","Utah County","A domicilio"], time:"Según proyecto" }
+  { id:"s3", cat:"pintura", name:"Limpieza de casas", desc:"Limpieza de casas en Utah County, con el mismo cuidado con el que tratamos la nuestra.", meta:["Cotización gratis","Utah County","A domicilio"], time:"Según proyecto" },
+  { id:"s4", cat:"pintura", name:"Pintura — Una habitación", desc:"Pintura de una habitación, sala o cocina, con el color que elijas. Cotización gratis a domicilio.", meta:["Cotización gratis","Interior","A domicilio"], time:"Según proyecto" },
+  { id:"s5", cat:"pintura", name:"Pintura — Exterior de casa", desc:"Pintura exterior de tu casa, preparada para el clima de Utah. Cotización gratis a domicilio.", meta:["Cotización gratis","Exterior","A domicilio"], time:"Según proyecto" },
+  { id:"s6", cat:"pintura", name:"Limpieza profunda", desc:"Limpieza profunda para mudanzas, después de una remodelación o para dejar tu casa como nueva.", meta:["Cotización gratis","Profunda","A domicilio"], time:"Según proyecto" }
 ];
 
 function $(id){ return document.getElementById(id); }
@@ -1186,10 +1195,14 @@ function renderList(catKey, elId){
       + '<div class="quote-tag">Precio por cotización</div>'
       + (catKey === "pintura"
         ? '<button class="addbtn" data-quote="'+p.id+'">Pedir cotización gratis</button>'
+        : catKey === "p3d"
+        ? '<button class="addbtn" data-tdopen="'+({p1:"td03",p2:"td04",p3:"td05",p4:"td06",p5:"td01",p6:"td07"})[p.id]+'">Elegir material y color →</button>'
         : '<button class="addbtn" data-add="'+p.id+'">+ Agregar a mi pedido</button>')
       + "</article>";
   });
   $(elId).innerHTML = html;
+  var note = { dtf:"Estos son 6 paquetes destacados. En «Buscar tu prenda» hay 24 prendas para elegir color, talla y diseño.", p3d:"Estas son 6 piezas destacadas. En «Buscar tu pieza 3D» hay 12 piezas para elegir material y color.", emb:"Estos son 5 servicios destacados. En «Buscar tu prenda para bordar» hay 12 prendas para bordar." }[catKey];
+  if (note) $(elId).insertAdjacentHTML("afterend", '<p class="catnote">'+note+'</p>');
 }
 renderList("dtf","list-dtf"); renderList("p3d","list-p3d"); renderList("emb","list-emb"); renderList("pintura","list-pintura");
 
@@ -1435,15 +1448,9 @@ $("gfDetail").addEventListener("click", function(e){
     PRODUCTS.push({ id: pid, cat: gfState.cat, name: summary, desc: g.brand + " · " + g.fabric + " · " + g.fit + " · Diseño: " + locName, meta: [g.brand, gfState.color, total + " prendas"], time: "Según cotización" });
     cart[pid] = total;
     renderCart();
-    var qf = $("quoteForm");
-    $("qCategoria").value = gfState.cat;
-    $("qCategoria").dispatchEvent(new Event("change"));
-    qf.querySelector('input[name="producto"]').value = g.name;
-    qf.querySelector('input[name="color"]').value = g.brand + " · " + gfState.color + " · " + parts.join(", ");
-    qf.querySelector('input[name="cantidad"]').value = total;
+    appendQuoteProduct(gfState.cat, g.name, g.brand + " · " + gfState.color + " · " + parts.join(", "), total, "Prenda elegida en Busca tu prenda: " + summary + ". Trabajo: " + (gfState.cat === "dtf" ? "Estampado DTF" : "Bordado") + ".");
     var ladoMap = { "frente":"frente", "frente-espalda":"frente-espalda", "espalda":"espalda", "pecho":"frente", "manga":"frente" };
     $("qLado").value = ladoMap[gfState.loc];
-    qf.querySelector('textarea[name="mensaje"]').value = "Prenda elegida en Busca tu prenda: " + summary + ". Trabajo: " + (gfState.cat === "dtf" ? "Estampado DTF" : "Bordado") + ".";
     showView("home");
     setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 120);
     toast("Agregado a tu cotización: " + g.name + " · " + gfState.color);
@@ -1605,13 +1612,7 @@ $("ebDetail").addEventListener("click", function(e){
     PRODUCTS.push({ id: pid, cat: "emb", name: summary, desc: g.brand + " · " + g.fabric + " · Bordado: " + locName, meta: [g.brand, ebState.color, total + " prendas"], time: "Según cotización" });
     cart[pid] = total;
     renderCart();
-    var qf = $("quoteForm");
-    $("qCategoria").value = "emb";
-    $("qCategoria").dispatchEvent(new Event("change"));
-    qf.querySelector('input[name="producto"]').value = g.name;
-    qf.querySelector('input[name="color"]').value = g.brand + " · " + ebState.color + " · " + parts.join(", ");
-    qf.querySelector('input[name="cantidad"]').value = total;
-    qf.querySelector('textarea[name="mensaje"]').value = "Prenda elegida en Busca tu prenda para bordar: " + summary + ". Trabajo: Bordado.";
+    appendQuoteProduct("emb", g.name, g.brand + " · " + ebState.color + " · " + parts.join(", "), total, "Prenda elegida en Busca tu prenda para bordar: " + summary + ". Trabajo: Bordado.");
     showView("home");
     setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 120);
     toast("Agregado a tu cotización: " + g.name + " · " + ebState.color);
@@ -1742,13 +1743,7 @@ $("tdDetail").addEventListener("click", function(e){
     PRODUCTS.push({ id: pid, cat: "p3d", name: summary, desc: x.type + " · " + x.use + " · Material " + tdState.material, meta: [tdState.material, tdState.color, tdState.qty + " piezas"], time: "Según cotización" });
     cart[pid] = tdState.qty;
     renderCart();
-    var qf = $("quoteForm");
-    $("qCategoria").value = "p3d";
-    $("qCategoria").dispatchEvent(new Event("change"));
-    qf.querySelector('input[name="producto"]').value = x.name;
-    qf.querySelector('input[name="color"]').value = tdState.material + " · " + tdState.color;
-    qf.querySelector('input[name="cantidad"]').value = tdState.qty;
-    qf.querySelector('textarea[name="mensaje"]').value = "Pieza elegida en Busca tu pieza 3D: " + summary + ". Trabajo: Impresión 3D.";
+    appendQuoteProduct("p3d", x.name, tdState.material + " · " + tdState.color, tdState.qty, "Pieza elegida en Busca tu pieza 3D: " + summary + ". Trabajo: Impresión 3D.");
     showView("home");
     setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 120);
     toast("Agregado a tu cotización: " + x.name + " · " + tdState.color);
@@ -1785,6 +1780,9 @@ $("svcGrid").addEventListener("click", function(e){
   if (!b) return;
   SERVICES.forEach(function(sv){ if (sv.id === b.getAttribute("data-svc")) svcState.s = sv; });
   if (!svcState.s) return;
+  var svcTipoMap = { sv1:"Casa completa", sv2:"Solo retoques", sv3:"Una o varias habitaciones", sv4:"Exterior", sv5:"Limpieza de casas", sv6:"Limpieza profunda" };
+  if (svcTipoMap[svcState.s.id]) $("svcTipo").value = svcTipoMap[svcState.s.id];
+  $("svcTamano").value = ""; $("svcFecha").value = ""; $("svcMensaje").value = "";
   $("svcDetailName").textContent = svcState.s.name;
   $("svcDetailDesc").textContent = svcState.s.desc;
   $("svcDetail").hidden = false;
@@ -1796,13 +1794,12 @@ $("svcAdd").addEventListener("click", function(){
   var tam = $("svcTamano").value.trim();
   var fecha = $("svcFecha").value;
   var msg = $("svcMensaje").value.trim();
-  var qf = $("quoteForm");
-  $("qCategoria").value = "pintura";
-  $("qCategoria").dispatchEvent(new Event("change"));
-  qf.querySelector('input[name="producto"]').value = sv.name;
-  qf.querySelector('input[name="color"]').value = "—";
-  qf.querySelector('input[name="cantidad"]').value = 1;
-  qf.querySelector('textarea[name="mensaje"]').value = "Servicio elegido en Pide tu servicio: " + sv.name + ". Tipo de trabajo: " + tipo + ". Tamaño / habitaciones: " + (tam || "—") + ". Fecha deseada: " + (fecha || "—") + ". " + (msg ? "Detalles: " + msg : "");
+  appendQuoteProduct("pintura", sv.name, null, null, "Servicio elegido en Pide tu servicio: " + sv.name + ". Tipo de trabajo: " + tipo + ". Tamaño / habitaciones: " + (tam || "—") + ". Fecha deseada: " + (fecha || "—") + ". " + (msg ? "Detalles: " + msg : ""));
+  var tipoMap = { "Casa completa":"Pintura — casa completa", "Una o varias habitaciones":"Pintura — una habitación", "Solo retoques":"Touch up (retoques)", "Exterior":"Pintura — exterior de casa", "Limpieza de casas":"Limpieza de casas", "Limpieza profunda":"Limpieza profunda" };
+  var tipoBySvc = { sv1:"Pintura — casas de producción", sv2:"Touch up (retoques)", sv3:"Pintura — una habitación", sv4:"Pintura — exterior de casa", sv5:"Limpieza de casas", sv6:"Limpieza profunda" };
+  var qt = tipoMap[tipo] || tipoBySvc[sv.id];
+  if (qt) $("qTipoTrabajo").value = qt;
+  $("qTamano").value = tam;
   showView("home");
   setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 120);
   toast("Tu servicio está listo en la cotización: " + sv.name);
@@ -1933,6 +1930,15 @@ document.addEventListener("click", function(e){
   setTimeout(function(){ b.classList.remove("added"); b.textContent = old; }, 1400);
   toast("Agregado: " + productById(id).name);
 });
+/* 3D category cards never add blind: they open the piece detail so the
+   client picks material and color first. */
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-tdopen]");
+  if (!b) return;
+  closePanels();
+  showView("p3dfinder");
+  tdOpen(b.getAttribute("data-tdopen"));
+});
 /* Painting & Cleaning services never touch the cart: their button opens
    the quote form with the category (and the service) preselected. */
 document.addEventListener("click", function(e){
@@ -1944,8 +1950,8 @@ document.addEventListener("click", function(e){
   $("qCategoria").value = "pintura";
   updateCategoria();
   if (p) {
-    $("qProducto").value = p.name;
-    var idx = { s1:0, s2:3, s3:4 }[p.id];
+    appendQuoteProduct("pintura", p.name, null, null, null);
+    var idx = { s1:0, s2:3, s3:4, s4:1, s5:5, s6:6 }[p.id];
     if (idx !== undefined) $("qTipoTrabajo").selectedIndex = idx;
   }
   setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 90);
@@ -1958,7 +1964,20 @@ $("couponBtn").addEventListener("click", function(){
   else { couponApplied = false; msg.hidden = false; msg.className = "couponmsg bad"; msg.textContent = "Ese cupón no es válido. Prueba con EK10."; }
   renderCart();
 });
-$("clearCart").addEventListener("click", function(){ cart = {}; couponApplied = false; $("couponInput").value = ""; $("couponMsg").hidden = true; renderCart(); toast("Pedido vaciado"); });
+$("clearCart").addEventListener("click", function(){
+  var had = Object.keys(cart).map(function(id){ var p = productById(id); return p ? p.name.split(" — ")[0] : ""; });
+  cart = {}; couponApplied = false; $("couponInput").value = ""; $("couponMsg").hidden = true; renderCart();
+  var qf = $("quoteForm");
+  var prod = qf.querySelector('input[name="producto"]');
+  if (prod.value && had.some(function(n){ return n && prod.value.indexOf(n) !== -1; })) {
+    prod.value = "";
+    qf.querySelector('input[name="color"]').value = "";
+    qf.querySelector('input[name="cantidad"]').value = 1;
+  }
+  var msg = qf.querySelector('textarea[name="mensaje"]');
+  msg.value = msg.value.split("\n").filter(function(l){ return l.indexOf("Prenda elegida en ") !== 0 && l.indexOf("Pieza elegida en ") !== 0; }).join("\n").trim();
+  toast("Pedido vaciado");
+});
 function openCart(){ renderCart(); $("cartItems").scrollTop = 0; $("drawer").classList.add("open"); $("overlay").classList.add("open"); }
 function closeCart(){ $("drawer").classList.remove("open"); $("overlay").classList.remove("open"); }
 $("openCart").addEventListener("click", openCart);
@@ -1975,6 +1994,29 @@ $("sendOrder").addEventListener("click", function(){
   lines.push("", "Quedo atento(a) al precio total con el impuesto del 7.45% incluido. ¡Gracias!");
   window.location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Mi pedido — Cotización gratis E&K") + "&body=" + encodeURIComponent(lines.join("\n"));
 });
+
+/* The quote form keeps every product the client adds, not just the last
+   one: product names join with " + ", colors with " · ", quantities add
+   up, and each choice appends its own line to the message. */
+function appendQuoteProduct(catKey, producto, colorText, qty, msgLine){
+  var qf = $("quoteForm");
+  $("qCategoria").value = catKey;
+  $("qCategoria").dispatchEvent(new Event("change"));
+  var prod = qf.querySelector('input[name="producto"]');
+  var col = qf.querySelector('input[name="color"]');
+  var cant = qf.querySelector('input[name="cantidad"]');
+  var msg = qf.querySelector('textarea[name="mensaje"]');
+  if (producto) {
+    if (!prod.value) prod.value = producto;
+    else if (prod.value.indexOf(producto) === -1) prod.value = prod.value + " + " + producto;
+  }
+  if (colorText) {
+    if (!col.value) col.value = colorText;
+    else if (col.value.indexOf(colorText) === -1) col.value = col.value + " · " + colorText;
+  }
+  if (qty) cant.value = (parseInt(cant.value || "0", 10) || 0) + qty;
+  if (msgLine) msg.value = msg.value ? msg.value + "\n" + msgLine : msgLine;
+}
 
 /* ---------- Quote form ---------- */
 function checkLimits(){
@@ -2017,16 +2059,32 @@ $("quoteForm").addEventListener("submit", function(e){
     "Mi correo: " + (f.get("email") || ""),
     "Ciudad / Estado: " + (f.get("ciudad") || "—"),
     "",
-    "Categoría: " + CATS[catKey].name,
-    "Producto o servicio: " + (f.get("producto") || ""),
-    "Cantidad: " + (f.get("cantidad") || "1")
+    "Categoría: " + CATS[catKey].name
   ];
+  /* The email lists the whole cart, not just the form's last product:
+     every cart line with its quantity, plus the form product when it is
+     not already in the cart (e.g. a painting service or typed product). */
+  var ids = Object.keys(cart);
+  var prod = (f.get("producto") || "").trim();
+  var prodInCart = prod && ids.some(function(id){ var p = productById(id); return p && prod.indexOf(p.name.split(" — ")[0]) !== -1; });
+  if (ids.length) {
+    lines.push("Productos en tu pedido (" + cartCount() + " en total):");
+    ids.forEach(function(id){
+      var p = productById(id); if (!p) return;
+      if (/^(gf|eb|td)\d{10,}$/.test(id)) lines.push("• " + p.name + " (" + CATS[p.cat].name + ")");
+      else lines.push("• " + cart[id] + " × " + p.name + " (" + CATS[p.cat].name + ")");
+    });
+    if (prod && !prodInCart) lines.push("• " + (catKey === "pintura" ? "1" : (f.get("cantidad") || "1")) + " × " + prod + (catKey === "pintura" ? "" : " (" + (f.get("color") || "—") + ")"));
+  } else {
+    lines.push("Producto o servicio: " + (prod || "—"));
+    lines.push("Cantidad: " + (f.get("cantidad") || "1"));
+  }
   if (catKey === "pintura") {
     lines.push("Tipo de trabajo: " + (f.get("tipotrabajo") || "—"));
     lines.push("Tamaño aproximado / habitaciones: " + (f.get("tamano") || "—"));
     lines.push("Entrega: cotización gratis a domicilio (sin envío)");
   } else {
-    lines.push("Color y modelo: " + (f.get("color") || "—"));
+    if (!ids.length || (prod && !prodInCart)) lines.push("Color y modelo: " + (f.get("color") || "—"));
     if (catKey === "dtf") {
       lines.push("Lado del diseño: " + (f.get("lado") || "frente"));
       lines.push("Ancho del diseño: " + (f.get("ancho") ? f.get("ancho") + " cm (máx. 33)" : "—"));

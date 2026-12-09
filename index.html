@@ -508,7 +508,7 @@ footer .bigbrand em{font-style:normal;color:var(--yellow)}
           <span class="go">Entrar →</span>
         </a>
         <a class="solcard sol-emb rv" href="#bordado" data-nav="emb">
-          <span class="sic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="none" stroke="#9d1c50" stroke-width="3"/><path d="M14 30 Q24 12 34 30 M17 20 Q24 30 31 20" fill="none" stroke="#9d1c50" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+          <span class="sic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 34 L36 12" fill="none" stroke="#9d1c50" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="10" r="3" fill="none" stroke="#9d1c50" stroke-width="2.6"/><path d="M14 34 Q9 40 15 43 Q23 46 28 39" fill="none" stroke="#9d1c50" stroke-width="2.6" stroke-linecap="round"/></svg></span>
           <h3>Bordado</h3>
           <p>Logos bordados en gorras, camisas y polos, en cualquier tela. El acabado premium que tu empresa merece.</p>
           <span class="go">Entrar →</span>
@@ -671,7 +671,8 @@ footer .bigbrand em{font-style:normal;color:var(--yellow)}
           <label class="wide">Cuéntanos tu idea<textarea name="mensaje" id="qMensaje" rows="5" placeholder="Describe tu diseño, tallas, colores, fecha en que lo necesitas…"></textarea></label>
         </div>
         <button class="btn btn-blue" type="submit" style="margin-top:18px">✉ Enviar y pedir cotización gratis</button>
-        <p class="formnote">Al enviar se abre tu correo con el pedido ya escrito. También puedes escribirnos directo con el botón Escríbenos del pie de página.</p>
+        <button class="btn btn-ghost" type="button" id="copyQuote" style="margin-top:12px;color:var(--blue);border-color:var(--blue)">⧉ Copiar cotización</button>
+        <p class="formnote">Al enviar se abre tu correo con el pedido ya escrito. Si no tienes correo configurado, usa «Copiar cotización» y pégala en tu correo. También puedes escribirnos directo con el botón Escríbenos del pie de página.</p>
       </form>
     </div>
   </section>
@@ -886,6 +887,7 @@ footer .bigbrand em{font-style:normal;color:var(--yellow)}
       <div class="formgrid">
         <label>Tipo de trabajo
           <select id="svcTipo">
+            <option value="Casas de producción">Casas de producción</option>
             <option value="Casa completa">Casa completa</option>
             <option value="Una o varias habitaciones">Una o varias habitaciones</option>
             <option value="Solo retoques">Solo retoques</option>
@@ -1064,7 +1066,7 @@ var MAIL = "K.R.MULTISERVICESPRO@gmail.com";
 var ICONS = {
   shirt: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 8 L8 11 L4 20 L11 23 L11 40 L37 40 L37 23 L44 20 L40 11 L31 8 Q28 13 24 13 Q20 13 17 8 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>',
   cube: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 L42 15 L42 33 L24 43 L6 33 L6 15 Z M6 15 L24 25 L42 15 M24 25 L24 43" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>',
-  hoop: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 30 Q24 12 34 30 M17 20 Q24 30 31 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  hoop: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 34 L36 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M14 34 Q9 40 15 43 Q23 46 28 39" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
   roller: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="26" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 13 L40 13 L40 20 L24 20 L24 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="21" y="26" width="6" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="3"/></svg>',
   cap: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 28 Q10 12 24 12 Q38 12 38 28 L44 28 Q44 33 38 33 L10 33 Q4 33 4 28 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M24 12 L24 28" stroke="currentColor" stroke-width="2.4"/></svg>',
   home: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24 L24 8 L42 24 M12 20 L12 40 L36 40 L36 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M20 40 L20 29 L28 29 L28 40" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>',
@@ -1197,7 +1199,9 @@ function renderList(catKey, elId){
         ? '<button class="addbtn" data-quote="'+p.id+'">Pedir cotización gratis</button>'
         : catKey === "p3d"
         ? '<button class="addbtn" data-tdopen="'+({p1:"td03",p2:"td04",p3:"td05",p4:"td06",p5:"td01",p6:"td07"})[p.id]+'">Elegir material y color →</button>'
-        : '<button class="addbtn" data-add="'+p.id+'">+ Agregar a mi pedido</button>')
+        : catKey === "dtf"
+        ? '<button class="addbtn" data-gfopen="'+({dtf1:"g01",dtf2:"g01",dtf3:"g09",dtf4:"g01",dtf5:"g01",dtf6:"g01"})[p.id]+'" data-gfloc="'+({dtf1:"frente",dtf2:"frente-espalda",dtf3:"frente-espalda",dtf4:"frente-espalda",dtf5:"frente-espalda",dtf6:"frente"})[p.id]+'" data-pkg="'+p.name+'">Elegir color y talla →</button>'
+        : '<button class="addbtn" data-ebopen="'+({e1:"eb08",e2:"eb08",e3:"eb01",e4:"eb04",e5:"eb01"})[p.id]+'" data-ebloc="'+({e1:"gorra",e2:"gorra",e3:"pecho",e4:"pecho",e5:"espalda"})[p.id]+'" data-pkg="'+p.name+'">Elegir color y talla →</button>')
       + "</article>";
   });
   $(elId).innerHTML = html;
@@ -1408,13 +1412,13 @@ function gfUpdateTotal(){
   var t = $("gfTotal"); if (t) t.textContent = total + (total === 1 ? " prenda" : " prendas");
   return total;
 }
-function gfOpen(id){
+function gfOpen(id, loc){
   var g = null;
   GARMENTS.forEach(function(x){ if (x.id === id) g = x; });
   if (!g) return;
   gfState.g = g;
   gfState.color = g.colors[0][0];
-  gfState.loc = "frente";
+  gfState.loc = loc || "frente";
   gfState.view = "frente";
   gfState.cat = g.use;
   gfState.qty = {};
@@ -1422,7 +1426,7 @@ function gfOpen(id){
 }
 $("gfGrid").addEventListener("click", function(e){
   var b = e.target.closest("[data-gf]");
-  if (b) gfOpen(b.getAttribute("data-gf"));
+  if (b) { gfState.pkg = null; gfOpen(b.getAttribute("data-gf")); }
 });
 $("gfDetail").addEventListener("click", function(e){
   var sw = e.target.closest("[data-color]");
@@ -1448,7 +1452,9 @@ $("gfDetail").addEventListener("click", function(e){
     PRODUCTS.push({ id: pid, cat: gfState.cat, name: summary, desc: g.brand + " · " + g.fabric + " · " + g.fit + " · Diseño: " + locName, meta: [g.brand, gfState.color, total + " prendas"], time: "Según cotización" });
     cart[pid] = total;
     renderCart();
-    appendQuoteProduct(gfState.cat, g.name, g.brand + " · " + gfState.color + " · " + parts.join(", "), total, "Prenda elegida en Busca tu prenda: " + summary + ". Trabajo: " + (gfState.cat === "dtf" ? "Estampado DTF" : "Bordado") + ".");
+    var gfMsg = (gfState.pkg ? "Paquete: " + gfState.pkg + ". " : "") + "Prenda elegida en Busca tu prenda: " + summary + ". Trabajo: " + (gfState.cat === "dtf" ? "Estampado DTF" : "Bordado") + ".";
+    gfState.pkg = null;
+    appendQuoteProduct(gfState.cat, g.name, g.brand + " · " + gfState.color + " · " + parts.join(", "), total, gfMsg);
     var ladoMap = { "frente":"frente", "frente-espalda":"frente-espalda", "espalda":"espalda", "pecho":"frente", "manga":"frente" };
     $("qLado").value = ladoMap[gfState.loc];
     showView("home");
@@ -1567,10 +1573,10 @@ function ebUpdateTotal(){
   var t = $("ebTotal"); if (t) t.textContent = total + (total === 1 ? " prenda" : " prendas");
   return total;
 }
-function ebOpen(id){
+function ebOpen(id, loc){
   var g = null; EMB_GARMENTS.forEach(function(x){ if (x.id === id) g = x; });
   if (!g) return;
-  ebState.g = g; ebState.color = g.colors[0][0]; ebState.loc = (g.type === "Gorra" || g.type === "Gorro") ? "gorra" : "pecho"; ebState.qty = {};
+  ebState.g = g; ebState.color = g.colors[0][0]; ebState.loc = loc || ((g.type === "Gorra" || g.type === "Gorro") ? "gorra" : "pecho"); ebState.qty = {};
   ebRenderDetail();
 }
 $("ebFilterToggle").addEventListener("click", function(){
@@ -1590,7 +1596,7 @@ $("ebClear").addEventListener("click", function(){
 renderEmbFinder();
 $("ebGrid").addEventListener("click", function(e){
   var b = e.target.closest("[data-eb]");
-  if (b) ebOpen(b.getAttribute("data-eb"));
+  if (b) { ebState.pkg = null; ebOpen(b.getAttribute("data-eb")); }
 });
 $("ebDetail").addEventListener("click", function(e){
   var sw = e.target.closest("[data-ebcolor]");
@@ -1612,7 +1618,9 @@ $("ebDetail").addEventListener("click", function(e){
     PRODUCTS.push({ id: pid, cat: "emb", name: summary, desc: g.brand + " · " + g.fabric + " · Bordado: " + locName, meta: [g.brand, ebState.color, total + " prendas"], time: "Según cotización" });
     cart[pid] = total;
     renderCart();
-    appendQuoteProduct("emb", g.name, g.brand + " · " + ebState.color + " · " + parts.join(", "), total, "Prenda elegida en Busca tu prenda para bordar: " + summary + ". Trabajo: Bordado.");
+    var ebMsg = (ebState.pkg ? "Paquete: " + ebState.pkg + ". " : "") + "Prenda elegida en Busca tu prenda para bordar: " + summary + ". Trabajo: Bordado.";
+    ebState.pkg = null;
+    appendQuoteProduct("emb", g.name, g.brand + " · " + ebState.color + " · " + parts.join(", "), total, ebMsg);
     showView("home");
     setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 120);
     toast("Agregado a tu cotización: " + g.name + " · " + ebState.color);
@@ -1780,7 +1788,7 @@ $("svcGrid").addEventListener("click", function(e){
   if (!b) return;
   SERVICES.forEach(function(sv){ if (sv.id === b.getAttribute("data-svc")) svcState.s = sv; });
   if (!svcState.s) return;
-  var svcTipoMap = { sv1:"Casa completa", sv2:"Solo retoques", sv3:"Una o varias habitaciones", sv4:"Exterior", sv5:"Limpieza de casas", sv6:"Limpieza profunda" };
+  var svcTipoMap = { sv1:"Casas de producción", sv2:"Solo retoques", sv3:"Una o varias habitaciones", sv4:"Exterior", sv5:"Limpieza de casas", sv6:"Limpieza profunda" };
   if (svcTipoMap[svcState.s.id]) $("svcTipo").value = svcTipoMap[svcState.s.id];
   $("svcTamano").value = ""; $("svcFecha").value = ""; $("svcMensaje").value = "";
   $("svcDetailName").textContent = svcState.s.name;
@@ -1795,7 +1803,7 @@ $("svcAdd").addEventListener("click", function(){
   var fecha = $("svcFecha").value;
   var msg = $("svcMensaje").value.trim();
   appendQuoteProduct("pintura", sv.name, null, null, "Servicio elegido en Pide tu servicio: " + sv.name + ". Tipo de trabajo: " + tipo + ". Tamaño / habitaciones: " + (tam || "—") + ". Fecha deseada: " + (fecha || "—") + ". " + (msg ? "Detalles: " + msg : ""));
-  var tipoMap = { "Casa completa":"Pintura — casa completa", "Una o varias habitaciones":"Pintura — una habitación", "Solo retoques":"Touch up (retoques)", "Exterior":"Pintura — exterior de casa", "Limpieza de casas":"Limpieza de casas", "Limpieza profunda":"Limpieza profunda" };
+  var tipoMap = { "Casas de producción":"Pintura — casas de producción", "Casa completa":"Pintura — casa completa", "Una o varias habitaciones":"Pintura — una habitación", "Solo retoques":"Touch up (retoques)", "Exterior":"Pintura — exterior de casa", "Limpieza de casas":"Limpieza de casas", "Limpieza profunda":"Limpieza profunda" };
   var tipoBySvc = { sv1:"Pintura — casas de producción", sv2:"Touch up (retoques)", sv3:"Pintura — una habitación", sv4:"Pintura — exterior de casa", sv5:"Limpieza de casas", sv6:"Limpieza profunda" };
   var qt = tipoMap[tipo] || tipoBySvc[sv.id];
   if (qt) $("qTipoTrabajo").value = qt;
@@ -1893,6 +1901,9 @@ function renderCart(){
   var badge = $("cartCount"); badge.hidden = n === 0; badge.textContent = n;
   var box = $("cartItems");
   var ids = Object.keys(cart);
+  if (!ids.length && couponApplied) { couponApplied = false; $("couponInput").value = ""; $("couponMsg").hidden = true; }
+  $("sendOrder").hidden = !ids.length;
+  $("clearCart").hidden = !ids.length;
   if (!ids.length) {
     box.innerHTML = '<div class="empty">Tu pedido está vacío.<br />Agrega camisas, piezas 3D, bordado o servicios y pide tu cotización gratis.</div>';
   } else {
@@ -1939,6 +1950,25 @@ document.addEventListener("click", function(e){
   showView("p3dfinder");
   tdOpen(b.getAttribute("data-tdopen"));
 });
+/* DTF and embroidery category cards never add blind either: they open
+   the garment detail in the finder so the client picks color, sizes and
+   location first. The package name travels along so the quote keeps it. */
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-gfopen]");
+  if (!b) return;
+  gfState.pkg = b.getAttribute("data-pkg") || null;
+  closePanels();
+  showView("prendas");
+  gfOpen(b.getAttribute("data-gfopen"), b.getAttribute("data-gfloc"));
+});
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-ebopen]");
+  if (!b) return;
+  ebState.pkg = b.getAttribute("data-pkg") || null;
+  closePanels();
+  showView("embfinder");
+  ebOpen(b.getAttribute("data-ebopen"), b.getAttribute("data-ebloc"));
+});
 /* Painting & Cleaning services never touch the cart: their button opens
    the quote form with the category (and the service) preselected. */
 document.addEventListener("click", function(e){
@@ -1961,7 +1991,8 @@ $("couponBtn").addEventListener("click", function(){
   var v = $("couponInput").value.trim().toUpperCase();
   var msg = $("couponMsg");
   if (v === "EK10") { couponApplied = true; msg.hidden = false; msg.className = "couponmsg"; msg.textContent = "✓ Cupón EK10 aplicado: 10% de descuento en tu cotización."; }
-  else { couponApplied = false; msg.hidden = false; msg.className = "couponmsg bad"; msg.textContent = "Ese cupón no es válido. Prueba con EK10."; }
+  else if (v === "") { msg.hidden = false; msg.className = "couponmsg bad"; msg.textContent = "Escribe tu cupón para aplicarlo."; }
+  else { msg.hidden = false; msg.className = "couponmsg bad"; msg.textContent = "Ese cupón no es válido. Prueba con EK10."; }
   renderCart();
 });
 $("clearCart").addEventListener("click", function(){
@@ -1986,13 +2017,10 @@ $("overlay").addEventListener("click", closeCart);
 $("sendOrder").addEventListener("click", function(){
   var ids = Object.keys(cart);
   if (!ids.length) { toast("Tu pedido está vacío — agrega algo primero"); return; }
-  var shipSel = $("shipSelect");
-  var lines = ["Hola E&K, quiero mi cotización gratis de:", ""];
-  ids.forEach(function(id){ var p = productById(id); if (/^(gf|eb|td)\d{10,}$/.test(id)) lines.push("• " + p.name + " (" + CATS[p.cat].name + ")"); else lines.push("• " + cart[id] + " × " + p.name + " (" + CATS[p.cat].name + ")"); });
-  lines.push("", "Entrega: " + shipSel.options[shipSel.selectedIndex].text);
-  if (couponApplied) lines.push("Cupón: EK10 (10% de descuento)");
-  lines.push("", "Quedo atento(a) al precio total con el impuesto del 7.45% incluido. ¡Gracias!");
-  window.location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Mi pedido — Cotización gratis E&K") + "&body=" + encodeURIComponent(lines.join("\n"));
+  closeCart();
+  showView("home");
+  setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 120);
+  toast("Completa tus datos y envía tu cotización");
 });
 
 /* The quote form keeps every product the client adds, not just the last
@@ -2014,7 +2042,7 @@ function appendQuoteProduct(catKey, producto, colorText, qty, msgLine){
     if (!col.value) col.value = colorText;
     else if (col.value.indexOf(colorText) === -1) col.value = col.value + " · " + colorText;
   }
-  if (qty) cant.value = (parseInt(cant.value || "0", 10) || 0) + qty;
+  if (qty) cant.value = cartCount();
   if (msgLine) msg.value = msg.value ? msg.value + "\n" + msgLine : msgLine;
 }
 
@@ -2047,10 +2075,9 @@ function updateCategoria(){
 }
 $("qCategoria").addEventListener("change", updateCategoria);
 updateCategoria();
-$("quoteForm").addEventListener("submit", function(e){
-  e.preventDefault();
-  var f = new FormData(this);
-  var entrega = this.querySelector('input[name="entrega"]:checked');
+function buildQuoteLines(){
+  var f = new FormData($("quoteForm"));
+  var entrega = $("quoteForm").querySelector('input[name="entrega"]:checked');
   var catKey = f.get("categoria");
   var lines = [
     "Hola E&K, quiero mi cotización gratis:",
@@ -2093,8 +2120,27 @@ $("quoteForm").addEventListener("submit", function(e){
     lines.push("Entrega: " + (entrega ? entrega.value : "Recoger en persona (gratis)"));
   }
   lines.push("", (catKey === "pintura" ? "Mi proyecto: " : "Mi idea: ") + (f.get("mensaje") || "—"));
-  window.location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Cotización gratis — " + CATS[f.get("categoria")].name) + "&body=" + encodeURIComponent(lines.join("\n"));
+  return { lines: lines, cat: catKey };
+}
+$("quoteForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var q = buildQuoteLines();
+  window.location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Cotización gratis — " + CATS[q.cat].name) + "&body=" + encodeURIComponent(q.lines.join("\n"));
   toast("Se abrió tu correo con la cotización lista para enviar");
+});
+function fallbackCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); } catch (err) {}
+  document.body.removeChild(ta);
+}
+$("copyQuote").addEventListener("click", function(){
+  var q = buildQuoteLines();
+  var text = q.lines.join("\n");
+  function done(){ toast("Cotización copiada — pégala en tu correo"); }
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); }); }
+  else { fallbackCopy(text); done(); }
 });
 
 /* ---------- Reveal on scroll ---------- */

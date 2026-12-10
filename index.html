@@ -284,7 +284,7 @@ section.blk{padding:58px 0 10px}
 .drawer header h2{margin:0;font-size:1.2rem;font-weight:900}
 .drawer header button{margin-left:auto;background:var(--surface2);border:1px solid var(--line);border-radius:10px;width:42px;height:42px;font-size:1.05rem;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;flex:none}
 .drawer header button svg{display:block}
-.items{flex:1;overflow:auto;padding:18px 19px 16px}
+.items{flex:1;min-height:180px;overflow:auto;padding:18px 19px 16px}
 .empty{color:var(--ink2);text-align:center;padding:36px 10px}
 .item{display:flex;gap:11px;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:flex-start}
 .item .info{flex:1;min-width:0}
@@ -307,6 +307,7 @@ section.blk{padding:58px 0 10px}
 .mailbtn{width:100%;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:15px;font-family:Archivo,sans-serif;font-weight:800;font-size:1rem;cursor:pointer;margin:13px 0 8px}
 .clearbtn{width:100%;background:transparent;color:#b12704;border:1.5px solid #b12704;border-radius:999px;padding:11px;font-weight:800;cursor:pointer;font-size:.93rem}
 .cartnote{font-size:.85rem;color:var(--ink2);margin:9px 0 0;line-height:1.5}
+@media (max-height:720px){.drawer header{padding:12px 19px}.dfoot{padding:10px 19px}.dfoot label{margin:5px 0 0}.dfoot .trow{padding:2px 0}.dfoot select,.dfoot input[type=text]{padding:9px}.mailbtn{margin:8px 0 6px;padding:13px}.cartnote{display:none}}
 
 /* ---------- Footer ---------- */
 footer{margin-top:64px;background:var(--blue-dark);color:#d7e7f8;padding:46px 0 50px;position:relative;overflow:hidden}
@@ -1969,22 +1970,29 @@ document.addEventListener("click", function(e){
   showView("embfinder");
   ebOpen(b.getAttribute("data-ebopen"), b.getAttribute("data-ebloc"));
 });
-/* Painting & Cleaning services never touch the cart: their button opens
-   the quote form with the category (and the service) preselected. */
+/* Painting & Cleaning services never touch the cart: their card opens the
+   service detail in "Pide tu servicio" (same as "Elegir este servicio →"):
+   the client picks type/size/date there, and only then the service is
+   written into the quote with its full description. */
 document.addEventListener("click", function(e){
   var b = e.target.closest("[data-quote]");
   if (!b) return;
   var p = productById(b.getAttribute("data-quote"));
+  if (!p) return;
+  var svcId = { s1:"sv1", s2:"sv2", s3:"sv5", s4:"sv3", s5:"sv4", s6:"sv6" }[p.id];
+  var sv = null;
+  SERVICES.forEach(function(x){ if (x.id === svcId) sv = x; });
+  if (!sv) return;
   closePanels();
-  showView("home");
-  $("qCategoria").value = "pintura";
-  updateCategoria();
-  if (p) {
-    appendQuoteProduct("pintura", p.name, null, null, null);
-    var idx = { s1:0, s2:3, s3:4, s4:1, s5:5, s6:6 }[p.id];
-    if (idx !== undefined) $("qTipoTrabajo").selectedIndex = idx;
-  }
-  setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 90);
+  showView("servicios");
+  svcState.s = sv;
+  var svcTipoMap = { sv1:"Casas de producción", sv2:"Solo retoques", sv3:"Una o varias habitaciones", sv4:"Exterior", sv5:"Limpieza de casas", sv6:"Limpieza profunda" };
+  if (svcTipoMap[sv.id]) $("svcTipo").value = svcTipoMap[sv.id];
+  $("svcTamano").value = ""; $("svcFecha").value = ""; $("svcMensaje").value = "";
+  $("svcDetailName").textContent = sv.name;
+  $("svcDetailDesc").textContent = sv.desc;
+  $("svcDetail").hidden = false;
+  setTimeout(function(){ var t = $("svcDetail"); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 90);
 });
 $("shipSelect").addEventListener("change", renderCart);
 $("couponBtn").addEventListener("click", function(){
@@ -1992,7 +2000,7 @@ $("couponBtn").addEventListener("click", function(){
   var msg = $("couponMsg");
   if (v === "EK10") { couponApplied = true; msg.hidden = false; msg.className = "couponmsg"; msg.textContent = "✓ Cupón EK10 aplicado: 10% de descuento en tu cotización."; }
   else if (v === "") { msg.hidden = false; msg.className = "couponmsg bad"; msg.textContent = "Escribe tu cupón para aplicarlo."; }
-  else { msg.hidden = false; msg.className = "couponmsg bad"; msg.textContent = "Ese cupón no es válido. Prueba con EK10."; }
+  else { $("couponInput").value = ""; msg.hidden = false; msg.className = "couponmsg bad"; msg.textContent = "Ese cupón no es válido. Prueba con EK10."; }
   renderCart();
 });
 $("clearCart").addEventListener("click", function(){
@@ -2005,8 +2013,16 @@ $("clearCart").addEventListener("click", function(){
     qf.querySelector('input[name="color"]').value = "";
     qf.querySelector('input[name="cantidad"]').value = 1;
   }
+  var svcNames = SERVICES.map(function(sv){ return sv.name; });
+  if (prod.value && svcNames.some(function(n){ return prod.value.indexOf(n) !== -1; })) {
+    prod.value = "";
+    qf.querySelector('input[name="color"]').value = "";
+    qf.querySelector('input[name="cantidad"]').value = 1;
+  }
+  $("qCategoria").value = "dtf"; updateCategoria();
+  $("qTipoTrabajo").selectedIndex = 0; $("qTamano").value = "";
   var msg = qf.querySelector('textarea[name="mensaje"]');
-  msg.value = msg.value.split("\n").filter(function(l){ return l.indexOf("Prenda elegida en ") !== 0 && l.indexOf("Pieza elegida en ") !== 0; }).join("\n").trim();
+  msg.value = msg.value.split("\n").filter(function(l){ return l.indexOf("Prenda elegida en ") !== 0 && l.indexOf("Pieza elegida en ") !== 0 && l.indexOf("Servicio elegido en ") !== 0; }).join("\n").trim();
   toast("Pedido vaciado");
 });
 function openCart(){ renderCart(); $("cartItems").scrollTop = 0; $("drawer").classList.add("open"); $("overlay").classList.add("open"); }
@@ -2093,7 +2109,13 @@ function buildQuoteLines(){
      not already in the cart (e.g. a painting service or typed product). */
   var ids = Object.keys(cart);
   var prod = (f.get("producto") || "").trim();
-  var prodInCart = prod && ids.some(function(id){ var p = productById(id); return p && prod.indexOf(p.name.split(" — ")[0]) !== -1; });
+  /* Form products that are NOT cart lines (e.g. a painting service added
+     from "Pide tu servicio") must still appear in the email, as their own
+     line — the old check hid the whole field as soon as any cart product
+     name appeared in it, so the service vanished from the quote. */
+  var extraParts = prod ? prod.split(" + ").filter(function(seg){
+    return !ids.some(function(id){ var p = productById(id); return p && seg.indexOf(p.name.split(" — ")[0]) !== -1; });
+  }) : [];
   if (ids.length) {
     lines.push("Productos en tu pedido (" + cartCount() + " en total):");
     ids.forEach(function(id){
@@ -2101,7 +2123,10 @@ function buildQuoteLines(){
       if (/^(gf|eb|td)\d{10,}$/.test(id)) lines.push("• " + p.name + " (" + CATS[p.cat].name + ")");
       else lines.push("• " + cart[id] + " × " + p.name + " (" + CATS[p.cat].name + ")");
     });
-    if (prod && !prodInCart) lines.push("• " + (catKey === "pintura" ? "1" : (f.get("cantidad") || "1")) + " × " + prod + (catKey === "pintura" ? "" : " (" + (f.get("color") || "—") + ")"));
+    extraParts.forEach(function(seg){
+      if (catKey === "pintura") lines.push("• Servicio: " + seg + " (cotización a domicilio, sin cantidad de prendas)");
+      else lines.push("• " + (f.get("cantidad") || "1") + " × " + seg + " (" + (f.get("color") || "—") + ")");
+    });
   } else {
     lines.push("Producto o servicio: " + (prod || "—"));
     lines.push("Cantidad: " + (f.get("cantidad") || "1"));

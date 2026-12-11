@@ -1409,7 +1409,7 @@ function gfUpdatePerson(){
 }
 function gfUpdateTotal(){
   var total = 0;
-  document.querySelectorAll("#gfDetail input[data-size]").forEach(function(inp){ total += parseInt(inp.value || "0", 10) || 0; });
+  document.querySelectorAll("#gfDetail input[data-size]").forEach(function(inp){ total += Math.min(999, Math.max(0, parseInt(inp.value || "0", 10) || 0)); });
   var t = $("gfTotal"); if (t) t.textContent = total + (total === 1 ? " prenda" : " prendas");
   return total;
 }
@@ -1443,7 +1443,7 @@ $("gfDetail").addEventListener("click", function(e){
     var g = gfState.g; if (!g) return;
     var parts = [], total = 0;
     document.querySelectorAll("#gfDetail input[data-size]").forEach(function(inp){
-      var q = parseInt(inp.value || "0", 10) || 0;
+      var q = Math.min(999, Math.max(0, parseInt(inp.value || "0", 10) || 0));
       if (q > 0) { parts.push(inp.getAttribute("data-size") + ": " + q); total += q; }
     });
     if (total === 0) { toast("Pon al menos 1 en alguna talla"); return; }
@@ -1570,7 +1570,7 @@ function ebRenderDetail(){
 }
 function ebUpdateTotal(){
   var total = 0;
-  document.querySelectorAll("#ebDetail input[data-ebsize]").forEach(function(inp){ total += parseInt(inp.value || "0", 10) || 0; });
+  document.querySelectorAll("#ebDetail input[data-ebsize]").forEach(function(inp){ total += Math.min(999, Math.max(0, parseInt(inp.value || "0", 10) || 0)); });
   var t = $("ebTotal"); if (t) t.textContent = total + (total === 1 ? " prenda" : " prendas");
   return total;
 }
@@ -1609,7 +1609,7 @@ $("ebDetail").addEventListener("click", function(e){
     var g = ebState.g; if (!g) return;
     var parts = [], total = 0;
     document.querySelectorAll("#ebDetail input[data-ebsize]").forEach(function(inp){
-      var q = parseInt(inp.value || "0", 10) || 0;
+      var q = Math.min(999, Math.max(0, parseInt(inp.value || "0", 10) || 0));
       if (q > 0) { parts.push(inp.getAttribute("data-ebsize") + ": " + q); total += q; }
     });
     if (total === 0) { toast("Pon al menos 1 en alguna talla"); return; }
@@ -1853,13 +1853,24 @@ $("searchClose").addEventListener("click", closePanels);
 
 /* ---------- Search ---------- */
 function hideSearchResults(){ $("searchResults").hidden = true; }
+function normSearch(s){
+  return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+function stemSearch(w){
+  if (w.length > 4 && /es$/.test(w)) w = w.slice(0, -2);
+  else if (w.length > 3 && /s$/.test(w)) w = w.slice(0, -1);
+  var syn = { sudadera: "hoodie", playera: "camisa", remera: "camisa", polera: "camisa", cachucha: "gorra" };
+  return syn[w] || w;
+}
 function doSearch(){
-  var q = $("searchInput").value.trim().toLowerCase();
+  var q = normSearch($("searchInput").value.trim());
+  var tokens = q ? q.split(/\s+/).map(stemSearch) : [];
   var cat = $("searchCat").value;
   var hits = PRODUCTS.filter(function(p){
     if (cat && p.cat !== cat) return false;
-    if (!q) return true;
-    return (p.name + " " + p.desc + " " + CATS[p.cat].name).toLowerCase().indexOf(q) !== -1;
+    if (!tokens.length) return true;
+    var hay = normSearch(p.name + " " + p.desc + " " + CATS[p.cat].name);
+    return tokens.every(function(t){ return hay.indexOf(t) !== -1; });
   });
   var grid = $("searchGrid");
   if (!hits.length) {
@@ -1905,6 +1916,7 @@ function renderCart(){
   if (!ids.length && couponApplied) { couponApplied = false; $("couponInput").value = ""; $("couponMsg").hidden = true; }
   $("sendOrder").hidden = !ids.length;
   $("clearCart").hidden = !ids.length;
+  $("cartFoot").hidden = !ids.length;
   if (!ids.length) {
     box.innerHTML = '<div class="empty">Tu pedido está vacío.<br />Agrega camisas, piezas 3D, bordado o servicios y pide tu cotización gratis.</div>';
   } else {
@@ -1924,13 +1936,37 @@ function renderCart(){
   $("shipOut").textContent = $("shipSelect").value === "por-cotizacion" ? "Por cotización" : "Gratis";
   $("discountRow").hidden = !couponApplied;
 }
+function syncQuoteAfterCart(removedId){
+  var qf = $("quoteForm");
+  var prod = qf.querySelector('input[name="producto"]');
+  var msg = qf.querySelector('textarea[name="mensaje"]');
+  if (removedId) {
+    var rp = productById(removedId);
+    var base = rp ? rp.name.split(" — ")[0] : "";
+    var stillThere = base && Object.keys(cart).some(function(id){
+      var p = productById(id); return p && p.name.split(" — ")[0] === base;
+    });
+    if (base && !stillThere) {
+      prod.value = prod.value.split(" + ").filter(function(seg){
+        return seg.indexOf(base) === -1;
+      }).join(" + ");
+      msg.value = msg.value.split("\n").filter(function(l){
+        return !(l.indexOf("elegida en ") !== -1 && l.indexOf(base) !== -1);
+      }).join("\n").trim();
+      if (!prod.value) qf.querySelector('input[name="color"]').value = "";
+    }
+  }
+  qf.querySelector('input[name="cantidad"]').value = cartCount() || 1;
+}
 $("cartItems").addEventListener("click", function(e){
   var inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]"), rem = e.target.closest("[data-remove]");
+  var removedId = null;
   if (inc) { cart[inc.getAttribute("data-inc")]++; }
-  else if (dec) { var id = dec.getAttribute("data-dec"); cart[id]--; if (cart[id] <= 0) delete cart[id]; }
-  else if (rem) { delete cart[rem.getAttribute("data-remove")]; }
+  else if (dec) { var id = dec.getAttribute("data-dec"); cart[id]--; if (cart[id] <= 0) { delete cart[id]; removedId = id; } }
+  else if (rem) { removedId = rem.getAttribute("data-remove"); delete cart[removedId]; }
   else return;
   renderCart();
+  syncQuoteAfterCart(removedId);
 });
 document.addEventListener("click", function(e){
   var b = e.target.closest("[data-add]");
@@ -2120,7 +2156,7 @@ function buildQuoteLines(){
     lines.push("Productos en tu pedido (" + cartCount() + " en total):");
     ids.forEach(function(id){
       var p = productById(id); if (!p) return;
-      if (/^(gf|eb|td)\d{10,}$/.test(id)) lines.push("• " + p.name + " (" + CATS[p.cat].name + ")");
+      if (/^(gf|eb|td)\d{10,}$/.test(id)) lines.push("• " + cart[id] + " × " + p.name + " (" + CATS[p.cat].name + ")");
       else lines.push("• " + cart[id] + " × " + p.name + " (" + CATS[p.cat].name + ")");
     });
     extraParts.forEach(function(seg){
@@ -2136,7 +2172,7 @@ function buildQuoteLines(){
     lines.push("Tamaño aproximado / habitaciones: " + (f.get("tamano") || "—"));
     lines.push("Entrega: cotización gratis a domicilio (sin envío)");
   } else {
-    if (!ids.length || (prod && !prodInCart)) lines.push("Color y modelo: " + (f.get("color") || "—"));
+    if (!ids.length || extraParts.length) lines.push("Color y modelo: " + (f.get("color") || "—"));
     if (catKey === "dtf") {
       lines.push("Lado del diseño: " + (f.get("lado") || "frente"));
       lines.push("Ancho del diseño: " + (f.get("ancho") ? f.get("ancho") + " cm (máx. 33)" : "—"));

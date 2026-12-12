@@ -31,7 +31,7 @@
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:92px}
 @media(max-width:760px){html{scroll-padding-top:150px}}
-body{margin:0;font-family:Sora,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden}
+html{overflow-x:hidden;overflow-x:clip}body{margin:0;font-family:Sora,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden;overflow-x:clip}
 h1,h2,h3,.display{font-family:Archivo,Sora,sans-serif}
 img{max-width:100%;display:block}
 button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{min-height:2.5rem}
@@ -616,7 +616,8 @@ footer .bigbrand em{font-style:normal;color:var(--yellow)}
           <label>Nombre *<input name="nombre" required autocomplete="given-name" placeholder="Tu nombre" /></label>
           <label>Apellido *<input name="apellido" required autocomplete="family-name" placeholder="Tu apellido" /></label>
           <label>Tu correo *<input name="email" type="email" required autocomplete="email" placeholder="Para responderte la cotización" /></label>
-          <label>Ciudad / Estado<input name="ciudad" autocomplete="address-level2" placeholder="Ej. Utah" /></label>
+          <label>Tu teléfono (opcional)<input name="telefono" type="tel" autocomplete="tel" placeholder="Por si prefieres que te llamemos" /></label>
+          <label>Ciudad / Estado<input name="ciudad" autocomplete="address-level2" placeholder="Ej. Ciudad, Utah" /></label>
         </div>
         <p class="formsec">Tu pedido</p>
         <div class="formgrid">
@@ -629,7 +630,7 @@ footer .bigbrand em{font-style:normal;color:var(--yellow)}
             </select>
           </label>
           <label>Producto o servicio *<input name="producto" id="qProducto" required placeholder="Ej. Camisa frente + espalda" /></label>
-          <label>Cantidad *<input name="cantidad" type="number" min="1" value="1" required /></label>
+          <label>Cantidad *<input name="cantidad" type="number" min="1" max="9999" step="1" value="1" required /></label>
           <label id="qColorWrap">Color y modelo<input name="color" placeholder="Ej. Negra, Gildan G500" /></label>
         </div>
         <div id="qDtfFields">
@@ -638,8 +639,8 @@ footer .bigbrand em{font-style:normal;color:var(--yellow)}
             <label>¿Dónde va el diseño?
               <select name="lado" id="qLado"><option value="frente">Solo frente</option><option value="frente-espalda">Frente + espalda</option><option value="espalda">Solo espalda</option></select>
             </label>
-            <label>Ancho del diseño (cm)<input name="ancho" id="qAncho" type="number" min="1" max="60" step="0.5" placeholder="Máx. 33 cm" /></label>
-            <label>Alto en la espalda (cm)<input name="alto" id="qAlto" type="number" min="1" max="60" step="0.5" placeholder="Máx. 35 cm" /></label>
+            <label>Ancho del diseño (cm)<input name="ancho" id="qAncho" type="number" min="1" max="33" step="0.5" placeholder="Máx. 33 cm" /></label>
+            <label>Alto en la espalda (cm)<input name="alto" id="qAlto" type="number" min="1" max="35" step="0.5" placeholder="Máx. 35 cm" /></label>
           </div>
           <div class="limitbox" id="limitBox"><b>Límites del diseño</b>Ancho máximo 33 cm · Alto máximo en la espalda 35 cm. No hacemos diseños que cubran toda la espalda de lado a lado: si tu diseño es más grande, lo ajustamos a 33 cm.</div>
         </div>
@@ -1449,13 +1450,31 @@ $("gfDetail").addEventListener("click", function(e){
     if (total === 0) { toast("Pon al menos 1 en alguna talla"); return; }
     var locName = { "frente":"Solo frente", "frente-espalda":"Frente + espalda", "espalda":"Solo espalda", "pecho":"Pecho izquierdo", "manga":"Manga" }[gfState.loc];
     var summary = g.name + " — " + gfState.color + " — " + parts.join(", ") + " — " + locName;
-    var pid = "gf" + Date.now();
-    PRODUCTS.push({ id: pid, cat: gfState.cat, name: summary, desc: g.brand + " · " + g.fabric + " · " + g.fit + " · Diseño: " + locName, meta: [g.brand, gfState.color, total + " prendas"], time: "Según cotización" });
-    cart[pid] = total;
-    renderCart();
+    var gfSizes = sizesFromParts(parts);
+    var gfKey = g.id + "|" + gfState.cat + "|" + gfState.color + "|" + gfState.loc;
+    var gfColorText = g.brand + " · " + gfState.color + " · " + parts.join(", ");
     var gfMsg = (gfState.pkg ? "Paquete: " + gfState.pkg + ". " : "") + "Prenda elegida en Busca tu prenda: " + summary + ". Trabajo: " + (gfState.cat === "dtf" ? "Estampado DTF" : "Bordado") + ".";
+    var gfExist = findDynLine(gfKey);
+    if (gfExist) {
+      var gfOldSummary = gfExist.name, gfOldColor = gfExist.restore ? gfExist.restore.colorText : "";
+      gfExist.dynSizes = mergeSizes(gfExist.dynSizes, gfSizes);
+      parts = partsFromSizes(gfExist.dynSizes);
+      total = parts.reduce(function(s, p){ return s + (parseInt(p.split(": ")[1], 10) || 0); }, 0);
+      summary = g.name + " — " + gfState.color + " — " + parts.join(", ") + " — " + locName;
+      gfExist.name = summary; gfExist.meta[2] = total + " prendas";
+      gfColorText = g.brand + " · " + gfState.color + " · " + parts.join(", ");
+      gfMsg = (gfState.pkg ? "Paquete: " + gfState.pkg + ". " : "") + "Prenda elegida en Busca tu prenda: " + summary + ". Trabajo: " + (gfState.cat === "dtf" ? "Estampado DTF" : "Bordado") + ".";
+      cart[gfExist.id] = total;
+      renderCart();
+      syncMergedLine(gfExist, gfOldSummary, gfOldColor, gfColorText, gfMsg);
+    } else {
+      var pid = "gf" + Date.now();
+      PRODUCTS.push({ id: pid, cat: gfState.cat, name: summary, desc: g.brand + " · " + g.fabric + " · " + g.fit + " · Diseño: " + locName, meta: [g.brand, gfState.color, total + " prendas"], time: "Según cotización", dyn: 1, dynKey: gfKey, dynSizes: gfSizes, restore: { cat: gfState.cat, baseName: g.name, colorText: gfColorText, msgLine: gfMsg } });
+      cart[pid] = total;
+      renderCart();
+      appendQuoteProduct(gfState.cat, g.name, gfColorText, total, gfMsg);
+    }
     gfState.pkg = null;
-    appendQuoteProduct(gfState.cat, g.name, g.brand + " · " + gfState.color + " · " + parts.join(", "), total, gfMsg);
     var ladoMap = { "frente":"frente", "frente-espalda":"frente-espalda", "espalda":"espalda", "pecho":"frente", "manga":"frente" };
     $("qLado").value = ladoMap[gfState.loc];
     showView("home");
@@ -1615,13 +1634,31 @@ $("ebDetail").addEventListener("click", function(e){
     if (total === 0) { toast("Pon al menos 1 en alguna talla"); return; }
     var locName = { "pecho":"Pecho izquierdo", "espalda":"Espalda", "gorra":"Frente de gorra", "manga":"Manga" }[ebState.loc];
     var summary = g.name + " — " + ebState.color + " — " + parts.join(", ") + " — Bordado: " + locName;
-    var pid = "eb" + Date.now();
-    PRODUCTS.push({ id: pid, cat: "emb", name: summary, desc: g.brand + " · " + g.fabric + " · Bordado: " + locName, meta: [g.brand, ebState.color, total + " prendas"], time: "Según cotización" });
-    cart[pid] = total;
-    renderCart();
+    var ebSizes = sizesFromParts(parts);
+    var ebKey = g.id + "|emb|" + ebState.color + "|" + ebState.loc;
+    var ebColorText = g.brand + " · " + ebState.color + " · " + parts.join(", ");
     var ebMsg = (ebState.pkg ? "Paquete: " + ebState.pkg + ". " : "") + "Prenda elegida en Busca tu prenda para bordar: " + summary + ". Trabajo: Bordado.";
+    var ebExist = findDynLine(ebKey);
+    if (ebExist) {
+      var ebOldSummary = ebExist.name, ebOldColor = ebExist.restore ? ebExist.restore.colorText : "";
+      ebExist.dynSizes = mergeSizes(ebExist.dynSizes, ebSizes);
+      parts = partsFromSizes(ebExist.dynSizes);
+      total = parts.reduce(function(s, p){ return s + (parseInt(p.split(": ")[1], 10) || 0); }, 0);
+      summary = g.name + " — " + ebState.color + " — " + parts.join(", ") + " — Bordado: " + locName;
+      ebExist.name = summary; ebExist.meta[2] = total + " prendas";
+      ebColorText = g.brand + " · " + ebState.color + " · " + parts.join(", ");
+      ebMsg = (ebState.pkg ? "Paquete: " + ebState.pkg + ". " : "") + "Prenda elegida en Busca tu prenda para bordar: " + summary + ". Trabajo: Bordado.";
+      cart[ebExist.id] = total;
+      renderCart();
+      syncMergedLine(ebExist, ebOldSummary, ebOldColor, ebColorText, ebMsg);
+    } else {
+      var pid = "eb" + Date.now();
+      PRODUCTS.push({ id: pid, cat: "emb", name: summary, desc: g.brand + " · " + g.fabric + " · Bordado: " + locName, meta: [g.brand, ebState.color, total + " prendas"], time: "Según cotización", dyn: 1, dynKey: ebKey, dynSizes: ebSizes, restore: { cat: "emb", baseName: g.name, colorText: ebColorText, msgLine: ebMsg } });
+      cart[pid] = total;
+      renderCart();
+      appendQuoteProduct("emb", g.name, ebColorText, total, ebMsg);
+    }
     ebState.pkg = null;
-    appendQuoteProduct("emb", g.name, g.brand + " · " + ebState.color + " · " + parts.join(", "), total, ebMsg);
     showView("home");
     setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 120);
     toast("Agregado a tu cotización: " + g.name + " · " + ebState.color);
@@ -1747,19 +1784,33 @@ $("tdDetail").addEventListener("click", function(e){
   if (e.target.closest("#tdBack")) { $("tdDetail").classList.remove("open"); $("tdDetail").innerHTML = ""; $("tdGrid").scrollIntoView({ behavior:"smooth", block:"start" }); return; }
   if (e.target.closest("#tdAdd")) {
     var x = tdState.p; if (!x) return;
+    tdState.qty = Math.min(999, Math.max(1, parseInt(tdState.qty, 10) || 1));
     var summary = x.name + " — " + tdState.material + " — " + tdState.color + " — " + tdState.qty + (tdState.qty === 1 ? " pieza" : " piezas");
-    var pid = "td" + Date.now();
-    PRODUCTS.push({ id: pid, cat: "p3d", name: summary, desc: x.type + " · " + x.use + " · Material " + tdState.material, meta: [tdState.material, tdState.color, tdState.qty + " piezas"], time: "Según cotización" });
-    cart[pid] = tdState.qty;
-    renderCart();
-    appendQuoteProduct("p3d", x.name, tdState.material + " · " + tdState.color, tdState.qty, "Pieza elegida en Busca tu pieza 3D: " + summary + ". Trabajo: Impresión 3D.");
+    var tdKey = x.id + "|" + tdState.material + "|" + tdState.color;
+    var tdColorText = tdState.material + " · " + tdState.color;
+    var tdExist = findDynLine(tdKey);
+    if (tdExist) {
+      var tdOldSummary = tdExist.name, tdOldColor = tdExist.restore ? tdExist.restore.colorText : "";
+      var tdNewQty = Math.min(999, cart[tdExist.id] + tdState.qty);
+      summary = x.name + " — " + tdState.material + " — " + tdState.color + " — " + tdNewQty + (tdNewQty === 1 ? " pieza" : " piezas");
+      tdExist.name = summary; tdExist.meta[2] = tdNewQty + " piezas";
+      cart[tdExist.id] = tdNewQty;
+      renderCart();
+      syncMergedLine(tdExist, tdOldSummary, tdOldColor, tdColorText, "Pieza elegida en Busca tu pieza 3D: " + summary + ". Trabajo: Impresión 3D.");
+    } else {
+      var pid = "td" + Date.now();
+      PRODUCTS.push({ id: pid, cat: "p3d", name: summary, desc: x.type + " · " + x.use + " · Material " + tdState.material, meta: [tdState.material, tdState.color, tdState.qty + " piezas"], time: "Según cotización", dyn: 1, dynKey: tdKey, restore: { cat: "p3d", baseName: x.name, colorText: tdColorText, msgLine: "Pieza elegida en Busca tu pieza 3D: " + summary + ". Trabajo: Impresión 3D." } });
+      cart[pid] = tdState.qty;
+      renderCart();
+      appendQuoteProduct("p3d", x.name, tdColorText, tdState.qty, "Pieza elegida en Busca tu pieza 3D: " + summary + ". Trabajo: Impresión 3D.");
+    }
     showView("home");
     setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 120);
     toast("Agregado a tu cotización: " + x.name + " · " + tdState.color);
   }
 });
 $("tdDetail").addEventListener("input", function(e){
-  if (e.target.id === "tdQty") { tdState.qty = Math.max(1, parseInt(e.target.value || "1", 10) || 1); tdRenderDetail(); }
+  if (e.target.id === "tdQty") { tdState.qty = Math.min(999, Math.max(1, parseInt(e.target.value || "1", 10) || 1)); tdRenderDetail(); }
 });
 
 /* ---------- Pide tu servicio (Painting & Cleaning) ---------- */
@@ -1802,6 +1853,7 @@ $("svcAdd").addEventListener("click", function(){
   var tipo = $("svcTipo").value;
   var tam = $("svcTamano").value.trim();
   var fecha = $("svcFecha").value;
+  if (fecha && fecha < todayLocal()) { toast("Elige una fecha de hoy en adelante para tu servicio"); $("svcFecha").focus(); return; }
   var msg = $("svcMensaje").value.trim();
   appendQuoteProduct("pintura", sv.name, null, null, "Servicio elegido en Pide tu servicio: " + sv.name + ". Tipo de trabajo: " + tipo + ". Tamaño / habitaciones: " + (tam || "—") + ". Fecha deseada: " + (fecha || "—") + ". " + (msg ? "Detalles: " + msg : ""));
   var tipoMap = { "Casas de producción":"Pintura — casas de producción", "Casa completa":"Pintura — casa completa", "Una o varias habitaciones":"Pintura — una habitación", "Solo retoques":"Touch up (retoques)", "Exterior":"Pintura — exterior de casa", "Limpieza de casas":"Limpieza de casas", "Limpieza profunda":"Limpieza profunda" };
@@ -1891,17 +1943,45 @@ function doSearch(){
   window.scrollTo({ top: Math.max(0, y), behavior:"smooth" });
 }
 $("searchForm").addEventListener("submit", function(e){ e.preventDefault(); doSearch(); });
+var searchDebounce = null;
+$("searchInput").addEventListener("input", function(){ clearTimeout(searchDebounce); searchDebounce = setTimeout(function(){ var v = $("searchInput").value.trim(); if (v.length >= 2) doSearch(); else if (!v) hideSearchResults(); }, 250); });
 $("searchGrid").addEventListener("click", function(e){
   var b = e.target.closest("[data-goto]");
   if (!b) return;
   closePanels(); showView(b.getAttribute("data-goto"));
 });
 
-/* ---------- Cart (in-memory only) ---------- */
+/* ---------- Cart (saved on this device so a reload keeps the order) ---------- */
 var cart = {}; /* id -> qty */
 var couponApplied = false;
 function cartCount(){ return Object.keys(cart).reduce(function(s,k){ return s + cart[k]; }, 0); }
 function productById(id){ for (var i=0;i<PRODUCTS.length;i++) if (PRODUCTS[i].id === id) return PRODUCTS[i]; return null; }
+function sizesFromParts(parts){ var o = {}; parts.forEach(function(p){ var m = p.split(": "); o[m[0]] = parseInt(m[1], 10) || 0; }); return o; }
+function partsFromSizes(o){ return Object.keys(o).filter(function(k){ return o[k] > 0; }).map(function(k){ return k + ": " + o[k]; }); }
+function mergeSizes(a, b){ var o = {}; Object.keys(a || {}).forEach(function(k){ o[k] = a[k]; }); Object.keys(b || {}).forEach(function(k){ o[k] = Math.min(999, (o[k] || 0) + b[k]); }); return o; }
+function findDynLine(key){ for (var i = 0; i < PRODUCTS.length; i++) { var p = PRODUCTS[i]; if (p.dynKey === key && cart[p.id] != null) return p; } return null; }
+function syncMergedLine(p, oldSummary, oldColorText, newColorText, msgLine){
+  var qf = $("quoteForm");
+  var msg = qf.querySelector('textarea[name="mensaje"]');
+  var col = qf.querySelector('input[name="color"]');
+  if (oldSummary && msg.value.indexOf(oldSummary) !== -1) msg.value = msg.value.split(oldSummary).join(p.name);
+  if (oldColorText && col.value.indexOf(oldColorText) !== -1) col.value = col.value.split(oldColorText).join("").replace(/^\s*·\s*/, "").replace(/\s*·\s*$/, "").replace(/\s*·\s*·\s*/g, " · ").trim();
+  if (p.restore) { p.restore.colorText = newColorText; if (p.restore.msgLine && oldSummary) p.restore.msgLine = p.restore.msgLine.split(oldSummary).join(p.name); }
+  appendQuoteProduct(p.restore.cat, p.restore.baseName, newColorText, cart[p.id], msg.value.indexOf(p.name) !== -1 ? null : msgLine);
+}
+function saveCart(){ try { localStorage.setItem("ek-cart-v1", JSON.stringify({ cart: cart, coupon: couponApplied, dyn: PRODUCTS.filter(function(p){ return p.dyn; }) })); } catch (e) {} }
+function restoreCart(){
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem("ek-cart-v1") || "null"); } catch (e) {}
+  if (!saved || !saved.cart) return;
+  (saved.dyn || []).forEach(function(p){ if (p && typeof p.id === "string" && typeof p.name === "string" && CATS[p.cat] && !productById(p.id)) PRODUCTS.push(p); });
+  var clean = {};
+  Object.keys(saved.cart).forEach(function(id){ var q = parseInt(saved.cart[id], 10); if (productById(id) && q > 0) clean[id] = Math.min(999, q); });
+  cart = clean;
+  couponApplied = !!saved.coupon && Object.keys(cart).length > 0;
+  if (couponApplied) { $("couponInput").value = "EK10"; var cm = $("couponMsg"); cm.hidden = false; cm.className = "couponmsg"; cm.textContent = "✓ Cupón EK10 aplicado: 10% de descuento en tu cotización."; }
+  Object.keys(cart).forEach(function(id){ var p = productById(id); if (!p) return; if (p.restore) appendQuoteProduct(p.restore.cat, p.restore.baseName, p.restore.colorText, cart[id], p.restore.msgLine); else appendQuoteProduct(p.cat, p.name, null, cart[id], null); });
+}
 
 var toastTimer = null;
 function toast(msg){
@@ -1935,6 +2015,7 @@ function renderCart(){
   }
   $("shipOut").textContent = $("shipSelect").value === "por-cotizacion" ? "Por cotización" : "Gratis";
   $("discountRow").hidden = !couponApplied;
+  saveCart();
 }
 function syncQuoteAfterCart(removedId){
   var qf = $("quoteForm");
@@ -2066,6 +2147,7 @@ function closeCart(){ $("drawer").classList.remove("open"); $("overlay").classLi
 $("openCart").addEventListener("click", openCart);
 $("closeCart").addEventListener("click", closeCart);
 $("overlay").addEventListener("click", closeCart);
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") { closeCart(); closePanels(); } });
 $("sendOrder").addEventListener("click", function(){
   var ids = Object.keys(cart);
   if (!ids.length) { toast("Tu pedido está vacío — agrega algo primero"); return; }
@@ -2101,13 +2183,20 @@ function appendQuoteProduct(catKey, producto, colorText, qty, msgLine){
 /* ---------- Quote form ---------- */
 function checkLimits(){
   var box = $("limitBox");
-  var w = parseFloat($("qAncho").value), h = parseFloat($("qAlto").value);
-  var bad = (w && w > 33) || (h && h > 35);
-  box.className = "limitbox " + (bad ? "warn" : "ok");
-  box.innerHTML = bad
-    ? "<b>⚠ Tu diseño pasa el límite</b>Ancho máximo 33 cm · alto máximo en la espalda 35 cm. Lo ajustamos a 33 cm para poder hacerlo — menciónalo al enviar y lo confirmamos en tu cotización."
+  var wEl = $("qAncho"), hEl = $("qAlto");
+  var w = parseFloat(wEl.value), h = parseFloat(hEl.value);
+  var adjusted = false;
+  if (w && w > 33) { wEl.value = 33; w = 33; adjusted = true; }
+  if (h && h > 35) { hEl.value = 35; h = 35; adjusted = true; }
+  if (w && w < 0) wEl.value = "";
+  if (h && h < 0) hEl.value = "";
+  box.className = "limitbox " + (adjusted ? "warn" : "ok");
+  box.innerHTML = adjusted
+    ? "<b>⚠ Ajustamos tu diseño al límite</b>Ancho máximo 33 cm · alto máximo en la espalda 35 cm. Dejamos tu medida en el máximo para poder hacerlo — lo confirmamos en tu cotización."
     : "<b>Límites del diseño ✓</b>Ancho máximo 33 cm · Alto máximo en la espalda 35 cm. No hacemos diseños que cubran toda la espalda de lado a lado: si tu diseño es más grande, lo ajustamos a 33 cm.";
 }
+function todayLocal(){ var t = new Date(); var m = ("0" + (t.getMonth() + 1)).slice(-2), d = ("0" + t.getDate()).slice(-2); return t.getFullYear() + "-" + m + "-" + d; }
+function setSvcMinDate(){ var f = $("svcFecha"); if (f) f.min = todayLocal(); }
 $("qAncho").addEventListener("input", checkLimits);
 $("qAlto").addEventListener("input", checkLimits);
 function updateCategoria(){
@@ -2140,6 +2229,7 @@ function buildQuoteLines(){
     "",
     "Categoría: " + CATS[catKey].name
   ];
+  if ((f.get("telefono") || "").trim()) lines.splice(4, 0, "Mi teléfono (opcional): " + f.get("telefono").trim());
   /* The email lists the whole cart, not just the form's last product:
      every cart line with its quantity, plus the form product when it is
      not already in the cart (e.g. a painting service or typed product). */
@@ -2175,8 +2265,12 @@ function buildQuoteLines(){
     if (!ids.length || extraParts.length) lines.push("Color y modelo: " + (f.get("color") || "—"));
     if (catKey === "dtf") {
       lines.push("Lado del diseño: " + (f.get("lado") || "frente"));
-      lines.push("Ancho del diseño: " + (f.get("ancho") ? f.get("ancho") + " cm (máx. 33)" : "—"));
-      lines.push("Alto en la espalda: " + (f.get("alto") ? f.get("alto") + " cm (máx. 35)" : "—"));
+      var anchoN = parseFloat(f.get("ancho")), altoN = parseFloat(f.get("alto"));
+      var anchoTxt = "—", altoTxt = "—";
+      if (anchoN && anchoN > 0) anchoTxt = anchoN > 33 ? "33 cm (ajustado al máximo 33)" : anchoN + " cm (máx. 33)";
+      if (altoN && altoN > 0) altoTxt = altoN > 35 ? "35 cm (ajustado al máximo 35)" : altoN + " cm (máx. 35)";
+      lines.push("Ancho del diseño: " + anchoTxt);
+      lines.push("Alto en la espalda: " + altoTxt);
     }
     lines.push("Entrega: " + (entrega ? entrega.value : "Recoger en persona (gratis)"));
   }
@@ -2197,6 +2291,8 @@ function fallbackCopy(text){
   document.body.removeChild(ta);
 }
 $("copyQuote").addEventListener("click", function(){
+  var prodVal = ($("quoteForm").querySelector('input[name="producto"]').value || "").trim();
+  if (!Object.keys(cart).length && !prodVal) { toast("Primero agrega un producto o escribe qué necesitas"); $("quoteForm").querySelector('input[name="producto"]').focus(); return; }
   var q = buildQuoteLines();
   var text = q.lines.join("\n");
   function done(){ toast("Cotización copiada — pégala en tu correo"); }
@@ -2225,8 +2321,10 @@ function bindReveals(){
   setTimeout(function(){ document.querySelectorAll(".view.active .rv:not(.in)").forEach(revealEl); }, 1600);
 }
 bindReveals();
+restoreCart();
 renderCart();
 checkLimits();
+setSvcMinDate();
 
 /* EK10 toast: slim pill docked at the very bottom edge (below the hero
    content, over the wave/marquee band), dismisses itself after 3 seconds. */

@@ -409,6 +409,8 @@ footer .bigbrand em{font-style:normal;color:var(--yellow)}
 .gf-total b{color:var(--blue)}
 .prod .pic:has(> img){height:150px;overflow:hidden;padding:0}
 .prod .pic img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:640px){input,select,textarea{font-size:16px!important}}
+footer a{padding:9px 0;margin:0}
 </style>
 </head>
 <body>
@@ -615,8 +617,8 @@ footer .bigbrand em{font-style:normal;color:var(--yellow)}
         <div class="formgrid">
           <label>Nombre *<input name="nombre" required autocomplete="given-name" placeholder="Tu nombre" /></label>
           <label>Apellido *<input name="apellido" required autocomplete="family-name" placeholder="Tu apellido" /></label>
-          <label>Tu correo *<input name="email" type="email" required autocomplete="email" placeholder="Para responderte la cotización" /></label>
-          <label>Tu teléfono (opcional)<input name="telefono" type="tel" autocomplete="tel" placeholder="Por si prefieres que te llamemos" /></label>
+          <label>Tu correo *<input name="email" type="email" required autocomplete="email" placeholder="Para responderte" /></label>
+          <label>Tu teléfono (opcional)<input name="telefono" type="tel" autocomplete="tel" placeholder="Por si prefieres llamada" /></label>
           <label>Ciudad / Estado<input name="ciudad" autocomplete="address-level2" placeholder="Ej. Ciudad, Utah" /></label>
         </div>
         <p class="formsec">Tu pedido</p>
@@ -1861,6 +1863,7 @@ $("svcAdd").addEventListener("click", function(){
   var qt = tipoMap[tipo] || tipoBySvc[sv.id];
   if (qt) $("qTipoTrabajo").value = qt;
   $("qTamano").value = tam;
+  saveCart();
   showView("home");
   setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 120);
   toast("Tu servicio está listo en la cotización: " + sv.name);
@@ -1869,6 +1872,7 @@ $("svcAdd").addEventListener("click", function(){
 /* ---------- Router ---------- */
 var VIEWS = { home:"view-home", dtf:"view-dtf", p3d:"view-p3d", emb:"view-emb", pintura:"view-pintura", prendas:"view-prendas", embfinder:"view-embfinder", p3dfinder:"view-p3dfinder", servicios:"view-servicios", about:"view-about", terminos:"view-terminos", seguridad:"view-seguridad" };
 function showView(key){
+  $("toast").classList.remove("show"); $("couponToast").classList.remove("show");
   Object.keys(VIEWS).forEach(function(k){ $(VIEWS[k]).classList.toggle("active", k === key); });
   hideSearchResults();
   window.scrollTo({ top:0, behavior:"smooth" });
@@ -1919,6 +1923,7 @@ function doSearch(){
   var tokens = q ? q.split(/\s+/).map(stemSearch) : [];
   var cat = $("searchCat").value;
   var hits = PRODUCTS.filter(function(p){
+    if (p.dyn) return false;
     if (cat && p.cat !== cat) return false;
     if (!tokens.length) return true;
     var hay = normSearch(p.name + " " + p.desc + " " + CATS[p.cat].name);
@@ -1930,7 +1935,7 @@ function doSearch(){
   } else {
     grid.innerHTML = hits.map(function(p){
       var c = CATS[p.cat];
-      return '<button class="sres-card" data-goto="'+p.cat+'"><b>'+p.name+'</b><span>'+p.desc+'</span><em>'+c.name+' · Precio por cotización</em></button>';
+      return '<button class="sres-card" data-goto="'+p.cat+'" data-pid="'+p.id+'"><b>'+p.name+'</b><span>'+p.desc+'</span><em>'+c.name+' · Precio por cotización</em></button>';
     }).join("");
   }
   $("searchCount").textContent = hits.length + (hits.length === 1 ? " resultado" : " resultados") + (q ? ' para “'+$("searchInput").value.trim()+'”' : "");
@@ -1944,11 +1949,30 @@ function doSearch(){
 }
 $("searchForm").addEventListener("submit", function(e){ e.preventDefault(); doSearch(); });
 var searchDebounce = null;
-$("searchInput").addEventListener("input", function(){ clearTimeout(searchDebounce); searchDebounce = setTimeout(function(){ var v = $("searchInput").value.trim(); if (v.length >= 2) doSearch(); else if (!v) hideSearchResults(); }, 250); });
+$("searchInput").addEventListener("input", function(){ clearTimeout(searchDebounce); searchDebounce = setTimeout(function(){ var v = $("searchInput").value.trim(); if (v.length >= 2) doSearch(); else hideSearchResults(); }, 250); });
 $("searchGrid").addEventListener("click", function(e){
-  var b = e.target.closest("[data-goto]");
+  var b = e.target.closest("[data-pid]");
   if (!b) return;
-  closePanels(); showView(b.getAttribute("data-goto"));
+  var p = productById(b.getAttribute("data-pid"));
+  closePanels();
+  if (!p) return;
+  if (p.cat === "dtf") {
+    gfState.pkg = p.name;
+    showView("prendas");
+    gfOpen(({dtf1:"g01",dtf2:"g01",dtf3:"g09",dtf4:"g01",dtf5:"g01",dtf6:"g01"})[p.id] || "g01",
+           ({dtf1:"frente",dtf2:"frente-espalda",dtf3:"frente-espalda",dtf4:"frente-espalda",dtf5:"frente-espalda",dtf6:"frente"})[p.id]);
+  } else if (p.cat === "emb") {
+    ebState.pkg = p.name;
+    showView("embfinder");
+    ebOpen(({e1:"eb08",e2:"eb08",e3:"eb01",e4:"eb04",e5:"eb01"})[p.id] || "eb01",
+           ({e1:"gorra",e2:"gorra",e3:"pecho",e4:"pecho",e5:"espalda"})[p.id]);
+  } else if (p.cat === "p3d") {
+    showView("p3dfinder");
+    tdOpen(({p1:"td03",p2:"td04",p3:"td05",p4:"td06",p5:"td01",p6:"td07"})[p.id] || "td01");
+  } else {
+    var qb = document.querySelector('[data-quote="' + p.id + '"]');
+    if (qb) qb.click(); else showView("pintura");
+  }
 });
 
 /* ---------- Cart (saved on this device so a reload keeps the order) ---------- */
@@ -1969,7 +1993,54 @@ function syncMergedLine(p, oldSummary, oldColorText, newColorText, msgLine){
   if (p.restore) { p.restore.colorText = newColorText; if (p.restore.msgLine && oldSummary) p.restore.msgLine = p.restore.msgLine.split(oldSummary).join(p.name); }
   appendQuoteProduct(p.restore.cat, p.restore.baseName, newColorText, cart[p.id], msg.value.indexOf(p.name) !== -1 ? null : msgLine);
 }
-function saveCart(){ try { localStorage.setItem("ek-cart-v1", JSON.stringify({ cart: cart, coupon: couponApplied, dyn: PRODUCTS.filter(function(p){ return p.dyn; }) })); } catch (e) {} }
+function rebuildDyn(p, qty){
+  var seg = p.name.split(" — "); var det = seg.splice(-3); var baseName = seg.join(" — ");
+  if (det.length < 3) return null;
+  var oldName = p.name, name, colorText, msgLine;
+  if (/^td/.test(p.id)) {
+    name = baseName + " — " + det[0] + " — " + det[1] + " — " + qty + (qty === 1 ? " pieza" : " piezas");
+    colorText = det[0] + " · " + det[1];
+    msgLine = "Pieza elegida en Busca tu pieza 3D: " + name + ". Trabajo: Impresión 3D.";
+    p.meta[2] = qty + " piezas";
+  } else {
+    var sizes = p.dynSizes || sizesFromParts(det[1].split(", "));
+    var keys = Object.keys(sizes);
+    if (!keys.length) return null;
+    var sum = keys.reduce(function(s, k){ return s + sizes[k]; }, 0);
+    while (sum < qty) { sizes[keys[0]]++; sum++; }
+    while (sum > qty) { for (var i = keys.length - 1; i >= 0; i--) { if (sizes[keys[i]] > 0) { sizes[keys[i]]--; sum--; break; } } }
+    p.dynSizes = sizes;
+    var parts = partsFromSizes(sizes);
+    name = baseName + " — " + det[0] + " — " + parts.join(", ") + " — " + det[2];
+    colorText = p.meta[0] + " · " + det[0] + " · " + parts.join(", ");
+    var prefix = "";
+    if (p.restore && p.restore.msgLine && p.restore.msgLine.indexOf("Paquete: ") === 0) prefix = p.restore.msgLine.split(". ")[0] + ". ";
+    msgLine = /^eb/.test(p.id)
+      ? prefix + "Prenda elegida en Busca tu prenda para bordar: " + name + ". Trabajo: Bordado."
+      : prefix + "Prenda elegida en Busca tu prenda: " + name + ". Trabajo: " + (p.cat === "dtf" ? "Estampado DTF" : "Bordado") + ".";
+    p.meta[2] = qty + " prendas";
+  }
+  p.name = name;
+  if (p.restore) { p.restore.colorText = colorText; p.restore.msgLine = msgLine; }
+  return { oldName: oldName, name: name, colorText: colorText, msgLine: msgLine };
+}
+function saveCart(){
+  try {
+    var qf = $("quoteForm");
+    var prod = qf.querySelector('input[name="producto"]').value || "";
+    var svcNames = SERVICES.map(function(sv){ return sv.name; });
+    var svcSegs = prod ? prod.split(" + ").filter(function(seg){ return svcNames.indexOf(seg) !== -1; }) : [];
+    var svcMsgs = (qf.querySelector('textarea[name="mensaje"]').value || "").split("\n").filter(function(l){ return l.indexOf("Servicio elegido en Pide tu servicio: ") === 0; });
+    var entregaEl = qf.querySelector('input[name="entrega"]:checked');
+    localStorage.setItem("ek-cart-v1", JSON.stringify({
+      cart: cart, coupon: couponApplied, dyn: PRODUCTS.filter(function(p){ return p.dyn; }),
+      svc: svcSegs.length ? { names: svcSegs, msgs: svcMsgs, tipo: $("qTipoTrabajo").value, tamano: $("qTamano").value } : null,
+      design: { lado: $("qLado").value, ancho: $("qAncho").value, alto: $("qAlto").value },
+      entrega: entregaEl ? entregaEl.value : null,
+      categoria: $("qCategoria").value
+    }));
+  } catch (e) {}
+}
 function restoreCart(){
   var saved = null;
   try { saved = JSON.parse(localStorage.getItem("ek-cart-v1") || "null"); } catch (e) {}
@@ -1978,9 +2049,27 @@ function restoreCart(){
   var clean = {};
   Object.keys(saved.cart).forEach(function(id){ var q = parseInt(saved.cart[id], 10); if (productById(id) && q > 0) clean[id] = Math.min(999, q); });
   cart = clean;
+  Object.keys(cart).forEach(function(id){ var p = productById(id); if (p && p.dyn) rebuildDyn(p, cart[id]); });
   couponApplied = !!saved.coupon && Object.keys(cart).length > 0;
   if (couponApplied) { $("couponInput").value = "EK10"; var cm = $("couponMsg"); cm.hidden = false; cm.className = "couponmsg"; cm.textContent = "✓ Cupón EK10 aplicado: 10% de descuento en tu cotización."; }
   Object.keys(cart).forEach(function(id){ var p = productById(id); if (!p) return; if (p.restore) appendQuoteProduct(p.restore.cat, p.restore.baseName, p.restore.colorText, cart[id], p.restore.msgLine); else appendQuoteProduct(p.cat, p.name, null, cart[id], null); });
+  if (saved.svc && saved.svc.names && saved.svc.names.length) {
+    saved.svc.names.forEach(function(name, i){
+      appendQuoteProduct("pintura", name, null, null, (saved.svc.msgs && saved.svc.msgs[i]) || ("Servicio elegido en Pide tu servicio: " + name + "."));
+    });
+    if (saved.svc.tipo) $("qTipoTrabajo").value = saved.svc.tipo;
+    $("qTamano").value = saved.svc.tamano || "";
+  }
+  if (saved.design) {
+    if (saved.design.lado) $("qLado").value = saved.design.lado;
+    $("qAncho").value = saved.design.ancho || "";
+    $("qAlto").value = saved.design.alto || "";
+  }
+  if (saved.entrega) {
+    var er = $("quoteForm").querySelector('input[name="entrega"][value="' + saved.entrega + '"]');
+    if (er) er.checked = true;
+  }
+  if (saved.categoria && CATS[saved.categoria]) $("qCategoria").value = saved.categoria;
 }
 
 var toastTimer = null;
@@ -1993,8 +2082,9 @@ function renderCart(){
   var badge = $("cartCount"); badge.hidden = n === 0; badge.textContent = n;
   var box = $("cartItems");
   var ids = Object.keys(cart);
-  if (!ids.length && couponApplied) { couponApplied = false; $("couponInput").value = ""; $("couponMsg").hidden = true; }
+  if (!ids.length && couponApplied) { couponApplied = false; $("couponInput").value = ""; $("couponMsg").hidden = true; $("couponMsg").textContent = ""; }
   $("sendOrder").hidden = !ids.length;
+  if (!ids.length) $("couponToast").classList.remove("show");
   $("clearCart").hidden = !ids.length;
   $("cartFoot").hidden = !ids.length;
   if (!ids.length) {
@@ -2016,6 +2106,7 @@ function renderCart(){
   $("shipOut").textContent = $("shipSelect").value === "por-cotizacion" ? "Por cotización" : "Gratis";
   $("discountRow").hidden = !couponApplied;
   saveCart();
+  updateCategoria();
 }
 function syncQuoteAfterCart(removedId){
   var qf = $("quoteForm");
@@ -2038,14 +2129,23 @@ function syncQuoteAfterCart(removedId){
     }
   }
   qf.querySelector('input[name="cantidad"]').value = cartCount() || 1;
+  updateCategoria();
 }
 $("cartItems").addEventListener("click", function(e){
   var inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]"), rem = e.target.closest("[data-remove]");
-  var removedId = null;
-  if (inc) { cart[inc.getAttribute("data-inc")]++; }
-  else if (dec) { var id = dec.getAttribute("data-dec"); cart[id]--; if (cart[id] <= 0) { delete cart[id]; removedId = id; } }
+  var removedId = null, changedId = null;
+  if (inc) { changedId = inc.getAttribute("data-inc"); cart[changedId] = Math.min(999, cart[changedId] + 1); }
+  else if (dec) { var id = dec.getAttribute("data-dec"); cart[id]--; if (cart[id] <= 0) { delete cart[id]; removedId = id; } else changedId = id; }
   else if (rem) { removedId = rem.getAttribute("data-remove"); delete cart[removedId]; }
   else return;
+  if (changedId && cart[changedId] != null) {
+    var cp = productById(changedId);
+    if (cp && cp.dyn) {
+      var oldColorText = cp.restore ? cp.restore.colorText : "";
+      var rb = rebuildDyn(cp, cart[changedId]);
+      if (rb) syncMergedLine(cp, rb.oldName, oldColorText, rb.colorText, rb.msgLine);
+    }
+  }
   renderCart();
   syncQuoteAfterCart(removedId);
 });
@@ -2122,7 +2222,7 @@ $("couponBtn").addEventListener("click", function(){
 });
 $("clearCart").addEventListener("click", function(){
   var had = Object.keys(cart).map(function(id){ var p = productById(id); return p ? p.name.split(" — ")[0] : ""; });
-  cart = {}; couponApplied = false; $("couponInput").value = ""; $("couponMsg").hidden = true; renderCart();
+  cart = {}; couponApplied = false; $("couponInput").value = ""; $("couponMsg").hidden = true; $("couponMsg").textContent = ""; renderCart();
   var qf = $("quoteForm");
   var prod = qf.querySelector('input[name="producto"]');
   if (prod.value && had.some(function(n){ return n && prod.value.indexOf(n) !== -1; })) {
@@ -2140,6 +2240,7 @@ $("clearCart").addEventListener("click", function(){
   $("qTipoTrabajo").selectedIndex = 0; $("qTamano").value = "";
   var msg = qf.querySelector('textarea[name="mensaje"]');
   msg.value = msg.value.split("\n").filter(function(l){ return l.indexOf("Prenda elegida en ") !== 0 && l.indexOf("Pieza elegida en ") !== 0 && l.indexOf("Servicio elegido en ") !== 0; }).join("\n").trim();
+  saveCart();
   toast("Pedido vaciado");
 });
 function openCart(){ renderCart(); $("cartItems").scrollTop = 0; $("drawer").classList.add("open"); $("overlay").classList.add("open"); }
@@ -2198,28 +2299,68 @@ function checkLimits(){
 function todayLocal(){ var t = new Date(); var m = ("0" + (t.getMonth() + 1)).slice(-2), d = ("0" + t.getDate()).slice(-2); return t.getFullYear() + "-" + m + "-" + d; }
 function setSvcMinDate(){ var f = $("svcFecha"); if (f) f.min = todayLocal(); }
 $("qAncho").addEventListener("input", checkLimits);
+$("qAncho").addEventListener("input", saveCart);
+$("qLado").addEventListener("change", saveCart);
+$("qTipoTrabajo").addEventListener("change", saveCart);
+$("qTamano").addEventListener("input", saveCart);
+$("quoteForm").querySelectorAll('input[name="entrega"]').forEach(function(r){ r.addEventListener("change", saveCart); });
 $("qAlto").addEventListener("input", checkLimits);
+$("qAlto").addEventListener("input", saveCart);
 function updateCategoria(){
   var v = $("qCategoria").value;
-  var isDtf = v === "dtf", isPaint = v === "pintura";
+  var cartHasDtf = Object.keys(cart).some(function(id){ var p = productById(id); return p && p.cat === "dtf"; });
+  var svcNames = SERVICES.map(function(sv){ return sv.name; });
+  var segs = ($("qProducto").value || "") ? $("qProducto").value.split(" + ") : [];
+  var hasSvc = segs.some(function(seg){ return svcNames.indexOf(seg) !== -1; });
+  var hasOtherSeg = segs.some(function(seg){
+    return svcNames.indexOf(seg) === -1 && !Object.keys(cart).some(function(id){ var p = productById(id); return p && seg.indexOf(p.name.split(" — ")[0]) !== -1; });
+  });
+  var isDtf = v === "dtf" || cartHasDtf;
+  var isPaint = v === "pintura" || hasSvc;
+  var purePaint = isPaint && !Object.keys(cart).length && !hasOtherSeg;
   $("qDtfFields").style.display = isDtf ? "" : "none";
   $("qPaintFields").hidden = !isPaint;
-  $("qDelivery").style.display = isPaint ? "none" : "";
-  $("qColorWrap").style.display = isPaint ? "none" : "";
-  $("qProducto").placeholder = isPaint ? "Ej. Pintura de una habitación"
+  $("qDelivery").style.display = purePaint ? "none" : "";
+  $("qColorWrap").style.display = purePaint ? "none" : "";
+  $("qProducto").placeholder = v === "pintura" ? "Ej. Pintura de una habitación"
     : v === "emb" ? "Ej. Gorra con logo bordado"
     : v === "p3d" ? "Ej. Soporte para control"
     : "Ej. Camisa frente + espalda";
-  $("qMensaje").placeholder = isPaint
+  $("qMensaje").placeholder = purePaint
     ? "Describe tu proyecto: qué hay que pintar o limpiar, tamaño aproximado, cuándo lo necesitas…"
     : "Describe tu diseño, tallas, colores, fecha en que lo necesitas…";
 }
 $("qCategoria").addEventListener("change", updateCategoria);
+$("qProducto").addEventListener("input", updateCategoria);
+$("qProducto").addEventListener("input", saveCart);
+$("qCategoria").addEventListener("change", saveCart);
 updateCategoria();
 function buildQuoteLines(){
   var f = new FormData($("quoteForm"));
   var entrega = $("quoteForm").querySelector('input[name="entrega"]:checked');
   var catKey = f.get("categoria");
+  var ids = Object.keys(cart);
+  var prod = (f.get("producto") || "").trim();
+  /* Form segments that are NOT cart lines: a painting service chosen in
+     "Pide tu servicio" or a product typed by hand. Services are matched
+     by name so a mixed order (shirt + service) quotes each part right,
+     whatever was added last. */
+  var extraParts = prod ? prod.split(" + ").filter(function(seg){
+    return !ids.some(function(id){ var p = productById(id); return p && seg.indexOf(p.name.split(" — ")[0]) !== -1; });
+  }) : [];
+  var svcNames = SERVICES.map(function(sv){ return sv.name; });
+  var svcParts = extraParts.filter(function(seg){ return svcNames.indexOf(seg) !== -1; });
+  var otherExtra = extraParts.filter(function(seg){ return svcNames.indexOf(seg) === -1; });
+  var svcCount = (!ids.length && catKey === "pintura" && prod) ? prod.split(" + ").length : svcParts.length;
+  var cartCats = [];
+  ids.forEach(function(id){ var p = productById(id); if (p && cartCats.indexOf(p.cat) === -1) cartCats.push(p.cat); });
+  var hasDtf = cartCats.indexOf("dtf") !== -1 || catKey === "dtf";
+  var hasPaint = svcParts.length > 0 || catKey === "pintura";
+  var hasProducts = ids.length > 0 || otherExtra.length > 0;
+  var cats = ["dtf", "p3d", "emb", "pintura"].filter(function(k){
+    return cartCats.indexOf(k) !== -1 || (k === "pintura" && hasPaint) || (k === catKey && (otherExtra.length > 0 || !ids.length));
+  });
+  if (!cats.length) cats = [catKey];
   var lines = [
     "Hola E&K, quiero mi cotización gratis:",
     "",
@@ -2227,60 +2368,62 @@ function buildQuoteLines(){
     "Mi correo: " + (f.get("email") || ""),
     "Ciudad / Estado: " + (f.get("ciudad") || "—"),
     "",
-    "Categoría: " + CATS[catKey].name
+    cats.length > 1 ? "Categorías: " + cats.map(function(k){ return CATS[k].name; }).join(" + ") : "Categoría: " + CATS[cats[0]].name
   ];
   if ((f.get("telefono") || "").trim()) lines.splice(4, 0, "Mi teléfono (opcional): " + f.get("telefono").trim());
-  /* The email lists the whole cart, not just the form's last product:
-     every cart line with its quantity, plus the form product when it is
-     not already in the cart (e.g. a painting service or typed product). */
-  var ids = Object.keys(cart);
-  var prod = (f.get("producto") || "").trim();
-  /* Form products that are NOT cart lines (e.g. a painting service added
-     from "Pide tu servicio") must still appear in the email, as their own
-     line — the old check hid the whole field as soon as any cart product
-     name appeared in it, so the service vanished from the quote. */
-  var extraParts = prod ? prod.split(" + ").filter(function(seg){
-    return !ids.some(function(id){ var p = productById(id); return p && seg.indexOf(p.name.split(" — ")[0]) !== -1; });
-  }) : [];
   if (ids.length) {
     lines.push("Productos en tu pedido (" + cartCount() + " en total):");
     ids.forEach(function(id){
       var p = productById(id); if (!p) return;
-      if (/^(gf|eb|td)\d{10,}$/.test(id)) lines.push("• " + cart[id] + " × " + p.name + " (" + CATS[p.cat].name + ")");
-      else lines.push("• " + cart[id] + " × " + p.name + " (" + CATS[p.cat].name + ")");
+      lines.push("• " + cart[id] + " × " + p.name + " (" + CATS[p.cat].name + ")");
     });
-    extraParts.forEach(function(seg){
+    svcParts.forEach(function(seg){
+      lines.push("• Servicio: " + seg + " (cotización a domicilio, sin cantidad de prendas)");
+    });
+    otherExtra.forEach(function(seg){
       if (catKey === "pintura") lines.push("• Servicio: " + seg + " (cotización a domicilio, sin cantidad de prendas)");
       else lines.push("• " + (f.get("cantidad") || "1") + " × " + seg + " (" + (f.get("color") || "—") + ")");
+    });
+  } else if (catKey === "pintura" && prod) {
+    prod.split(" + ").forEach(function(seg){
+      lines.push("• Servicio: " + seg + " (cotización a domicilio, sin cantidad de prendas)");
     });
   } else {
     lines.push("Producto o servicio: " + (prod || "—"));
     lines.push("Cantidad: " + (f.get("cantidad") || "1"));
   }
-  if (catKey === "pintura") {
-    lines.push("Tipo de trabajo: " + (f.get("tipotrabajo") || "—"));
-    lines.push("Tamaño aproximado / habitaciones: " + (f.get("tamano") || "—"));
+  if (hasPaint) {
+    if (svcCount > 1) {
+      lines.push("Tipo de trabajo: varios servicios (el detalle de cada uno va en Mi proyecto)");
+      lines.push("Tamaño aproximado / habitaciones: según cada servicio (detalle en Mi proyecto)");
+    } else {
+      lines.push("Tipo de trabajo: " + (f.get("tipotrabajo") || "—"));
+      lines.push("Tamaño aproximado / habitaciones: " + (f.get("tamano") || "—"));
+    }
+  }
+  if (otherExtra.length || (!ids.length && catKey !== "pintura")) lines.push("Color y modelo: " + (f.get("color") || "—"));
+  if (hasDtf) {
+    lines.push("Lado del diseño: " + (f.get("lado") || "frente"));
+    var anchoN = parseFloat(f.get("ancho")), altoN = parseFloat(f.get("alto"));
+    var anchoTxt = "—", altoTxt = "—";
+    if (anchoN && anchoN > 0) anchoTxt = anchoN > 33 ? "33 cm (ajustado al máximo 33)" : anchoN + " cm (máx. 33)";
+    if (altoN && altoN > 0) altoTxt = altoN > 35 ? "35 cm (ajustado al máximo 35)" : altoN + " cm (máx. 35)";
+    lines.push("Ancho del diseño: " + anchoTxt);
+    lines.push("Alto en la espalda: " + altoTxt);
+  }
+  if (hasPaint && !hasProducts) {
     lines.push("Entrega: cotización gratis a domicilio (sin envío)");
   } else {
-    if (!ids.length || extraParts.length) lines.push("Color y modelo: " + (f.get("color") || "—"));
-    if (catKey === "dtf") {
-      lines.push("Lado del diseño: " + (f.get("lado") || "frente"));
-      var anchoN = parseFloat(f.get("ancho")), altoN = parseFloat(f.get("alto"));
-      var anchoTxt = "—", altoTxt = "—";
-      if (anchoN && anchoN > 0) anchoTxt = anchoN > 33 ? "33 cm (ajustado al máximo 33)" : anchoN + " cm (máx. 33)";
-      if (altoN && altoN > 0) altoTxt = altoN > 35 ? "35 cm (ajustado al máximo 35)" : altoN + " cm (máx. 35)";
-      lines.push("Ancho del diseño: " + anchoTxt);
-      lines.push("Alto en la espalda: " + altoTxt);
-    }
     lines.push("Entrega: " + (entrega ? entrega.value : "Recoger en persona (gratis)"));
+    if (hasPaint) lines.push("Servicio de pintura/limpieza: cotización gratis a domicilio (sin envío)");
   }
-  lines.push("", (catKey === "pintura" ? "Mi proyecto: " : "Mi idea: ") + (f.get("mensaje") || "—"));
-  return { lines: lines, cat: catKey };
+  lines.push("", (cats.length === 1 && cats[0] === "pintura" ? "Mi proyecto: " : "Mi idea: ") + (f.get("mensaje") || "—"));
+  return { lines: lines, cat: catKey, cats: cats };
 }
 $("quoteForm").addEventListener("submit", function(e){
   e.preventDefault();
   var q = buildQuoteLines();
-  window.location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Cotización gratis — " + CATS[q.cat].name) + "&body=" + encodeURIComponent(q.lines.join("\n"));
+  window.location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent((q.cats && q.cats.length > 1 ? "Cotización gratis — Pedido mixto (" + q.cats.map(function(k){ return CATS[k].name; }).join(" + ") + ")" : "Cotización gratis — " + CATS[q.cat].name)) + "&body=" + encodeURIComponent(q.lines.join("\n"));
   toast("Se abrió tu correo con la cotización lista para enviar");
 });
 function fallbackCopy(text){

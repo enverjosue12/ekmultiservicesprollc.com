@@ -645,6 +645,10 @@ footer a{padding:9px 0;margin:0}
             <label>Alto en la espalda (cm)<input name="alto" id="qAlto" type="number" min="1" max="35" step="0.5" placeholder="Máx. 35 cm" /></label>
           </div>
           <div class="limitbox" id="limitBox"><b>Límites del diseño</b>Ancho máximo 33 cm · Alto máximo en la espalda 35 cm. No hacemos diseños que cubran toda la espalda de lado a lado: si tu diseño es más grande, lo ajustamos a 33 cm.</div>
+          <div class="formgrid" style="margin-top:12px">
+            <label class="wide">Foto o archivo de tu diseño (opcional)<input type="file" id="qDesignFile" accept="image/*,.pdf,.svg,.ai,.eps" /></label>
+          </div>
+          <p class="formnote" id="qDesignNote">📎 Al abrirse tu correo, <b>adjunta ahí la foto o el archivo de tu diseño</b> antes de enviar — esta página no puede adjuntarlo por ti. Si eliges el archivo aquí, su nombre va en el correo para saber cuál buscar.</p>
         </div>
         <div id="qPaintFields" hidden>
           <p class="formsec">Tu proyecto (Pintura y Limpieza)</p>
@@ -1871,13 +1875,29 @@ $("svcAdd").addEventListener("click", function(){
 
 /* ---------- Router ---------- */
 var VIEWS = { home:"view-home", dtf:"view-dtf", p3d:"view-p3d", emb:"view-emb", pintura:"view-pintura", prendas:"view-prendas", embfinder:"view-embfinder", p3dfinder:"view-p3dfinder", servicios:"view-servicios", about:"view-about", terminos:"view-terminos", seguridad:"view-seguridad" };
-function showView(key){
+var currentView = "home";
+function showView(key, push){
+  if (!VIEWS[key]) key = "home";
   $("toast").classList.remove("show"); $("couponToast").classList.remove("show");
   Object.keys(VIEWS).forEach(function(k){ $(VIEWS[k]).classList.toggle("active", k === key); });
   hideSearchResults();
   window.scrollTo({ top:0, behavior:"smooth" });
   bindReveals();
+  if (push !== false && key !== currentView) {
+    try { history.pushState({ view: key }, "", "#" + key); } catch (e) {}
+  }
+  currentView = key;
 }
+window.addEventListener("popstate", function(e){
+  var key = (e.state && e.state.view) || (location.hash || "").replace("#", "");
+  closePanels();
+  showView(VIEWS[key] ? key : "home", false);
+});
+(function(){
+  var start = (location.hash || "").replace("#", "");
+  try { history.replaceState({ view: VIEWS[start] ? start : "home" }, "", location.pathname + location.search + (VIEWS[start] ? "#" + start : "")); } catch (e) {}
+  if (VIEWS[start] && start !== "home") showView(start, false);
+})();
 function closePanels(){
   $("searchPanel").hidden = true; $("searchBtn").setAttribute("aria-expanded","false");
   $("mainMenu").hidden = true; $("menuBtn").setAttribute("aria-expanded","false");
@@ -2024,6 +2044,11 @@ function rebuildDyn(p, qty){
   if (p.restore) { p.restore.colorText = colorText; p.restore.msgLine = msgLine; }
   return { oldName: oldName, name: name, colorText: colorText, msgLine: msgLine };
 }
+function freeIdeaText(v){
+  return (v || "").split("\n").filter(function(l){
+    return l.indexOf("Prenda elegida en ") !== 0 && l.indexOf("Pieza elegida en ") !== 0 && l.indexOf("Servicio elegido en ") !== 0;
+  }).join("\n").trim();
+}
 function saveCart(){
   try {
     var qf = $("quoteForm");
@@ -2037,14 +2062,17 @@ function saveCart(){
       svc: svcSegs.length ? { names: svcSegs, msgs: svcMsgs, tipo: $("qTipoTrabajo").value, tamano: $("qTamano").value } : null,
       design: { lado: $("qLado").value, ancho: $("qAncho").value, alto: $("qAlto").value },
       entrega: entregaEl ? entregaEl.value : null,
-      categoria: $("qCategoria").value
+      categoria: $("qCategoria").value,
+      idea: freeIdeaText(qf.querySelector('textarea[name="mensaje"]').value)
     }));
   } catch (e) {}
 }
 function restoreCart(){
   var saved = null;
   try { saved = JSON.parse(localStorage.getItem("ek-cart-v1") || "null"); } catch (e) {}
-  if (!saved || !saved.cart) return;
+  if (!saved) return;
+  var savedIdea = (typeof saved.idea === "string") ? saved.idea.trim() : "";
+  if (!saved.cart) { if (savedIdea) $("quoteForm").querySelector('textarea[name="mensaje"]').value = savedIdea; return; }
   (saved.dyn || []).forEach(function(p){ if (p && typeof p.id === "string" && typeof p.name === "string" && CATS[p.cat] && !productById(p.id)) PRODUCTS.push(p); });
   var clean = {};
   Object.keys(saved.cart).forEach(function(id){ var q = parseInt(saved.cart[id], 10); if (productById(id) && q > 0) clean[id] = Math.min(999, q); });
@@ -2070,6 +2098,7 @@ function restoreCart(){
     if (er) er.checked = true;
   }
   if (saved.categoria && CATS[saved.categoria]) $("qCategoria").value = saved.categoria;
+  if (savedIdea) { var im2 = $("quoteForm").querySelector('textarea[name="mensaje"]'); if (im2.value.indexOf(savedIdea) === -1) im2.value = im2.value ? im2.value + "\n" + savedIdea : savedIdea; }
 }
 
 var toastTimer = null;
@@ -2243,6 +2272,17 @@ $("clearCart").addEventListener("click", function(){
   saveCart();
   toast("Pedido vaciado");
 });
+document.addEventListener("click", function(e){
+  var b = e.target.closest("#gfAdd,#ebAdd,#tdAdd,#svcAdd");
+  if (!b) return;
+  if (b.dataset.busy) { e.preventDefault(); e.stopPropagation(); return; }
+  b.dataset.busy = "1";
+  setTimeout(function(){ delete b.dataset.busy; }, 700);
+}, true);
+document.addEventListener("change", function(e){
+  if (e.target.id === "tdQty") { e.target.value = Math.min(999, Math.max(1, parseInt(e.target.value || "1", 10) || 1)); }
+  if (e.target.matches && e.target.matches("input[data-size]")) { e.target.value = Math.min(999, Math.max(0, parseInt(e.target.value || "0", 10) || 0)); }
+});
 function openCart(){ renderCart(); $("cartItems").scrollTop = 0; $("drawer").classList.add("open"); $("overlay").classList.add("open"); }
 function closeCart(){ $("drawer").classList.remove("open"); $("overlay").classList.remove("open"); }
 $("openCart").addEventListener("click", openCart);
@@ -2306,6 +2346,15 @@ $("qTamano").addEventListener("input", saveCart);
 $("quoteForm").querySelectorAll('input[name="entrega"]').forEach(function(r){ r.addEventListener("change", saveCart); });
 $("qAlto").addEventListener("input", checkLimits);
 $("qAlto").addEventListener("input", saveCart);
+$("qMensaje").addEventListener("input", saveCart);
+var designFileName = "";
+$("qDesignFile").addEventListener("change", function(){
+  var f = this.files && this.files[0];
+  designFileName = f ? f.name : "";
+  $("qDesignNote").innerHTML = f
+    ? "📎 Archivo elegido: <b>" + designFileName.replace(/</g, "&lt;") + "</b>. Al abrirse tu correo, adjúntalo ahí antes de enviar — esta página no puede adjuntarlo por ti."
+    : "📎 Al abrirse tu correo, <b>adjunta ahí la foto o el archivo de tu diseño</b> antes de enviar — esta página no puede adjuntarlo por ti. Si eliges el archivo aquí, su nombre va en el correo para saber cuál buscar.";
+});
 function updateCategoria(){
   var v = $("qCategoria").value;
   var cartHasDtf = Object.keys(cart).some(function(id){ var p = productById(id); return p && p.cat === "dtf"; });
@@ -2410,6 +2459,7 @@ function buildQuoteLines(){
     if (altoN && altoN > 0) altoTxt = altoN > 35 ? "35 cm (ajustado al máximo 35)" : altoN + " cm (máx. 35)";
     lines.push("Ancho del diseño: " + anchoTxt);
     lines.push("Alto en la espalda: " + altoTxt);
+    lines.push(designFileName ? "Archivo de mi diseño: " + designFileName + " (lo adjunto en este correo)" : "Mi diseño: lo adjunto en este correo (foto o archivo) o lo describo en Mi idea.");
   }
   if (hasPaint && !hasProducts) {
     lines.push("Entrega: cotización gratis a domicilio (sin envío)");

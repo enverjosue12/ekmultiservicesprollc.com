@@ -256,6 +256,18 @@ section.blk{padding:58px 0 10px}
 .delivopt{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:11px 15px;font-weight:600;cursor:pointer;background:var(--surface);font-size:.93rem;min-height:3rem}
 .delivopt input{width:auto;margin:0;min-height:0}
 .delivopt:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+.filelabel{font-weight:700;font-size:.9rem;display:block;margin-bottom:8px}
+.filerow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.filebtn{min-height:46px}
+.filename{color:var(--ink2);font-size:.9rem;word-break:break-all}
+.filehidden{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+#qFileFields .wide{position:relative}
+.emptycta{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.emptycta button{min-height:46px;border:1.5px solid var(--blue);color:var(--blue);background:transparent;border-radius:12px;font-weight:800;cursor:pointer;padding:8px;font-size:.9rem}
+.suggestrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.suggestchip{min-height:42px;padding:8px 16px;border:1.5px solid var(--blue);color:var(--blue);background:transparent;border-radius:999px;font-weight:800;cursor:pointer;font-size:.9rem}
+.prod{cursor:pointer}
+@media(max-width:560px){.drawer .items{min-height:240px;padding:14px 16px 12px}.drawer .dfoot{padding:10px 16px}.cartnote{font-size:.78rem;line-height:1.35}}
 .limitbox{border-radius:14px;padding:13px 16px;font-size:.9rem;line-height:1.5;margin-top:12px;border:1.5px solid var(--line);background:var(--surface2)}
 .limitbox.ok{border-color:#8fd0a8;background:#eefaf2;color:#14532d}
 .limitbox.warn{border-color:#e8b93b;background:#fff8e1;color:#713f12}
@@ -417,10 +429,10 @@ footer a{padding:9px 0;margin:0}
 
 <header class="topbar">
   <div class="wrap hbar">
-    <a class="brand" href="#inicio" data-nav="home"><span class="mark">E&amp;K</span><span><b>MULTISERVICES <em>PRO LLC</em></b><small>IMPRESIÓN · BORDADO · PINTURA · UTAH</small></span></a>
+    <a class="brand" href="#inicio" data-nav="home" aria-label="E&K MultiServices Pro LLC — Impresión, bordado, pintura, Utah"><span class="mark">E&amp;K</span> <span><b>MULTISERVICES <em>PRO LLC</em></b> <small>IMPRESIÓN · BORDADO · PINTURA · UTAH</small></span></a>
     <div class="hactions">
       <button class="iconbtn" id="searchBtn" aria-expanded="false" aria-controls="searchPanel" aria-label="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg></button>
-      <button class="iconbtn cartbtn" id="openCart" aria-label="Abrir mi pedido"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:#231a00"><path d="M3 4h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.2L21 8H6"/><circle cx="10" cy="21" r="1" fill="#231a00"/><circle cx="18" cy="21" r="1" fill="#231a00"/></svg><span class="lbl">Mi pedido</span><span class="cartcount" id="cartCount" hidden>0</span></button>
+      <button class="iconbtn cartbtn" id="openCart" aria-label="Abrir mi pedido"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:#231a00"><path d="M3 4h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.2L21 8H6"/><circle cx="10" cy="21" r="1" fill="#231a00"/><circle cx="18" cy="21" r="1" fill="#231a00"/></svg><span class="lbl">Mi pedido</span> <span class="cartcount" id="cartCount" hidden>0</span></button>
       <button class="iconbtn" id="menuBtn" aria-expanded="false" aria-controls="mainMenu">Menú</button>
     </div>
   </div>
@@ -446,7 +458,7 @@ footer a{padding:9px 0;margin:0}
       <a href="#bordado" data-nav="emb">Bordado <span class="arr">→</span></a>
       <a href="#pintura" data-nav="pintura">Pintura y Limpieza <span class="arr">→</span></a>
       <a href="#cotizar" data-nav="home" data-scroll="cotizar">Pedir cotización gratis <span class="arr">→</span></a>
-      <a href="#about" data-nav="about">About Us <span class="arr">→</span></a>
+      <a href="#about" data-nav="about">Conócenos <span class="arr">→</span></a>
       <a href="#terminos" data-nav="terminos">Términos y Condiciones <span class="arr">→</span></a>
       <a href="#seguridad" data-nav="seguridad">Seguridad y Privacidad <span class="arr">→</span></a>
       <a href="mailto:K.R.MULTISERVICESPRO@gmail.com">✉ Escríbenos <span class="arr">→</span></a>
@@ -543,7 +555,7 @@ footer a{padding:9px 0;margin:0}
     <div class="wrap">
       <div class="create rv">
         <p class="kick">Nuestra forma de trabajar</p>
-        <h2 class="sec-title">No solo imprimimos,<br />creamos soluciones</h2>
+        <h2 class="sec-title">No solo imprimimos, <br />creamos soluciones</h2>
         <p class="sec-sub">Un diseño bonito no sirve si se borra, se pela o llega mal hecho. Por eso cada pedido pasa por las mismas manos y la misma regla: si sale mal, no se vende.</p>
         <div class="creategrid">
           <div class="createcard"><div class="num">01</div><h3>Diseño que se lee</h3><p>Revisamos tu diseño antes de imprimir: tamaño, colores y posición, para que se vea fuerte de cerca y de lejos.</p></div>
@@ -644,11 +656,7 @@ footer a{padding:9px 0;margin:0}
             <label>Ancho del diseño (cm)<input name="ancho" id="qAncho" type="number" min="1" max="33" step="0.5" placeholder="Máx. 33 cm" /></label>
             <label>Alto en la espalda (cm)<input name="alto" id="qAlto" type="number" min="1" max="35" step="0.5" placeholder="Máx. 35 cm" /></label>
           </div>
-          <div class="limitbox" id="limitBox"><b>Límites del diseño</b>Ancho máximo 33 cm · Alto máximo en la espalda 35 cm. No hacemos diseños que cubran toda la espalda de lado a lado: si tu diseño es más grande, lo ajustamos a 33 cm.</div>
-          <div class="formgrid" style="margin-top:12px">
-            <label class="wide">Foto o archivo de tu diseño (opcional)<input type="file" id="qDesignFile" accept="image/*,.pdf,.svg,.ai,.eps" /></label>
-          </div>
-          <p class="formnote" id="qDesignNote">📎 Al abrirse tu correo, <b>adjunta ahí la foto o el archivo de tu diseño</b> antes de enviar — esta página no puede adjuntarlo por ti. Si eliges el archivo aquí, su nombre va en el correo para saber cuál buscar.</p>
+          <div class="limitbox" id="limitBox"><b>Límites del diseño</b> Ancho máximo 33 cm · Alto máximo en la espalda 35 cm. No hacemos diseños que cubran toda la espalda de lado a lado: si tu diseño es más grande, lo ajustamos a 33 cm.</div>
         </div>
         <div id="qPaintFields" hidden>
           <p class="formsec">Tu proyecto (Pintura y Limpieza)</p>
@@ -666,6 +674,17 @@ footer a{padding:9px 0;margin:0}
             </label>
             <label>Tamaño aproximado o n.º de habitaciones<input name="tamano" id="qTamano" placeholder="Ej. 3 habitaciones, casa de 2 pisos" /></label>
           </div>
+        </div>
+        <div id="qFileFields">
+          <p class="formsec" id="qFileTitle">Tu archivo o referencia</p>
+          <div class="formgrid">
+            <div class="wide">
+              <span class="filelabel" id="qFileLabel">Foto o archivo de tu diseño (opcional)</span>
+              <span class="filerow"><button type="button" class="btn btn-ghost filebtn" id="qFileBtn">Elegir foto o archivo</button><span class="filename" id="qFileName">Ningún archivo elegido todavía</span></span>
+              <input type="file" id="qDesignFile" class="filehidden" accept="image/*,.pdf,.svg,.ai,.eps" aria-labelledby="qFileLabel" />
+            </div>
+          </div>
+          <p class="formnote" id="qDesignNote">📎 Al abrirse tu correo, <b>adjunta ahí la foto o el archivo de tu diseño</b> antes de enviar — esta página no puede adjuntarlo por ti. Si eliges el archivo aquí, su nombre va en el correo para saber cuál buscar.</p>
         </div>
         <div id="qDelivery">
         <p class="formsec">Entrega</p>
@@ -697,7 +716,7 @@ footer a{padding:9px 0;margin:0}
   </div>
   <div class="wrap">
     <div class="backbar"><a class="backbtn" href="#inicio" data-nav="home">← Volver al inicio</a><span class="backhint">Precio por cotización — pide la tuya gratis</span></div>
-    <div class="chipsrow"><span>✓ Durable en cualquier tela</span><span>✓ Color completo, sin límite de colores</span><span>✓ Etiqueta de talla incluida con frente + espalda</span><span>✓ Cada pieza revisada antes de entregar</span></div>
+    <div class="chipsrow"><span>✓ Durable en cualquier tela</span> <span>✓ Color completo, sin límite de colores</span> <span>✓ Etiqueta de talla incluida con frente + espalda</span> <span>✓ Cada pieza revisada antes de entregar</span></div>
     <div class="limitnote"><b>Límites del diseño:</b> ancho máximo <b>33 cm</b> · alto máximo en la espalda <b>35 cm</b>. No hacemos diseños que cubran toda la espalda de lado a lado; un diseño más grande se ajusta a 33 cm.</div>
     <div class="finderbar"><a class="btn btn-yellow" href="#prendas" data-nav="prendas">Buscar tu prenda →</a><span class="backhint">Primero elige la prenda, luego el diseño</span></div>
     <div class="prodlist" id="list-dtf"></div>
@@ -716,7 +735,7 @@ footer a{padding:9px 0;margin:0}
   </div>
   <div class="wrap">
     <div class="backbar"><a class="backbtn" href="#inicio" data-nav="home">← Volver al inicio</a><span class="backhint">Precio por cotización — pide la tuya gratis</span></div>
-    <div class="chipsrow"><span>✓ Varios colores en una sola pieza</span><span>✓ Material según uso: interior o exterior</span><span>✓ Diseños tuyos o nuestros, sin límites</span><span>✓ Cada pieza probada antes de entregar</span></div>
+    <div class="chipsrow"><span>✓ Varios colores en una sola pieza</span> <span>✓ Material según uso: interior o exterior</span> <span>✓ Diseños tuyos o nuestros, sin límites</span> <span>✓ Cada pieza probada antes de entregar</span></div>
     <div class="finderbar"><a class="btn btn-yellow" href="#piezas-3d" data-nav="p3dfinder">Buscar tu pieza 3D →</a><span class="backhint">Primero elige la pieza, el material y el color</span></div>
     <div class="prodlist" id="list-p3d"></div>
     <div class="backbar" style="padding-bottom:30px"><a class="backbtn" href="#inicio" data-nav="home">← Volver al inicio</a></div>
@@ -734,7 +753,7 @@ footer a{padding:9px 0;margin:0}
   </div>
   <div class="wrap">
     <div class="backbar"><a class="backbtn" href="#inicio" data-nav="home">← Volver al inicio</a><span class="backhint">Precio por cotización — pide la tuya gratis</span></div>
-    <div class="chipsrow"><span>✓ En cualquier tipo de tela</span><span>✓ Gorras con sistema de 270°</span><span>✓ Precio especial para empresas y volumen</span><span>✓ Aguja correcta para cada tela</span></div>
+    <div class="chipsrow"><span>✓ En cualquier tipo de tela</span> <span>✓ Gorras con sistema de 270°</span> <span>✓ Precio especial para empresas y volumen</span> <span>✓ Aguja correcta para cada tela</span></div>
     <div class="finderbar"><a class="btn btn-yellow" href="#bordado-prendas" data-nav="embfinder">Buscar tu prenda para bordar →</a><span class="backhint">Primero elige la prenda, luego dónde va el bordado</span></div>
     <div class="prodlist" id="list-emb"></div>
     <div class="backbar" style="padding-bottom:30px"><a class="backbtn" href="#inicio" data-nav="home">← Volver al inicio</a></div>
@@ -752,7 +771,7 @@ footer a{padding:9px 0;margin:0}
   </div>
   <div class="wrap">
     <div class="backbar"><a class="backbtn" href="#inicio" data-nav="home">← Volver al inicio</a><span class="backhint">Cotización gratis a domicilio — sin carrito, sin envío</span></div>
-    <div class="chipsrow"><span>✓ Cotización gratis</span><span>✓ Trabajo con máquinas de spray</span><span>✓ Producción y retoques</span><span>✓ Utah County</span></div>
+    <div class="chipsrow"><span>✓ Cotización gratis</span> <span>✓ Trabajo con máquinas de spray</span> <span>✓ Producción y retoques</span> <span>✓ Utah County</span></div>
     <div class="finderbar"><a class="btn btn-yellow" href="#servicios" data-nav="servicios">Pide tu servicio →</a><span class="backhint">Elige el servicio, el tamaño y pide tu cotización gratis — sin carrito, sin envío</span></div>
     <div class="prodlist" id="list-pintura"></div>
     <div class="backbar" style="padding-bottom:30px"><a class="backbtn" href="#inicio" data-nav="home">← Volver al inicio</a></div>
@@ -887,7 +906,7 @@ footer a{padding:9px 0;margin:0}
   </div>
   <div class="wrap">
     <div class="backbar"><a class="backbtn" href="#inicio" data-nav="home">← Volver al inicio</a><span class="backhint">Cotización gratis — sin compromiso</span></div>
-    <div class="chipsrow"><span>✓ Cotización gratis a domicilio</span><span>✓ Trabajo con máquinas de spray</span><span>✓ Utah County</span><span>✓ Sin carrito ni envío</span></div>
+    <div class="chipsrow"><span>✓ Cotización gratis a domicilio</span> <span>✓ Trabajo con máquinas de spray</span> <span>✓ Utah County</span> <span>✓ Sin carrito ni envío</span></div>
     <div class="prodlist" id="svcGrid"></div>
     <div class="finderbox" id="svcDetail" style="margin-bottom:30px" hidden>
       <h3 id="svcDetailName" style="margin-top:0;font-size:1.25rem"></h3>
@@ -918,6 +937,7 @@ footer a{padding:9px 0;margin:0}
         </label>
       </div>
       <button class="btn btn-blue" type="button" id="svcAdd" style="margin-top:16px">✉ Pedir cotización gratis →</button>
+      <p class="formnote">⏱ Tiempo estimado: te lo confirmamos en tu cotización gratis a domicilio, según el tamaño del trabajo.</p>
       <p class="formnote">Se abre tu cotización con este servicio ya escrito, lista para enviar por correo. No se agrega al carrito: los servicios se cotizan a domicilio.</p>
     </div>
     <div class="backbar" style="padding-bottom:30px"><a class="backbtn" href="#inicio" data-nav="home">← Volver al inicio</a></div>
@@ -928,10 +948,10 @@ footer a{padding:9px 0;margin:0}
 <div class="view" id="view-about">
   <div class="wrap" style="padding-top:36px">
     <div class="backbar" style="padding-top:0"><a class="backbtn" href="#inicio" data-nav="home">← Volver al inicio</a></div>
-    <p class="kick" style="margin-top:18px">Conócenos</p>
-    <h2 class="sec-title">About Us</h2>
+    <p class="kick" style="margin-top:18px">Nuestra historia</p>
+    <h2 class="sec-title">Conócenos</h2>
     <div class="legalbox">
-      <h3>Nuestra historia</h3>
+      <h3>Cómo empezamos</h3>
       <p><b>E&amp;K MultiServices Pro LLC</b> es una empresa familiar de Utah County. Empezamos con pintura y limpieza de casas, y crecimos hacia lo que nuestros mismos clientes pedían: camisas personalizadas, impresión 3D y bordado, todo bajo el mismo nombre y la misma responsabilidad.</p>
       <h3>Nuestra regla de calidad</h3>
       <p>Todo se hace con calidad: <b>cada pieza se prueba y se revisa antes de entregarla</b>. Si algo sale mal, no se vende — se vuelve a hacer. Así de simple.</p>
@@ -1001,7 +1021,7 @@ footer a{padding:9px 0;margin:0}
 <footer>
   <div class="wrap cols">
     <div>
-      <p class="bigbrand">E&amp;K <em>MULTISERVICES<br />PRO LLC</em></p>
+      <p class="bigbrand">E&amp;K <em>MULTISERVICES <br />PRO LLC</em></p>
       <p>Impresión personalizada, bordado, pintura y limpieza en Utah County. Calidad en cada pieza: si sale mal, no se vende.</p>
       <a class="footmail" href="mailto:K.R.MULTISERVICESPRO@gmail.com">✉ Escríbenos</a>
     </div>
@@ -1019,7 +1039,7 @@ footer a{padding:9px 0;margin:0}
     <div>
       <h3>Cómo pedir</h3>
       <a href="#cotizar" data-nav="home" data-scroll="cotizar">Cotización gratis</a>
-      <a href="#about" data-nav="about">About Us</a>
+      <a href="#about" data-nav="about">Conócenos</a>
       <a href="#terminos" data-nav="terminos">Términos y Condiciones</a>
       <a href="#seguridad" data-nav="seguridad">Seguridad y Privacidad</a>
       <p>Cupón EK10: 10% en tu cotización</p>
@@ -1200,8 +1220,8 @@ function renderList(catKey, elId){
   PRODUCTS.filter(function(p){ return p.cat === catKey; }).forEach(function(p){
     html += '<article class="prod">'
       + '<div class="pic" style="background:'+c.soft+';color:'+c.color+'">'+ICONS[c.icon]+'</div>'
-      + "<h3>"+p.name+"</h3><p>"+p.desc+"</p>"
-      + '<div class="meta">'+p.meta.map(function(m){ return "<span>"+m+"</span>"; }).join("")+"</div>"
+      + "<h3>"+p.name+"</h3> <p>"+p.desc+"</p>"
+      + '<div class="meta">'+p.meta.map(function(m){ return "<span>"+m+"</span>"; }).join(" ")+"</div>"
       + '<div class="quote-tag">Precio por cotización</div>'
       + (catKey === "pintura"
         ? '<button class="addbtn" data-quote="'+p.id+'">Pedir cotización gratis</button>'
@@ -1304,11 +1324,7 @@ function renderFinder(){
   $("gfGrid").innerHTML = hits.map(function(g){
     var dots = g.colors.slice(0,8).map(function(c){ return '<i style="background:'+c[1]+'" title="'+c[0]+'"></i>'; }).join("");
     return '<button class="gf-card" data-gf="'+g.id+'">'
-      + '<span class="gf-photo">'+gfPhotoHTML(g)+'</span>'
-      + '<span class="gf-mid"><span class="gf-name">'+g.name+'</span>'
-      + '<span class="gf-dots">'+dots+'</span>'
-      + '<span class="gf-sub">'+g.type+' · '+g.fabric+' · Tallas '+gfSizeLabel(g)+'</span>'
-      + '<span class="gf-quote">Precio por cotización · Ver colores y tallas →</span></span>'
+      + '<span class="gf-photo">'+gfPhotoHTML(g)+'</span>' + ' ' + '<span class="gf-mid"><span class="gf-name">'+g.name+'</span>' + ' ' + '<span class="gf-dots">'+dots+'</span>' + ' ' + '<span class="gf-sub">'+g.type+' · '+g.fabric+' · Tallas '+gfSizeLabel(g)+'</span>' + ' ' + '<span class="gf-quote">Precio por cotización · Ver colores y tallas →</span></span>'
       + '<span class="gf-brand"><b>'+g.brand.toUpperCase()+'</b><i>'+g.code+'</i></span></button>';
   }).join("");
 }
@@ -1400,9 +1416,9 @@ function gfRenderDetail(){
     + '<p class="gf-total">Total: <b id="gfTotal">0 prendas</b> · Precio por cotización</p>'
     + '<button class="btn btn-blue" type="button" id="gfAdd" style="margin-top:12px">Agregar a mi pedido →</button> '
     + '<button class="btn btn-ghost" type="button" id="gfBack" style="color:var(--blue);border-color:var(--blue)">← Volver a las prendas</button>'
-    + '<p class="formnote">Al agregarla se abre tu cotización con esta prenda, el color, las tallas y dónde va el diseño, ya listos.</p>'
+    + '<p class="formnote">⏱ Tiempo estimado: te lo confirmamos en tu cotización según la cantidad y la fila de producción, antes de pagar nada.</p>' + '<p class="formnote">Al agregarla se abre tu cotización con esta prenda, el color, las tallas y dónde va el diseño, ya listos.</p>'
     + '</div></div>';
-  $("gfDetail").classList.add("open");
+  $("gfDetail").classList.add("open"); markDetailOpen();
   gfUpdateTotal();
   $("gfDetail").scrollIntoView({ behavior:"smooth", block:"start" });
 }
@@ -1445,7 +1461,7 @@ $("gfDetail").addEventListener("click", function(e){
   if (vb) { gfState.view = vb.getAttribute("data-view"); gfRenderDetail(); return; }
   var cb = e.target.closest("[data-cat]");
   if (cb) { gfState.cat = cb.getAttribute("data-cat"); gfRenderDetail(); return; }
-  if (e.target.closest("#gfBack")) { $("gfDetail").classList.remove("open"); $("gfDetail").innerHTML = ""; $("gfGrid").scrollIntoView({ behavior:"smooth", block:"start" }); return; }
+  if (e.target.closest("#gfBack")) { var wasOpen = detailOpen; closeDetails(); $("gfGrid").scrollIntoView({ behavior:"smooth", block:"start" }); if (wasOpen) { try { history.back(); } catch (e) {} } return; }
   if (e.target.closest("#gfAdd")) {
     var g = gfState.g; if (!g) return;
     var parts = [], total = 0;
@@ -1543,11 +1559,7 @@ function renderEmbFinder(){
   $("ebGrid").innerHTML = hits.map(function(g){
     var dots = g.colors.slice(0,8).map(function(c){ return '<i style="background:'+c[1]+'" title="'+c[0]+'"></i>'; }).join("");
     return '<button class="gf-card" data-eb="'+g.id+'">'
-      + '<span class="gf-photo">'+ebPhotoHTML(g)+'</span>'
-      + '<span class="gf-mid"><span class="gf-name">'+g.name+'</span>'
-      + '<span class="gf-dots">'+dots+'</span>'
-      + '<span class="gf-sub">'+g.type+' · '+g.fabric+' · Tallas '+gfSizeLabel(g)+'</span>'
-      + '<span class="gf-quote">Precio por cotización · Ver colores y tallas →</span></span>'
+      + '<span class="gf-photo">'+ebPhotoHTML(g)+'</span>' + ' ' + '<span class="gf-mid"><span class="gf-name">'+g.name+'</span>' + ' ' + '<span class="gf-dots">'+dots+'</span>' + ' ' + '<span class="gf-sub">'+g.type+' · '+g.fabric+' · Tallas '+gfSizeLabel(g)+'</span>' + ' ' + '<span class="gf-quote">Precio por cotización · Ver colores y tallas →</span></span>'
       + '<span class="gf-brand"><b>'+g.brand.toUpperCase()+'</b><i>BORDADO</i></span></button>';
   }).join("");
 }
@@ -1587,9 +1599,9 @@ function ebRenderDetail(){
     + '<p class="gf-total">Total: <b id="ebTotal">0 prendas</b> · Precio por cotización</p>'
     + '<button class="btn btn-blue" type="button" id="ebAdd" style="margin-top:12px">Agregar a mi pedido →</button> '
     + '<button class="btn btn-ghost" type="button" id="ebBack" style="color:var(--blue);border-color:var(--blue)">← Volver a las prendas</button>'
-    + '<p class="formnote">Al agregarla se abre tu cotización con esta prenda, el color, las tallas y dónde va el bordado, ya listos.</p>'
+    + '<p class="formnote">⏱ Tiempo estimado: te lo confirmamos en tu cotización según la cantidad y la fila de producción, antes de pagar nada.</p>' + '<p class="formnote">Al agregarla se abre tu cotización con esta prenda, el color, las tallas y dónde va el bordado, ya listos.</p>'
     + '</div></div>';
-  $("ebDetail").classList.add("open");
+  $("ebDetail").classList.add("open"); markDetailOpen();
   ebUpdateTotal();
   $("ebDetail").scrollIntoView({ behavior:"smooth", block:"start" });
 }
@@ -1629,7 +1641,7 @@ $("ebDetail").addEventListener("click", function(e){
   if (sw) { ebState.color = sw.getAttribute("data-ebcolor"); ebRenderDetail(); return; }
   var lb = e.target.closest("[data-ebloc]");
   if (lb) { ebState.loc = lb.getAttribute("data-ebloc"); ebRenderDetail(); return; }
-  if (e.target.closest("#ebBack")) { $("ebDetail").classList.remove("open"); $("ebDetail").innerHTML = ""; $("ebGrid").scrollIntoView({ behavior:"smooth", block:"start" }); return; }
+  if (e.target.closest("#ebBack")) { var wasOpen = detailOpen; closeDetails(); $("ebGrid").scrollIntoView({ behavior:"smooth", block:"start" }); if (wasOpen) { try { history.back(); } catch (e) {} } return; }
   if (e.target.closest("#ebAdd")) {
     var g = ebState.g; if (!g) return;
     var parts = [], total = 0;
@@ -1725,10 +1737,7 @@ function render3dFinder(){
     var dots = x.colors.slice(0,8).map(function(c){ return '<i style="background:'+c[1]+'" title="'+c[0]+'"></i>'; }).join("");
     return '<button class="gf-card" data-td="'+x.id+'">'
       + '<span class="gf-photo"><img src="'+IMGS[x.img]+'" alt="Impresora 3D trabajando en la pieza" loading="lazy" /></span>'
-      + '<span class="gf-mid"><span class="gf-name">'+x.name+'</span>'
-      + '<span class="gf-dots">'+dots+'</span>'
-      + '<span class="gf-sub">'+x.type+' · '+x.use+' · Materiales: '+x.materials.join(" / ")+'</span>'
-      + '<span class="gf-quote">Precio por cotización · Ver material y color →</span></span>'
+      + '<span class="gf-mid"><span class="gf-name">'+x.name+'</span>' + ' ' + '<span class="gf-dots">'+dots+'</span>' + ' ' + '<span class="gf-sub">'+x.type+' · '+x.use+' · Materiales: '+x.materials.join(" / ")+'</span>' + ' ' + '<span class="gf-quote">Precio por cotización · Ver material y color →</span></span>'
       + '<span class="gf-brand"><b>IMPRESIÓN 3D</b><i>'+x.type.toUpperCase()+'</i></span></button>';
   }).join("");
 }
@@ -1752,9 +1761,9 @@ function tdRenderDetail(){
     + '<p class="gf-total">Total: <b>'+tdState.qty+' '+(tdState.qty === 1 ? "pieza" : "piezas")+'</b> · Precio por cotización</p>'
     + '<button class="btn btn-blue" type="button" id="tdAdd" style="margin-top:12px">Agregar a mi pedido →</button> '
     + '<button class="btn btn-ghost" type="button" id="tdBack" style="color:var(--blue);border-color:var(--blue)">← Volver a las piezas</button>'
-    + '<p class="formnote">Al agregarla se abre tu cotización con esta pieza, el material, el color y la cantidad, ya listos.</p>'
+    + '<p class="formnote">⏱ Tiempo estimado: te lo confirmamos en tu cotización según el tamaño, la cantidad y la fila de producción, antes de pagar nada.</p>' + '<p class="formnote">Al agregarla se abre tu cotización con esta pieza, el material, el color y la cantidad, ya listos.</p>'
     + '</div></div>';
-  $("tdDetail").classList.add("open");
+  $("tdDetail").classList.add("open"); markDetailOpen();
   $("tdDetail").scrollIntoView({ behavior:"smooth", block:"start" });
 }
 function tdOpen(id){
@@ -1787,7 +1796,7 @@ $("tdDetail").addEventListener("click", function(e){
   if (mb) { tdState.material = mb.getAttribute("data-tdmat"); tdRenderDetail(); return; }
   var sw = e.target.closest("[data-tdcolor]");
   if (sw) { tdState.color = sw.getAttribute("data-tdcolor"); tdRenderDetail(); return; }
-  if (e.target.closest("#tdBack")) { $("tdDetail").classList.remove("open"); $("tdDetail").innerHTML = ""; $("tdGrid").scrollIntoView({ behavior:"smooth", block:"start" }); return; }
+  if (e.target.closest("#tdBack")) { var wasOpen = detailOpen; closeDetails(); $("tdGrid").scrollIntoView({ behavior:"smooth", block:"start" }); if (wasOpen) { try { history.back(); } catch (e) {} } return; }
   if (e.target.closest("#tdAdd")) {
     var x = tdState.p; if (!x) return;
     tdState.qty = Math.min(999, Math.max(1, parseInt(tdState.qty, 10) || 1));
@@ -1833,8 +1842,8 @@ function renderServices(){
   $("svcGrid").innerHTML = SERVICES.map(function(sv){
     return '<article class="prod">'
       + '<div class="pic" style="background:#dcebfb;color:#084a86"><img src="'+IMGS[sv.img]+'" alt="'+sv.name+'" loading="lazy" /></div>'
-      + "<h3>"+sv.name+"</h3><p>"+sv.desc+"</p>"
-      + '<div class="meta">'+sv.meta.map(function(m){ return "<span>"+m+"</span>"; }).join("")+"</div>"
+      + "<h3>"+sv.name+"</h3> <p>"+sv.desc+"</p>"
+      + '<div class="meta">'+sv.meta.map(function(m){ return "<span>"+m+"</span>"; }).join(" ")+"</div>"
       + '<div class="quote-tag">Cotización gratis</div>'
       + '<button class="addbtn" data-svc="'+sv.id+'">Elegir este servicio →</button>'
       + "</article>";
@@ -1843,6 +1852,7 @@ function renderServices(){
 renderServices();
 $("svcGrid").addEventListener("click", function(e){
   var b = e.target.closest("[data-svc]");
+  if (!b) { var card = e.target.closest(".prod"); if (card) b = card.querySelector("[data-svc]"); }
   if (!b) return;
   SERVICES.forEach(function(sv){ if (sv.id === b.getAttribute("data-svc")) svcState.s = sv; });
   if (!svcState.s) return;
@@ -1851,7 +1861,7 @@ $("svcGrid").addEventListener("click", function(e){
   $("svcTamano").value = ""; $("svcFecha").value = ""; $("svcMensaje").value = "";
   $("svcDetailName").textContent = svcState.s.name;
   $("svcDetailDesc").textContent = svcState.s.desc;
-  $("svcDetail").hidden = false;
+  $("svcDetail").hidden = false; markDetailOpen();
   $("svcDetail").scrollIntoView({ behavior:"smooth", block:"start" });
 });
 $("svcAdd").addEventListener("click", function(){
@@ -1886,12 +1896,26 @@ function showView(key, push){
   if (push !== false && key !== currentView) {
     try { history.pushState({ view: key }, "", "#" + key); } catch (e) {}
   }
+  if (key !== currentView) detailOpen = false;
   currentView = key;
+}
+var detailOpen = false;
+function closeDetails(){
+  ["gfDetail","ebDetail","tdDetail"].forEach(function(id){ var d = $(id); if (d) { d.classList.remove("open"); d.innerHTML = ""; } });
+  var sd = $("svcDetail"); if (sd) sd.hidden = true;
+  detailOpen = false;
+}
+function markDetailOpen(){
+  if (!detailOpen) { try { history.pushState({ view: currentView, detail: 1 }, "", "#" + currentView); } catch (e) {} }
+  detailOpen = true;
 }
 window.addEventListener("popstate", function(e){
   var key = (e.state && e.state.view) || (location.hash || "").replace("#", "");
+  if (!VIEWS[key]) key = "home";
+  if (key === currentView) { if (detailOpen && !(e.state && e.state.detail)) closeDetails(); closePanels(); return; }
+  closeDetails();
   closePanels();
-  showView(VIEWS[key] ? key : "home", false);
+  showView(key, false);
 });
 (function(){
   var start = (location.hash || "").replace("#", "");
@@ -1911,7 +1935,10 @@ document.addEventListener("click", function(e){
     showView(nav.getAttribute("data-nav"));
     var sc = nav.getAttribute("data-scroll");
     if (sc) { setTimeout(function(){ var t = $(sc); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 80); }
+    return;
   }
+  var pc = e.target.closest(".prod");
+  if (pc && !e.target.closest("button,a")) { var pb = pc.querySelector(".addbtn"); if (pb) pb.click(); }
 });
 
 /* ---------- Menu & search panels ---------- */
@@ -1951,11 +1978,11 @@ function doSearch(){
   });
   var grid = $("searchGrid");
   if (!hits.length) {
-    grid.innerHTML = '<p style="color:var(--ink2)">Sin resultados para tu búsqueda. Prueba con “camisa”, “gorra”, “soporte” o “pintura” — o pide tu cotización gratis y lo hacemos a tu medida.</p>';
+    grid.innerHTML = '<p style="color:var(--ink2)">Sin resultados para tu búsqueda. Prueba con una de estas palabras — o pide tu cotización gratis y lo hacemos a tu medida.</p><div class="suggestrow">' + ["camisa","gorra","soporte","llavero","bordado","pintura"].map(function(w){ return '<button type="button" class="suggestchip" data-suggest="'+w+'">'+w+'</button>'; }).join("") + '</div>';
   } else {
     grid.innerHTML = hits.map(function(p){
       var c = CATS[p.cat];
-      return '<button class="sres-card" data-goto="'+p.cat+'" data-pid="'+p.id+'"><b>'+p.name+'</b><span>'+p.desc+'</span><em>'+c.name+' · Precio por cotización</em></button>';
+      return '<button class="sres-card" data-goto="'+p.cat+'" data-pid="'+p.id+'"><b>'+p.name+'</b> <span>'+p.desc+'</span> <em>'+c.name+' · Precio por cotización</em></button>';
     }).join("");
   }
   $("searchCount").textContent = hits.length + (hits.length === 1 ? " resultado" : " resultados") + (q ? ' para “'+$("searchInput").value.trim()+'”' : "");
@@ -1971,6 +1998,8 @@ $("searchForm").addEventListener("submit", function(e){ e.preventDefault(); doSe
 var searchDebounce = null;
 $("searchInput").addEventListener("input", function(){ clearTimeout(searchDebounce); searchDebounce = setTimeout(function(){ var v = $("searchInput").value.trim(); if (v.length >= 2) doSearch(); else hideSearchResults(); }, 250); });
 $("searchGrid").addEventListener("click", function(e){
+  var sg = e.target.closest("[data-suggest]");
+  if (sg) { $("searchInput").value = sg.getAttribute("data-suggest"); doSearch(); return; }
   var b = e.target.closest("[data-pid]");
   if (!b) return;
   var p = productById(b.getAttribute("data-pid"));
@@ -2117,17 +2146,18 @@ function renderCart(){
   $("clearCart").hidden = !ids.length;
   $("cartFoot").hidden = !ids.length;
   if (!ids.length) {
-    box.innerHTML = '<div class="empty">Tu pedido está vacío.<br />Agrega camisas, piezas 3D, bordado o servicios y pide tu cotización gratis.</div>';
+    box.innerHTML = '<div class="empty">Tu pedido está vacío.<br />Agrega camisas, piezas 3D, bordado o servicios y pide tu cotización gratis.</div>'
+      + '<div class="emptycta"><button type="button" data-nav="prendas">Busca tu prenda</button><button type="button" data-nav="p3dfinder">Pieza 3D</button><button type="button" data-nav="embfinder">Bordado</button><button type="button" data-nav="servicios">Pintura y limpieza</button></div>';
   } else {
     box.innerHTML = ids.map(function(id){
       var p = productById(id); if (!p) return "";
       if (/^(gf|eb|td)\d{10,}$/.test(id)) {
         var seg = p.name.split(" — "); var det = seg.splice(-3).join(" · "); var base = seg.join(" — ");
-        return '<div class="item"><div class="info"><b>'+base+'</b><span>'+det+'</span><br /><span>'+CATS[p.cat].name+' · Precio por cotización</span>'
+        return '<div class="item"><div class="info"><b>'+base+'</b> <span>'+det+'</span><br /><span>'+CATS[p.cat].name+' · Precio por cotización</span>'
           + '<br /><button class="removeBtn" data-remove="'+id+'">Quitar</button></div>'
           + '<div class="qty"><button data-dec="'+id+'" aria-label="Quitar uno">−</button><b>'+cart[id]+'</b><button data-inc="'+id+'" aria-label="Agregar uno">+</button></div></div>';
       }
-      return '<div class="item"><div class="info"><b>'+p.name+'</b><span>'+CATS[p.cat].name+' · Precio por cotización · Tiempo est.: '+p.time+'</span>'
+      return '<div class="item"><div class="info"><b>'+p.name+'</b> <span>'+CATS[p.cat].name+' · Precio por cotización · Tiempo est.: '+p.time+'</span>'
         + '<br /><button class="removeBtn" data-remove="'+id+'">Quitar</button></div>'
         + '<div class="qty"><button data-dec="'+id+'" aria-label="Quitar uno">−</button><b>'+cart[id]+'</b><button data-inc="'+id+'" aria-label="Agregar uno">+</button></div></div>';
     }).join("");
@@ -2161,6 +2191,7 @@ function syncQuoteAfterCart(removedId){
   updateCategoria();
 }
 $("cartItems").addEventListener("click", function(e){
+  if (e.target.closest("[data-nav]")) closeCart();
   var inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]"), rem = e.target.closest("[data-remove]");
   var removedId = null, changedId = null;
   if (inc) { changedId = inc.getAttribute("data-inc"); cart[changedId] = Math.min(999, cart[changedId] + 1); }
@@ -2237,13 +2268,14 @@ document.addEventListener("click", function(e){
   $("svcTamano").value = ""; $("svcFecha").value = ""; $("svcMensaje").value = "";
   $("svcDetailName").textContent = sv.name;
   $("svcDetailDesc").textContent = sv.desc;
-  $("svcDetail").hidden = false;
+  $("svcDetail").hidden = false; markDetailOpen();
   setTimeout(function(){ var t = $("svcDetail"); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 90);
 });
 $("shipSelect").addEventListener("change", renderCart);
 $("couponBtn").addEventListener("click", function(){
   var v = $("couponInput").value.trim().toUpperCase();
   var msg = $("couponMsg");
+  if (!Object.keys(cart).length) { msg.hidden = false; msg.className = "couponmsg bad"; msg.textContent = "Agrega un producto a tu pedido para aplicar el cupón."; return; }
   if (v === "EK10") { couponApplied = true; msg.hidden = false; msg.className = "couponmsg"; msg.textContent = "✓ Cupón EK10 aplicado: 10% de descuento en tu cotización."; }
   else if (v === "") { msg.hidden = false; msg.className = "couponmsg bad"; msg.textContent = "Escribe tu cupón para aplicarlo."; }
   else { $("couponInput").value = ""; msg.hidden = false; msg.className = "couponmsg bad"; msg.textContent = "Ese cupón no es válido. Prueba con EK10."; }
@@ -2333,8 +2365,8 @@ function checkLimits(){
   if (h && h < 0) hEl.value = "";
   box.className = "limitbox " + (adjusted ? "warn" : "ok");
   box.innerHTML = adjusted
-    ? "<b>⚠ Ajustamos tu diseño al límite</b>Ancho máximo 33 cm · alto máximo en la espalda 35 cm. Dejamos tu medida en el máximo para poder hacerlo — lo confirmamos en tu cotización."
-    : "<b>Límites del diseño ✓</b>Ancho máximo 33 cm · Alto máximo en la espalda 35 cm. No hacemos diseños que cubran toda la espalda de lado a lado: si tu diseño es más grande, lo ajustamos a 33 cm.";
+    ? "<b>⚠ Ajustamos tu diseño al límite</b> Ancho máximo 33 cm · alto máximo en la espalda 35 cm. Dejamos tu medida en el máximo para poder hacerlo — lo confirmamos en tu cotización."
+    : "<b>Límites del diseño ✓</b> Ancho máximo 33 cm · Alto máximo en la espalda 35 cm. No hacemos diseños que cubran toda la espalda de lado a lado: si tu diseño es más grande, lo ajustamos a 33 cm.";
 }
 function todayLocal(){ var t = new Date(); var m = ("0" + (t.getMonth() + 1)).slice(-2), d = ("0" + t.getDate()).slice(-2); return t.getFullYear() + "-" + m + "-" + d; }
 function setSvcMinDate(){ var f = $("svcFecha"); if (f) f.min = todayLocal(); }
@@ -2351,10 +2383,31 @@ var designFileName = "";
 $("qDesignFile").addEventListener("change", function(){
   var f = this.files && this.files[0];
   designFileName = f ? f.name : "";
-  $("qDesignNote").innerHTML = f
-    ? "📎 Archivo elegido: <b>" + designFileName.replace(/</g, "&lt;") + "</b>. Al abrirse tu correo, adjúntalo ahí antes de enviar — esta página no puede adjuntarlo por ti."
-    : "📎 Al abrirse tu correo, <b>adjunta ahí la foto o el archivo de tu diseño</b> antes de enviar — esta página no puede adjuntarlo por ti. Si eliges el archivo aquí, su nombre va en el correo para saber cuál buscar.";
+  $("qFileName").textContent = f ? f.name : "Ningún archivo elegido todavía";
+  $("qDesignNote").innerHTML = fileNoteHTML();
 });
+$("qFileBtn").addEventListener("click", function(){ $("qDesignFile").click(); });
+var FILE_WORDS = {
+  dtf: { label:"Foto o archivo de tu diseño (opcional)", what:"la foto o el archivo de tu diseño", chosen:"Archivo de mi diseño", empty:"Mi diseño: lo adjunto en este correo (foto o archivo) o lo describo en Mi idea." },
+  emb: { label:"Foto o archivo de tu logo (opcional)", what:"la foto o el archivo de tu logo", chosen:"Archivo de mi logo", empty:"Mi logo: lo adjunto en este correo (foto o archivo) o lo describo en Mi idea." },
+  p3d: { label:"Foto o referencia de tu pieza (opcional)", what:"la foto de referencia de tu pieza", chosen:"Foto de referencia de mi pieza", empty:"Mi referencia: la adjunto en este correo (foto) o la describo en Mi idea." },
+  pintura: { label:"Fotos de tu casa o proyecto (opcional)", what:"las fotos de tu casa o proyecto", chosen:"Fotos de mi casa", empty:"Fotos de mi casa: las adjunto en este correo para la cotización a domicilio." }
+};
+var curFileKind = "dtf";
+function fileNoteHTML(){
+  var w = FILE_WORDS[curFileKind];
+  return designFileName
+    ? "📎 Archivo elegido: <b>" + designFileName.replace(/</g, "&lt;") + "</b>. Al abrirse tu correo, adjúntalo ahí antes de enviar — esta página no puede adjuntarlo por ti."
+    : "📎 Al abrirse tu correo, <b>adjunta ahí " + w.what + "</b> antes de enviar — esta página no puede adjuntarlo por ti. Si eliges el archivo aquí, su nombre va en el correo para saber cuál buscar.";
+}
+function updateFileWording(){
+  var v = $("qCategoria").value;
+  var ids = Object.keys(cart);
+  var has = function(c){ return ids.some(function(id){ var p = productById(id); return p && p.cat === c; }); };
+  curFileKind = (v === "dtf" || has("dtf")) ? "dtf" : (v === "emb" || has("emb")) ? "emb" : (v === "p3d" || has("p3d")) ? "p3d" : (v === "pintura" ? "pintura" : "dtf");
+  $("qFileLabel").textContent = FILE_WORDS[curFileKind].label;
+  $("qDesignNote").innerHTML = fileNoteHTML();
+}
 function updateCategoria(){
   var v = $("qCategoria").value;
   var cartHasDtf = Object.keys(cart).some(function(id){ var p = productById(id); return p && p.cat === "dtf"; });
@@ -2375,6 +2428,7 @@ function updateCategoria(){
     : v === "emb" ? "Ej. Gorra con logo bordado"
     : v === "p3d" ? "Ej. Soporte para control"
     : "Ej. Camisa frente + espalda";
+  updateFileWording();
   $("qMensaje").placeholder = purePaint
     ? "Describe tu proyecto: qué hay que pintar o limpiar, tamaño aproximado, cuándo lo necesitas…"
     : "Describe tu diseño, tallas, colores, fecha en que lo necesitas…";
@@ -2388,6 +2442,7 @@ function buildQuoteLines(){
   var f = new FormData($("quoteForm"));
   var entrega = $("quoteForm").querySelector('input[name="entrega"]:checked');
   var catKey = f.get("categoria");
+  if (!CATS[catKey]) catKey = "dtf";
   var ids = Object.keys(cart);
   var prod = (f.get("producto") || "").trim();
   /* Form segments that are NOT cart lines: a painting service chosen in
@@ -2460,6 +2515,10 @@ function buildQuoteLines(){
     lines.push("Ancho del diseño: " + anchoTxt);
     lines.push("Alto en la espalda: " + altoTxt);
     lines.push(designFileName ? "Archivo de mi diseño: " + designFileName + " (lo adjunto en este correo)" : "Mi diseño: lo adjunto en este correo (foto o archivo) o lo describo en Mi idea.");
+  }
+  if (!hasDtf) {
+    var fileKind = cats.indexOf("emb") !== -1 ? "emb" : (cats.indexOf("p3d") !== -1 ? "p3d" : (hasPaint ? "pintura" : "dtf"));
+    lines.push(designFileName ? FILE_WORDS[fileKind].chosen + ": " + designFileName + " (lo adjunto en este correo)" : FILE_WORDS[fileKind].empty);
   }
   if (hasPaint && !hasProducts) {
     lines.push("Entrega: cotización gratis a domicilio (sin envío)");

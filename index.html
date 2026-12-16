@@ -4,7 +4,18 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b5cad'/%3E%3Cpath d='M32 11 54 30v22H39V40H25v12H10V30z' fill='%23ffffff'/%3E%3Crect x='28' y='44' width='8' height='8' fill='%23ffc21f'/%3E%3C/svg%3E" />
+<meta name="description" content="Camisas personalizadas DTF, impresión 3D, bordado, pintura y limpieza en Utah. Cotización gratis: cuéntanos tu idea y te cotizamos por correo." />
+<meta name="theme-color" content="#0b5cad" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="E&amp;K MultiServices Pro LLC" />
+<meta property="og:title" content="E&amp;K MultiServices Pro LLC — Aquí imprimimos para destacar" />
+<meta property="og:description" content="Camisas personalizadas DTF, impresión 3D, bordado, pintura y limpieza en Utah. Cotización gratis por correo." />
+<meta property="og:url" content="https://ekmultiservicesprollc.com/" />
+<meta property="og:locale" content="es_US" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="E&amp;K MultiServices Pro LLC — Aquí imprimimos para destacar" />
+<meta name="twitter:description" content="Camisas personalizadas DTF, impresión 3D, bordado, pintura y limpieza en Utah. Cotización gratis por correo." />
 <title>E&amp;K MultiServices Pro LLC — Aquí imprimimos para destacar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -42,7 +53,7 @@ a{color:var(--blue)}
 /* ---------- Top bar ---------- */
 .topbar{position:sticky;top:0;z-index:60;background:var(--blue-dark);color:#fff;box-shadow:0 8px 24px rgba(3,20,40,.35)}
 .hbar{display:flex;align-items:center;gap:10px;padding:12px 0;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;line-height:1.05;min-width:0}
+.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;line-height:1.05;min-width:0;min-height:44px}
 .brand .mark{background:var(--yellow);color:#14213a;border-radius:12px;padding:9px 11px;font-family:Archivo,sans-serif;font-weight:900;font-size:1.05rem;letter-spacing:.4px;transform:rotate(-3deg);box-shadow:0 6px 16px rgba(0,0,0,.3)}
 .brand b{font-family:Archivo,sans-serif;font-weight:900;font-size:1.02rem;letter-spacing:.3px;display:block}
 .brand b em{font-style:normal;color:var(--yellow)}
@@ -61,7 +72,7 @@ a{color:var(--blue)}
 .panel .wrap{display:flex;gap:10px;align-items:stretch}
 .searchbar{flex:1;display:flex;background:#fff;border-radius:14px;overflow:hidden;border:3px solid transparent;min-width:0}
 .searchbar:focus-within{border-color:var(--yellow)}
-.searchbar select{border:0;background:#eef2f7;color:#333;font-size:.85rem;padding:0 8px;max-width:124px}
+.searchbar select{border:0;background:#eef2f7;color:#333;font-size:.85rem;padding:0 8px;flex:0 0 auto;width:152px}
 .searchbar input{flex:1;border:0;padding:12px;font-size:1rem;color:#111;min-width:0;font-family:Sora,sans-serif}
 .searchbar button{border:0;background:var(--yellow);color:#231a00;padding:0 20px;font-size:1.1rem;cursor:pointer;font-weight:900}
 .panelclose{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5);border-radius:12px;padding:0 16px;font-weight:800;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center}
@@ -258,7 +269,7 @@ section.blk{padding:58px 0 10px}
 .delivopt:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
 .filelabel{font-weight:700;font-size:.9rem;display:block;margin-bottom:8px}
 .filerow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.filebtn{min-height:46px}
+.filebtn{min-height:46px;background:var(--surface2);color:var(--ink);border:2px solid var(--blue)}
 .filename{color:var(--ink2);font-size:.9rem;word-break:break-all}
 .filehidden{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
 #qFileFields .wide{position:relative}
@@ -351,7 +362,7 @@ footer .bigbrand em{font-style:normal;color:var(--yellow)}
   .iconbtn .lbl{display:none}
   .create{padding:32px 22px}
   .formcard{padding:20px}
-  .searchbar select{max-width:96px}
+  .searchbar select{width:118px;font-size:.8rem}
 }
 /* ---------- Busca tu prenda (finder) ---------- */
 .gf-filterbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 4px}
@@ -362,7 +373,8 @@ footer .bigbrand em{font-style:normal;color:var(--yellow)}
 .gf-list{display:flex;flex-direction:column;gap:12px}
 .gf-card{display:grid;grid-template-columns:118px minmax(0,1fr) auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;cursor:pointer;font-family:Sora,sans-serif;color:var(--ink);transition:transform .18s,box-shadow .18s;padding:0;width:100%}
 .gf-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.gf-photo{width:118px;height:100%;min-height:132px;overflow:hidden;background:var(--surface2);display:block}
+.gf-photo{width:118px;height:100%;min-height:132px;overflow:hidden;background:var(--surface2);display:block;position:relative}
+.gf-reflabel{position:absolute;left:6px;bottom:6px;background:rgba(5,42,82,.82);color:#fff;font-size:.62rem;font-weight:800;letter-spacing:.4px;padding:3px 7px;border-radius:999px}
 .gf-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .gf-photo .gf-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--blue);padding:18px}
 .gf-photo .gf-fallback svg{width:52px;height:52px}
@@ -543,7 +555,7 @@ footer a{padding:9px 0;margin:0}
     <div class="wrap">
       <p class="kick rv">Busca tu prenda</p>
       <h2 class="sec-title rv">Elige tu <span class="yl">prenda</span></h2>
-      <p class="sec-sub rv">Busca por tipo, marca, talla, color y tela. Elige el color, mira cómo se ve puesta en la persona, pon cuántas quieres por talla y agrégala a tu cotización gratis.</p>
+      <p class="sec-sub rv">Busca por tipo, marca, talla, color y tela. Elige el color, mira dónde va tu bordado, pon cuántas quieres por talla y agrégala a tu cotización gratis.</p>
       <a class="btn btn-yellow rv" href="#prendas" data-nav="prendas">Buscar mi prenda →</a>
       <a class="btn btn-ghost rv" href="#bordado-prendas" data-nav="embfinder" style="color:var(--blue);border-color:var(--blue)">Prenda para bordar →</a>
       <a class="btn btn-ghost rv" href="#piezas-3d" data-nav="p3dfinder" style="color:var(--blue);border-color:var(--blue)">Pieza 3D →</a>
@@ -698,7 +710,7 @@ footer a{padding:9px 0;margin:0}
           <label class="wide">Cuéntanos tu idea<textarea name="mensaje" id="qMensaje" rows="5" placeholder="Describe tu diseño, tallas, colores, fecha en que lo necesitas…"></textarea></label>
         </div>
         <button class="btn btn-blue" type="submit" style="margin-top:18px">✉ Enviar y pedir cotización gratis</button>
-        <button class="btn btn-ghost" type="button" id="copyQuote" style="margin-top:12px;color:var(--blue);border-color:var(--blue)">⧉ Copiar cotización</button>
+        <button class="btn btn-ghost" type="button" id="copyQuote" style="margin-top:12px;color:var(--blue);border-color:var(--blue)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="flex:0 0 auto"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2"/></svg> Copiar cotización</button>
         <p class="formnote">Al enviar se abre tu correo con el pedido ya escrito. Si no tienes correo configurado, usa «Copiar cotización» y pégala en tu correo. También puedes escribirnos directo con el botón Escríbenos del pie de página.</p>
       </form>
     </div>
@@ -784,7 +796,7 @@ footer a{padding:9px 0;margin:0}
     <div class="wrap">
       <p class="kick">Catálogo de prendas en blanco</p>
       <h1>Busca tu prenda</h1>
-      <p>Busca la prenda que quieres por tipo, marca, talla, color y tela. Elige el color, mírala puesta en la persona, pon la cantidad por talla y agrégala a tu cotización gratis. Sin precios en la página: todo por cotización.</p>
+      <p>Busca la prenda que quieres por tipo, marca, talla, color y tela. Elige el color, mira dónde va tu diseño, pon la cantidad por talla y agrégala a tu cotización gratis. Sin precios en la página: todo por cotización.</p>
     </div>
   </div>
   <div class="wrap">
@@ -1094,6 +1106,7 @@ var MAIL = "K.R.MULTISERVICESPRO@gmail.com";
 var ICONS = {
   shirt: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 8 L8 11 L4 20 L11 23 L11 40 L37 40 L37 23 L44 20 L40 11 L31 8 Q28 13 24 13 Q20 13 17 8 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>',
   cube: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 L42 15 L42 33 L24 43 L6 33 L6 15 Z M6 15 L24 25 L42 15 M24 25 L24 43" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>',
+  towel: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 8h24v26a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 16h24M12 32h24" stroke="currentColor" stroke-width="3"/></svg>',
   hoop: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 34 L36 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M14 34 Q9 40 15 43 Q23 46 28 39" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
   roller: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="26" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 13 L40 13 L40 20 L24 20 L24 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="21" y="26" width="6" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="3"/></svg>',
   cap: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 28 Q10 12 24 12 Q38 12 38 28 L44 28 Q44 33 38 33 L10 33 Q4 33 4 28 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M24 12 L24 28" stroke="currentColor" stroke-width="2.4"/></svg>',
@@ -1233,7 +1246,7 @@ function renderList(catKey, elId){
       + "</article>";
   });
   $(elId).innerHTML = html;
-  var note = { dtf:"Estos son 6 paquetes destacados. En «Buscar tu prenda» hay 24 prendas para elegir color, talla y diseño.", p3d:"Estas son 6 piezas destacadas. En «Buscar tu pieza 3D» hay 12 piezas para elegir material y color.", emb:"Estos son 5 servicios destacados. En «Buscar tu prenda para bordar» hay 12 prendas para bordar." }[catKey];
+  var note = { dtf:"Estos son 6 paquetes destacados. En «Buscar tu prenda» hay 23 prendas para elegir color, talla y diseño.", p3d:"Estas son 6 piezas destacadas. En «Buscar tu pieza 3D» hay 12 piezas para elegir material y color.", emb:"Estos son 5 servicios destacados. En «Buscar tu prenda para bordar» hay 11 prendas para bordar." }[catKey];
   if (note) $(elId).insertAdjacentHTML("afterend", '<p class="catnote">'+note+'</p>');
 }
 renderList("dtf","list-dtf"); renderList("p3d","list-p3d"); renderList("emb","list-emb"); renderList("pintura","list-pintura");
@@ -1244,8 +1257,7 @@ var OSFA = ["Talla única"];
 var YOUTH = ["XS","S","M","L","XL"];
 function C(n,h){ return [n,h]; }
 var GARMENTS = [
-  { id:"g01", code:"G500", img:"shirt", name:"Gildan G500 — Camisa de algodón", type:"Camisa", brand:"Gildan", fabric:"100% Algodón", fit:"Classic Fit", use:"dtf", icon:"shirt", sizes:ADULT, colors:[C("Negro","#141414"),C("Blanco","#f5f5f2"),C("Navy","#1b2a4a"),C("Sport Grey","#a8adb3"),C("Rojo","#c8102e"),C("Royal","#1e4fa3"),C("Graphite Heather","#5a5e63"),C("Sand","#d9c9a3")], desc:"La camisa que más usamos: algodón pesado, durable y cómoda para estampado DTF y bordado." },
-  { id:"g02", code:"5000", img:"shirtHanger", name:"Gildan 5000 — Camisa clásica", type:"Camisa", brand:"Gildan", fabric:"100% Algodón", fit:"Classic Fit", use:"dtf", icon:"shirt", sizes:ADULT, colors:[C("Negro","#141414"),C("Blanco","#f5f5f2"),C("Navy","#1b2a4a"),C("Rojo","#c8102e"),C("Royal","#1e4fa3"),C("Forest Green","#1d4d2b"),C("Sport Grey","#a8adb3")], desc:"Camisa clásica de algodón para uniformes, eventos y paquetes familiares." },
+  { id:"g01", code:"G500", img:"shirt", name:"Gildan G500 — Camisa de algodón", type:"Camisa", brand:"Gildan", fabric:"100% Algodón", fit:"Classic Fit", use:"dtf", icon:"shirt", sizes:ADULT, colors:[C("Negro","#141414"),C("Blanco","#f5f5f2"),C("Navy","#1b2a4a"),C("Sport Grey","#a8adb3"),C("Rojo","#c8102e"),C("Royal","#1e4fa3"),C("Graphite Heather","#5a5e63"),C("Sand","#d9c9a3"),C("Forest Green","#1d4d2b")], desc:"La camisa que más usamos: algodón pesado, durable y cómoda para estampado DTF y bordado. También se conoce por su número 5000." },
   { id:"g03", code:"3001", img:"shirt", name:"Bella + Canvas 3001 — Camisa suave", type:"Camisa", brand:"Bella + Canvas", fabric:"Algodón / Poliéster", fit:"Modern Fit", use:"dtf", icon:"shirt", sizes:["XS","S","M","L","XL","2XL","3XL","4XL"], colors:[C("Negro","#141414"),C("Blanco","#f5f5f2"),C("Navy","#1b2a4a"),C("Heather Grey","#9aa0a6"),C("Rojo","#c8102e"),C("Royal","#1e4fa3"),C("Sand Dune","#d9c9a3")], desc:"Camisa suave y moderna, favorita para estampados con mucho detalle." },
   { id:"g04", code:"3600", img:"shirtHanger", name:"Next Level 3600 — Camisa premium", type:"Camisa", brand:"Next Level", fabric:"Algodón / Poliéster", fit:"Modern Fit", use:"dtf", icon:"shirt", sizes:["XS","S","M","L","XL","2XL","3XL"], colors:[C("Negro","#141414"),C("Blanco","#f5f5f2"),C("Navy","#1b2a4a"),C("Heather Grey","#9aa0a6"),C("Rojo","#c8102e"),C("Royal","#1e4fa3")], desc:"Camisa premium de tela ligera, ideal para diseños de moda y ventas." },
   { id:"g05", code:"1717", img:"shirt", name:"Comfort Colors 1717 — Camisa teñida", type:"Camisa", brand:"Comfort Colors", fabric:"100% Algodón", fit:"Relaxed Fit", use:"dtf", icon:"shirt", sizes:["S","M","L","XL","2XL","3XL"], colors:[C("Negro","#141414"),C("Blanco","#f5f5f2"),C("Navy","#1b2a4a"),C("Rojo","#c8102e"),C("Royal","#1e4fa3"),C("Sandstone","#cbb89a") ,C("Graphite","#4a4d52")], desc:"Camisa teñida en prenda, suave y con colores que se ven vintage." },
@@ -1304,7 +1316,7 @@ function gfIcon(g){
 }
 function gfPhotoHTML(g){
   if (ADS_IMG[g.id]) return '<img src="'+ADS_IMG[g.id]+'" alt="Persona con '+g.type.toLowerCase()+' '+g.brand+'" loading="lazy" />';
-  if (g.img) return '<img src="'+IMGS[g.img]+'" alt="Persona con '+g.type.toLowerCase()+' '+g.brand+'" loading="lazy" />';
+  if (g.img) return '<img src="'+IMGS[g.img]+'" alt="Foto de referencia de la prenda '+g.brand+'" loading="lazy" />';
   return '<span class="gf-fallback">'+gfIcon(g)+'</span>';
 }
 function gfSizeLabel(g){
@@ -1317,6 +1329,7 @@ function renderFinder(){
   if (sort === "name") hits = hits.slice().sort(function(a,b){ return a.name.localeCompare(b.name); });
   if (sort === "brand") hits = hits.slice().sort(function(a,b){ return (a.brand + a.name).localeCompare(b.brand + b.name); });
   $("gfCount").textContent = hits.length + (hits.length === 1 ? " prenda encontrada" : " prendas encontradas") + " — elige una para ver colores y tallas. Precio por cotización.";
+  if (gfState.g && !hits.some(function(h){ return h.id === gfState.g.id; })) { gfState.g = null; closeDetails(); }
   if (!hits.length) {
     $("gfGrid").innerHTML = '<p style="color:var(--ink2)">Sin prendas con esos filtros. Prueba quitar un filtro o buscar otra marca.</p>';
     return;
@@ -1407,7 +1420,7 @@ function gfRenderDetail(){
     + '<button type="button" data-cat="dtf" class="'+(gfState.cat==="dtf"?"on":"")+'">Estampado DTF</button>'
     + '<button type="button" data-cat="emb" class="'+(gfState.cat==="emb"?"on":"")+'">Bordado</button></div>';
   $("gfDetail").innerHTML = '<div class="gf-detail-grid">'
-    + '<div class="gf-person">'+personPhoto+'<p style="font-weight:800;margin:10px 0 0">'+g.name+'</p><p style="color:var(--ink2);font-size:.88rem;margin:4px 0 0">Color: <b id="gfColorName">'+color+'</b> · Así se ve puesta en la persona</p><p style="color:var(--ink2);font-size:.82rem;margin:2px 0 0">El color se muestra como referencia sobre la foto; la prenda real es del color elegido.</p>'+viewBtns+'</div>'
+    + '<div class="gf-person">'+personPhoto+'<p style="font-weight:800;margin:10px 0 0">'+g.name+'</p><p style="color:var(--ink2);font-size:.88rem;margin:4px 0 0">Color: <b id="gfColorName">'+color+'</b> · Así queda tu diseño sobre la prenda</p><p style="color:var(--ink2);font-size:.82rem;margin:2px 0 0">El color se muestra como referencia sobre la foto; la prenda real es del color elegido.</p>'+viewBtns+'</div>'
     + '<div>'
     + '<p class="gf-step">Paso 1 · Elige el color</p><div class="gf-swatches">'+swatches+'</div>'
     + '<p class="gf-step">¿Dónde va el diseño?</p><div class="gf-loc">'+locBtns+'</div>'
@@ -1420,7 +1433,7 @@ function gfRenderDetail(){
     + '</div></div>';
   $("gfDetail").classList.add("open"); markDetailOpen();
   gfUpdateTotal();
-  $("gfDetail").scrollIntoView({ behavior:"smooth", block:"start" });
+  scrollDetailIntoView("gfDetail");
 }
 function gfUpdatePerson(){
   var g = gfState.g; if (!g) return;
@@ -1513,7 +1526,6 @@ $("gfDetail").addEventListener("input", function(e){
 /* ---------- Busca tu prenda para bordar ---------- */
 var EMB_GARMENTS = [
   { id:"eb01", ads:"g01", img:"shirt", name:"Gildan G500 — Camisa para bordar", type:"Camisa", brand:"Gildan", fabric:"100% Algodón", fit:"Classic Fit", sizes:ADULT, colors:[C("Negro","#141414"),C("Blanco","#f5f5f2"),C("Navy","#1b2a4a"),C("Sport Grey","#a8adb3"),C("Rojo","#c8102e"),C("Royal","#1e4fa3")], desc:"La camisa que más usamos para bordado: algodón pesado, el hilo queda firme y no se marca." },
-  { id:"eb02", ads:"g02", img:"shirtHanger", name:"Gildan 5000 — Camisa clásica para bordar", type:"Camisa", brand:"Gildan", fabric:"100% Algodón", fit:"Classic Fit", sizes:ADULT, colors:[C("Negro","#141414"),C("Blanco","#f5f5f2"),C("Navy","#1b2a4a"),C("Rojo","#c8102e"),C("Royal","#1e4fa3")], desc:"Camisa clásica para uniformes bordados, eventos y equipos." },
   { id:"eb03", ads:"g03", img:"shirt", name:"Bella + Canvas 3001 — Camisa suave para bordar", type:"Camisa", brand:"Bella + Canvas", fabric:"Algodón / Poliéster", fit:"Modern Fit", sizes:["XS","S","M","L","XL","2XL","3XL"], colors:[C("Negro","#141414"),C("Blanco","#f5f5f2"),C("Navy","#1b2a4a"),C("Heather Grey","#9aa0a6"),C("Rojo","#c8102e")], desc:"Camisa suave y moderna, el bordado queda limpio en el pecho." },
   { id:"eb04", ads:"g18", img:null, name:"Gildan G880 — Polo DryBlend para bordar", type:"Polo", brand:"Gildan", fabric:"50/50 Algodón / Poliéster", fit:"Classic Fit", sizes:["S","M","L","XL","2XL","3XL","4XL","5XL"], colors:[C("Negro","#141414"),C("Blanco","#f5f5f2"),C("Navy","#1b2a4a"),C("Rojo","#c8102e"),C("Royal","#1e4fa3"),C("Sport Grey","#a8adb3")], desc:"Polo para empresa, perfecta para bordar el logo en el pecho." },
   { id:"eb05", ads:"g19", img:null, name:"Port Authority K500 — Polo piqué para bordar", type:"Polo", brand:"Port Authority", fabric:"100% Algodón", fit:"Classic Fit", sizes:["XS","S","M","L","XL","2XL","3XL","4XL"], colors:[C("Negro","#141414"),C("Blanco","#f5f5f2"),C("Navy","#1b2a4a"),C("Rojo","#c8102e"),C("Royal","#1e4fa3"),C("Forest Green","#1d4d2b")], desc:"Polo piqué de algodón, el clásico de uniformes bordados." },
@@ -1546,8 +1558,8 @@ function ebMatches(g){
 }
 function ebPhotoHTML(g){
   if (g.ads && ADS_IMG[g.ads]) return '<img src="'+ADS_IMG[g.ads]+'" alt="Persona con '+g.type.toLowerCase()+' '+g.brand+'" loading="lazy" />';
-  if (g.img) return '<img src="'+IMGS[g.img]+'" alt="Persona con '+g.type.toLowerCase()+' '+g.brand+'" loading="lazy" />';
-  return '<span class="gf-fallback">'+ICONS.hoop+'</span>';
+  if (g.img) return '<img src="'+IMGS[g.img]+'" alt="Foto de referencia de la prenda '+g.brand+'" loading="lazy" />';
+  return '<span class="gf-fallback">'+(g.type === "Toalla" ? ICONS.towel : ICONS.hoop)+'</span>';
 }
 function renderEmbFinder(){
   var hits = EMB_GARMENTS.filter(ebMatches);
@@ -1555,6 +1567,7 @@ function renderEmbFinder(){
   if (sort === "name") hits = hits.slice().sort(function(a,b){ return a.name.localeCompare(b.name); });
   if (sort === "brand") hits = hits.slice().sort(function(a,b){ return (a.brand + a.name).localeCompare(b.brand + b.name); });
   $("ebCount").textContent = hits.length + (hits.length === 1 ? " prenda encontrada" : " prendas encontradas") + " — elige una para ver colores y tallas. Precio por cotización.";
+  if (ebState.g && !hits.some(function(h){ return h.id === ebState.g.id; })) { ebState.g = null; closeDetails(); }
   if (!hits.length) { $("ebGrid").innerHTML = '<p style="color:var(--ink2)">Sin prendas con esos filtros. Prueba quitar un filtro o buscar otra marca.</p>'; return; }
   $("ebGrid").innerHTML = hits.map(function(g){
     var dots = g.colors.slice(0,8).map(function(c){ return '<i style="background:'+c[1]+'" title="'+c[0]+'"></i>'; }).join("");
@@ -1591,7 +1604,7 @@ function ebRenderDetail(){
     return '<label>'+sz+'<input type="number" min="0" max="999" value="'+(ebState.qty[sz]||0)+'" data-ebsize="'+sz+'" inputmode="numeric" /></label>';
   }).join("");
   $("ebDetail").innerHTML = '<div class="gf-detail-grid">'
-    + '<div class="gf-person">'+personPhoto+'<p style="font-weight:800;margin:10px 0 0">'+g.name+'</p><p style="color:var(--ink2);font-size:.88rem;margin:4px 0 0">Color: <b>'+ebState.color+'</b> · Así se ve puesta en la persona</p><p style="color:var(--ink2);font-size:.82rem;margin:2px 0 0">El color se muestra como referencia sobre la foto; la prenda real es del color elegido.</p></div>'
+    + '<div class="gf-person">'+personPhoto+'<p style="font-weight:800;margin:10px 0 0">'+g.name+'</p><p style="color:var(--ink2);font-size:.88rem;margin:4px 0 0">Color: <b>'+ebState.color+'</b> · Así queda tu diseño sobre la prenda</p><p style="color:var(--ink2);font-size:.82rem;margin:2px 0 0">El color se muestra como referencia sobre la foto; la prenda real es del color elegido.</p></div>'
     + '<div>'
     + '<p class="gf-step">Paso 1 · Elige el color</p><div class="gf-swatches">'+swatches+'</div>'
     + '<p class="gf-step">¿Dónde va el bordado?</p><div class="gf-loc">'+locBtns+'</div>'
@@ -1603,7 +1616,7 @@ function ebRenderDetail(){
     + '</div></div>';
   $("ebDetail").classList.add("open"); markDetailOpen();
   ebUpdateTotal();
-  $("ebDetail").scrollIntoView({ behavior:"smooth", block:"start" });
+  scrollDetailIntoView("ebDetail");
 }
 function ebUpdateTotal(){
   var total = 0;
@@ -1732,11 +1745,12 @@ function render3dFinder(){
   if (sort === "name") hits = hits.slice().sort(function(a,b){ return a.name.localeCompare(b.name); });
   if (sort === "type") hits = hits.slice().sort(function(a,b){ return a.type.localeCompare(b.type); });
   $("tdCount").textContent = hits.length + (hits.length === 1 ? " pieza encontrada" : " piezas encontradas") + " — elige una para ver materiales y colores. Precio por cotización.";
+  if (tdState.p && !hits.some(function(h){ return h.id === tdState.p.id; })) { tdState.p = null; closeDetails(); }
   if (!hits.length) { $("tdGrid").innerHTML = '<p style="color:var(--ink2)">Sin piezas con esos filtros. Prueba quitar un filtro o buscar otro tipo.</p>'; return; }
   $("tdGrid").innerHTML = hits.map(function(x){
     var dots = x.colors.slice(0,8).map(function(c){ return '<i style="background:'+c[1]+'" title="'+c[0]+'"></i>'; }).join("");
     return '<button class="gf-card" data-td="'+x.id+'">'
-      + '<span class="gf-photo"><img src="'+IMGS[x.img]+'" alt="Impresora 3D trabajando en la pieza" loading="lazy" /></span>'
+      + '<span class="gf-photo"><img src="'+IMGS[x.img]+'" alt="Impresora 3D trabajando en la pieza" loading="lazy" /><span class="gf-reflabel">Foto del proceso</span></span>'
       + '<span class="gf-mid"><span class="gf-name">'+x.name+'</span>' + ' ' + '<span class="gf-dots">'+dots+'</span>' + ' ' + '<span class="gf-sub">'+x.type+' · '+x.use+' · Materiales: '+x.materials.join(" / ")+'</span>' + ' ' + '<span class="gf-quote">Precio por cotización · Ver material y color →</span></span>'
       + '<span class="gf-brand"><b>IMPRESIÓN 3D</b><i>'+x.type.toUpperCase()+'</i></span></button>';
   }).join("");
@@ -1764,7 +1778,7 @@ function tdRenderDetail(){
     + '<p class="formnote">⏱ Tiempo estimado: te lo confirmamos en tu cotización según el tamaño, la cantidad y la fila de producción, antes de pagar nada.</p>' + '<p class="formnote">Al agregarla se abre tu cotización con esta pieza, el material, el color y la cantidad, ya listos.</p>'
     + '</div></div>';
   $("tdDetail").classList.add("open"); markDetailOpen();
-  $("tdDetail").scrollIntoView({ behavior:"smooth", block:"start" });
+  scrollDetailIntoView("tdDetail");
 }
 function tdOpen(id){
   var x = null; PIECES3D.forEach(function(y){ if (y.id === id) x = y; });
@@ -1900,6 +1914,15 @@ function showView(key, push){
   currentView = key;
 }
 var detailOpen = false;
+function scrollDetailIntoView(id){
+  var d = $(id); if (!d) return;
+  d.scrollIntoView({ behavior:"smooth", block:"start" });
+  setTimeout(function(){
+    if (!d.classList.contains("open")) return;
+    var r = d.getBoundingClientRect();
+    if (r.top > window.innerHeight * 0.55 || r.top < 0) d.scrollIntoView({ behavior:"smooth", block:"start" });
+  }, 480);
+}
 function closeDetails(){
   ["gfDetail","ebDetail","tdDetail"].forEach(function(id){ var d = $(id); if (d) { d.classList.remove("open"); d.innerHTML = ""; } });
   var sd = $("svcDetail"); if (sd) sd.hidden = true;
@@ -1962,7 +1985,7 @@ function normSearch(s){
 function stemSearch(w){
   if (w.length > 4 && /es$/.test(w)) w = w.slice(0, -2);
   else if (w.length > 3 && /s$/.test(w)) w = w.slice(0, -1);
-  var syn = { sudadera: "hoodie", playera: "camisa", remera: "camisa", polera: "camisa", cachucha: "gorra" };
+  var syn = { sudadera: "hoodie", playera: "camisa", remera: "camisa", polera: "camisa", cachucha: "gorra", camiseta: "camisa", franela: "camisa", sueter: "hoodie", buzo: "hoodie", gorro: "gorra", uniforme: "empresa", uniform: "empresa" };
   return syn[w] || w;
 }
 function doSearch(){
@@ -1999,7 +2022,7 @@ var searchDebounce = null;
 $("searchInput").addEventListener("input", function(){ clearTimeout(searchDebounce); searchDebounce = setTimeout(function(){ var v = $("searchInput").value.trim(); if (v.length >= 2) doSearch(); else hideSearchResults(); }, 250); });
 $("searchGrid").addEventListener("click", function(e){
   var sg = e.target.closest("[data-suggest]");
-  if (sg) { $("searchInput").value = sg.getAttribute("data-suggest"); doSearch(); return; }
+  if (sg) { $("searchCat").value = ""; $("searchInput").value = sg.getAttribute("data-suggest"); doSearch(); return; }
   var b = e.target.closest("[data-pid]");
   if (!b) return;
   var p = productById(b.getAttribute("data-pid"));
@@ -2073,10 +2096,11 @@ function rebuildDyn(p, qty){
   if (p.restore) { p.restore.colorText = colorText; p.restore.msgLine = msgLine; }
   return { oldName: oldName, name: name, colorText: colorText, msgLine: msgLine };
 }
+function isAutoLine(l){
+  return l.indexOf("Prenda elegida en ") !== -1 || l.indexOf("Pieza elegida en ") !== -1 || l.indexOf("Servicio elegido en ") !== -1;
+}
 function freeIdeaText(v){
-  return (v || "").split("\n").filter(function(l){
-    return l.indexOf("Prenda elegida en ") !== 0 && l.indexOf("Pieza elegida en ") !== 0 && l.indexOf("Servicio elegido en ") !== 0;
-  }).join("\n").trim();
+  return (v || "").split("\n").filter(function(l){ return !isAutoLine(l); }).join("\n").trim();
 }
 function saveCart(){
   try {
@@ -2100,7 +2124,7 @@ function restoreCart(){
   var saved = null;
   try { saved = JSON.parse(localStorage.getItem("ek-cart-v1") || "null"); } catch (e) {}
   if (!saved) return;
-  var savedIdea = (typeof saved.idea === "string") ? saved.idea.trim() : "";
+  var savedIdea = (typeof saved.idea === "string") ? freeIdeaText(saved.idea) : "";
   if (!saved.cart) { if (savedIdea) $("quoteForm").querySelector('textarea[name="mensaje"]').value = savedIdea; return; }
   (saved.dyn || []).forEach(function(p){ if (p && typeof p.id === "string" && typeof p.name === "string" && CATS[p.cat] && !productById(p.id)) PRODUCTS.push(p); });
   var clean = {};
@@ -2189,6 +2213,7 @@ function syncQuoteAfterCart(removedId){
   }
   qf.querySelector('input[name="cantidad"]').value = cartCount() || 1;
   updateCategoria();
+  saveCart();
 }
 $("cartItems").addEventListener("click", function(e){
   if (e.target.closest("[data-nav]")) closeCart();
@@ -2278,6 +2303,7 @@ $("couponBtn").addEventListener("click", function(){
   if (!Object.keys(cart).length) { msg.hidden = false; msg.className = "couponmsg bad"; msg.textContent = "Agrega un producto a tu pedido para aplicar el cupón."; return; }
   if (v === "EK10") { couponApplied = true; msg.hidden = false; msg.className = "couponmsg"; msg.textContent = "✓ Cupón EK10 aplicado: 10% de descuento en tu cotización."; }
   else if (v === "") { msg.hidden = false; msg.className = "couponmsg bad"; msg.textContent = "Escribe tu cupón para aplicarlo."; }
+  else if (couponApplied) { $("couponInput").value = "EK10"; msg.hidden = false; msg.className = "couponmsg bad"; msg.textContent = "Ese cupón no es válido. Tu cupón EK10 sigue aplicado."; }
   else { $("couponInput").value = ""; msg.hidden = false; msg.className = "couponmsg bad"; msg.textContent = "Ese cupón no es válido. Prueba con EK10."; }
   renderCart();
 });
@@ -2300,7 +2326,7 @@ $("clearCart").addEventListener("click", function(){
   $("qCategoria").value = "dtf"; updateCategoria();
   $("qTipoTrabajo").selectedIndex = 0; $("qTamano").value = "";
   var msg = qf.querySelector('textarea[name="mensaje"]');
-  msg.value = msg.value.split("\n").filter(function(l){ return l.indexOf("Prenda elegida en ") !== 0 && l.indexOf("Pieza elegida en ") !== 0 && l.indexOf("Servicio elegido en ") !== 0; }).join("\n").trim();
+  msg.value = freeIdeaText(msg.value);
   saveCart();
   toast("Pedido vaciado");
 });
@@ -2320,7 +2346,16 @@ function closeCart(){ $("drawer").classList.remove("open"); $("overlay").classLi
 $("openCart").addEventListener("click", openCart);
 $("closeCart").addEventListener("click", closeCart);
 $("overlay").addEventListener("click", closeCart);
-document.addEventListener("keydown", function(e){ if (e.key === "Escape") { closeCart(); closePanels(); } });
+document.addEventListener("keydown", function(e){
+  if (e.key !== "Escape") return;
+  var wasCart = $("drawer").classList.contains("open");
+  var wasSearch = !$("searchPanel").hidden;
+  var wasMenu = !$("mainMenu").hidden;
+  closeCart(); closePanels();
+  if (wasCart) $("openCart").focus();
+  else if (wasSearch) $("searchBtn").focus();
+  else if (wasMenu) $("menuBtn").focus();
+});
 $("sendOrder").addEventListener("click", function(){
   var ids = Object.keys(cart);
   if (!ids.length) { toast("Tu pedido está vacío — agrega algo primero"); return; }
@@ -2350,7 +2385,7 @@ function appendQuoteProduct(catKey, producto, colorText, qty, msgLine){
     else if (col.value.indexOf(colorText) === -1) col.value = col.value + " · " + colorText;
   }
   if (qty) cant.value = cartCount();
-  if (msgLine) msg.value = msg.value ? msg.value + "\n" + msgLine : msgLine;
+  if (msgLine && msg.value.indexOf(msgLine) === -1) msg.value = msg.value ? msg.value + "\n" + msgLine : msgLine;
 }
 
 /* ---------- Quote form ---------- */
@@ -2529,8 +2564,15 @@ function buildQuoteLines(){
   lines.push("", (cats.length === 1 && cats[0] === "pintura" ? "Mi proyecto: " : "Mi idea: ") + (f.get("mensaje") || "—"));
   return { lines: lines, cat: catKey, cats: cats };
 }
+var lastInvalidToast = 0;
+$("quoteForm").addEventListener("invalid", function(){
+  var now = Date.now();
+  if (now - lastInvalidToast > 1200) { lastInvalidToast = now; toast("Completa los campos con * para enviar tu cotización"); }
+}, true);
 $("quoteForm").addEventListener("submit", function(e){
   e.preventDefault();
+  var prodVal = ($("quoteForm").querySelector('input[name="producto"]').value || "").trim();
+  if (!Object.keys(cart).length && !prodVal) { toast("Primero agrega un producto o escribe qué necesitas"); $("quoteForm").querySelector('input[name="producto"]').focus(); return; }
   var q = buildQuoteLines();
   window.location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent((q.cats && q.cats.length > 1 ? "Cotización gratis — Pedido mixto (" + q.cats.map(function(k){ return CATS[k].name; }).join(" + ") + ")" : "Cotización gratis — " + CATS[q.cat].name)) + "&body=" + encodeURIComponent(q.lines.join("\n"));
   toast("Se abrió tu correo con la cotización lista para enviar");

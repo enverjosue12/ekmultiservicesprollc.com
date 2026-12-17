@@ -2094,7 +2094,10 @@ $("searchGrid").addEventListener("click", function(e){
   if (qr) {
     closePanels(); showView("home");
     var prodEl = $("quoteForm").querySelector('input[name="producto"]');
-    if (!prodEl.value) prodEl.value = qr.getAttribute("data-quotereq");
+    var reqName = qr.getAttribute("data-quotereq");
+    if (!prodEl.value) prodEl.value = reqName;
+    else if (prodEl.value.indexOf(reqName) === -1) prodEl.value = prodEl.value + " + " + reqName;
+    saveCart();
     setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 120);
     toast("Cuéntanos tu idea y pide tu cotización gratis");
     return;

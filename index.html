@@ -2336,18 +2336,39 @@ function removeService(name){
   updateCategoria(); saveCart(); renderCart();
   toast("Servicio quitado de tu cotización: " + name);
 }
+var REQ_NAMES = ["Taza personalizada"];
+function chosenRequests(){
+  var prod = $("quoteForm").querySelector('input[name="producto"]').value || "";
+  return prod ? prod.split(" + ").filter(function(seg){ return REQ_NAMES.indexOf(seg) !== -1; }) : [];
+}
+function reqLinesHtml(reqs, hasOther){
+  var html = reqs.map(function(nm){
+    return '<div class="item"><div class="info"><b>' + nm + '</b> <span>A tu medida · Cotización gratis</span><br /><button class="removeBtn" data-remove-req="' + nm + '">Quitar</button></div></div>';
+  }).join("");
+  if (!hasOther) html += '<p class="formnote" style="text-align:center">Tu pedido a tu medida ya está en tu cotización. Puedes agregar también camisas, piezas 3D, bordado o pintura.</p>';
+  return html;
+}
+function removeRequest(name){
+  var qf = $("quoteForm");
+  var prod = qf.querySelector('input[name="producto"]');
+  prod.value = prod.value.split(" + ").filter(function(seg){ return seg !== name; }).join(" + ");
+  var msg = qf.querySelector('textarea[name="mensaje"]');
+  msg.value = msg.value.split("\n").filter(function(l){ return l.indexOf("Pedido a tu medida: " + name) !== 0; }).join("\n");
+  saveCart(); renderCart();
+  toast("Pedido a tu medida quitado: " + name);
+}
 function renderCart(){
   var n = cartCount();
-  var svcs = chosenServices();
-  var badge = $("cartCount"); var badgeN = n + svcs.length; badge.hidden = badgeN === 0; badge.textContent = badgeN;
+  var svcs = chosenServices(); var reqs = chosenRequests();
+  var badge = $("cartCount"); var badgeN = n + svcs.length + reqs.length; badge.hidden = badgeN === 0; badge.textContent = badgeN;
   var box = $("cartItems");
   var ids = Object.keys(cart);
-  if (!ids.length && !svcs.length && couponApplied) { couponApplied = false; $("couponInput").value = ""; $("couponMsg").hidden = true; $("couponMsg").textContent = ""; }
-  $("sendOrder").hidden = !ids.length && !svcs.length;
-  if (!ids.length && !svcs.length) $("couponToast").classList.remove("show");
-  $("clearCart").hidden = !ids.length && !svcs.length;
-  $("cartFoot").hidden = !ids.length && !svcs.length;
-  if (!ids.length && !svcs.length) {
+  if (!ids.length && !svcs.length && !reqs.length && couponApplied) { couponApplied = false; $("couponInput").value = ""; $("couponMsg").hidden = true; $("couponMsg").textContent = ""; }
+  $("sendOrder").hidden = !ids.length && !svcs.length && !reqs.length;
+  if (!ids.length && !svcs.length && !reqs.length) $("couponToast").classList.remove("show");
+  $("clearCart").hidden = !ids.length && !svcs.length && !reqs.length;
+  $("cartFoot").hidden = !ids.length && !svcs.length && !reqs.length;
+  if (!ids.length && !svcs.length && !reqs.length) {
     box.innerHTML = '<div class="empty">Tu pedido está vacío.<br />Agrega camisas, piezas 3D, bordado o servicios y pide tu cotización gratis.</div>'
       + '<div class="emptycta"><button type="button" data-nav="prendas">Busca tu prenda</button><button type="button" data-nav="p3dfinder">Pieza 3D</button><button type="button" data-nav="embfinder">Bordado</button><button type="button" data-nav="servicios">Pintura y limpieza</button></div>';
   } else {
@@ -2368,6 +2389,7 @@ function renderCart(){
     }).join("");
   }
   if (svcs.length) box.innerHTML += svcLinesHtml(svcs, ids.length);
+  if (reqs.length) box.innerHTML += reqLinesHtml(reqs, ids.length || svcs.length);
   $("shipOut").textContent = $("shipSelect").value === "por-cotizacion" ? "Por cotización" : "Gratis";
   $("discountRow").hidden = !couponApplied;
   saveCart();
@@ -2421,6 +2443,7 @@ function syncQuoteAfterCart(removedId){
 $("cartItems").addEventListener("click", function(e){
   if (e.target.closest("[data-nav]")) closeCart();
   var rms = e.target.closest("[data-remove-svc]"); if (rms) { removeService(rms.getAttribute("data-remove-svc")); return; }
+  var rmr = e.target.closest("[data-remove-req]"); if (rmr) { removeRequest(rmr.getAttribute("data-remove-req")); return; }
   var inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]"), rem = e.target.closest("[data-remove]");
   var removedId = null, changedId = null;
   var incS = e.target.closest("[data-inc-size]"), decS = e.target.closest("[data-dec-size]");
@@ -2544,6 +2567,7 @@ $("clearCart").addEventListener("click", function(){
   $("qTipoTrabajo").selectedIndex = 0; $("qTamano").value = "";
   var msg = qf.querySelector('textarea[name="mensaje"]');
   msg.value = freeIdeaText(msg.value);
+  msg.value = msg.value.split("\n").filter(function(l){ return l.indexOf("Pedido a tu medida: ") !== 0; }).join("\n");
   saveCart(); renderCart(); toast("Pedido vaciado");
 });
 document.addEventListener("click", function(e){
@@ -2574,7 +2598,7 @@ document.addEventListener("keydown", function(e){
 });
 $("sendOrder").addEventListener("click", function(){
   var ids = Object.keys(cart);
-  if (!ids.length && !chosenServices().length) { toast("Tu pedido está vacío — agrega algo primero"); return; }
+  if (!ids.length && !chosenServices().length && !chosenRequests().length) { toast("Tu pedido está vacío — agrega algo primero"); return; }
   closeCart();
   showView("home");
   setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 120);

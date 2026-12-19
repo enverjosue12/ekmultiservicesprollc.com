@@ -47,11 +47,12 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+.skiplink{position:absolute;left:-9999px;top:0;background:#0b5cad;color:#fff;padding:10px 16px;z-index:200;border-radius:0 0 12px 0;font-weight:700}.skiplink:focus{left:0}
 html{scroll-behavior:smooth;scroll-padding-top:92px}
 @media(max-width:760px){html{scroll-padding-top:150px}}
 html{overflow-x:hidden;overflow-x:clip}html.noscroll{overflow:hidden}html.noscroll body{overflow:hidden}body{margin:0;font-family:Sora,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden;overflow-x:clip}
 h1,h2,h3,.display{font-family:Archivo,Sora,sans-serif}
-img{max-width:100%;display:block}:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}.gf-photo img,.ph img,.procfig img{opacity:0;transition:opacity .35s ease}.gf-photo img.ok,.ph img.ok,.procfig img.ok{opacity:1}@media (prefers-reduced-motion:reduce){.gf-photo img,.ph img,.procfig img{transition:none}}.delivopt input[type="radio"]{width:20px;height:20px;accent-color:var(--blue);flex:none}.szchips{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}.szchip{display:inline-flex;align-items:center;gap:3px;border:1.5px solid var(--line);border-radius:999px;padding:2px 5px;font-size:.85rem;background:var(--surface)}.szchip button{min-width:32px;min-height:32px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);font-weight:800;cursor:pointer;color:var(--ink)}.drawer .dfoot{padding:10px 16px 12px}.drawer .dfoot label{margin:6px 0 0}.drawer .dfoot select,.drawer .dfoot input[type="text"]{min-height:40px}.drawer .dfoot .trow{padding:2px 0;font-size:.88rem}.drawer .mailbtn,.drawer .clearbtn{min-height:42px;margin-top:8px}@media (max-height:640px){.drawer .dfoot{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}.drawer .dfoot>*{margin:0!important}.drawer .dfoot .couponmsg,.drawer .dfoot>div,.drawer .dfoot .cartnote{grid-column:1/-1}.drawer .dfoot select,.drawer .dfoot input[type="text"]{width:100%}.drawer .couponrow{display:flex;gap:6px}.drawer .couponrow input{flex:1;min-width:0}.drawer .mailbtn,.drawer .clearbtn{margin-top:2px}}.drawer .item{padding:10px 0}#svcGrid .pic{cursor:zoom-in}
+img{max-width:100%;display:block}:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}.gf-photo img,.ph img,.procfig img{opacity:0;transition:opacity .35s ease}.gf-photo img.ok,.ph img.ok,.procfig img.ok{opacity:1}@media (prefers-reduced-motion:reduce){.gf-photo img,.ph img,.procfig img{transition:none}}.delivopt input[type="radio"]{width:20px;height:20px;accent-color:var(--blue);flex:none}.szchips{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}.szchip{display:inline-flex;align-items:center;gap:3px;border:1.5px solid var(--line);border-radius:999px;padding:2px 5px;font-size:.85rem;background:var(--surface)}.szchip button{min-width:40px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);font-weight:800;cursor:pointer;color:var(--ink)}.drawer .dfoot{padding:10px 16px 12px}.drawer .dfoot label{margin:6px 0 0}.drawer .dfoot select,.drawer .dfoot input[type="text"]{min-height:40px}.drawer .dfoot .trow{padding:2px 0;font-size:.88rem}.drawer .mailbtn,.drawer .clearbtn{min-height:42px;margin-top:8px}@media (max-height:640px){.drawer .dfoot{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}.drawer .dfoot>*{margin:0!important}.drawer .dfoot .couponmsg,.drawer .dfoot>div,.drawer .dfoot .cartnote{grid-column:1/-1}.drawer .dfoot select,.drawer .dfoot input[type="text"]{width:100%}.drawer .couponrow{display:flex;gap:6px}.drawer .couponrow input{flex:1;min-width:0}.drawer .mailbtn,.drawer .clearbtn{margin-top:2px}}.drawer .item{padding:10px 0}#svcGrid .pic{cursor:zoom-in}
 button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{min-height:2.5rem}
 a{color:var(--blue)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
@@ -59,7 +60,8 @@ a{color:var(--blue)}
 
 /* ---------- Top bar ---------- */
 .topbar{position:sticky;top:0;z-index:60;background:var(--blue-dark);color:#fff;box-shadow:0 8px 24px rgba(3,20,40,.35)}
-.hbar{display:flex;align-items:center;gap:10px;padding:12px 0;flex-wrap:wrap}
+.hbar{display:flex;align-items:center;gap:10px;padding:12px 0;flex-wrap:wrap;transition:padding .25s ease}
+@media (max-width:720px){.topbar.scrolled .hbar{padding:5px 0}.topbar.scrolled .brand small{display:none}.topbar.scrolled .brand .mark{transform:scale(.82)}}
 .brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;line-height:1.05;min-width:0;min-height:44px}
 .brand .mark{background:var(--yellow);color:#14213a;border-radius:12px;padding:9px 11px;font-family:Archivo,sans-serif;font-weight:900;font-size:1.05rem;letter-spacing:.4px;transform:rotate(-3deg);box-shadow:0 6px 16px rgba(0,0,0,.3)}
 .brand b{font-family:Archivo,sans-serif;font-weight:900;font-size:1.02rem;letter-spacing:.3px;display:block}
@@ -91,6 +93,7 @@ a{color:var(--blue)}
 .mainmenu a:hover,.mainmenu a:focus-visible{background:rgba(255,255,255,.12);outline:none}
 .mainmenu a span.arr{color:var(--yellow);font-family:Archivo,sans-serif}
 .menuclose{align-self:flex-end;min-height:44px;margin:8px 0 4px}
+.searchchips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0 2px;font-size:.92rem}.searchchips button{background:#fff;border:1px solid #c9d8ea;border-radius:999px;padding:7px 14px;font-weight:600;cursor:pointer;color:#0b3d6b}
 .searchresults{padding:22px 0 30px}
 .searchresults[hidden]{display:none}
 .sres-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:14px 0 12px}
@@ -315,14 +318,14 @@ section.blk{padding:58px 0 10px}
 .drawer header h2{margin:0;font-size:1.2rem;font-weight:900}
 .drawer header button{margin-left:auto;background:var(--surface2);border:1px solid var(--line);border-radius:10px;width:42px;height:42px;font-size:1.05rem;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;flex:none}
 .drawer header button svg{display:block}
-.items{flex:1;min-height:180px;overflow:auto;padding:18px 19px 16px}
+.items{flex:1;min-height:180px;overflow:auto;padding:18px 19px 16px}.items.more{box-shadow:inset 0 -26px 22px -18px rgba(8,42,80,.45)}.carthint{display:none;text-align:center;font-size:.85rem;font-weight:700;color:var(--blue);padding:6px 0 2px}.carthint.show{display:block}
 .empty{color:var(--ink2);text-align:center;padding:36px 10px}
 .item{display:flex;gap:11px;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:flex-start}
 .item .info{flex:1;min-width:0}
 .item .info b{display:block;font-size:.95rem;line-height:1.35;overflow-wrap:anywhere}
 .item .info span{color:var(--ink2);font-size:.84rem}
 .qty{display:flex;align-items:center;gap:6px}
-.qty button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);font-size:1rem;cursor:pointer;color:var(--ink)}
+.qty button{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);font-size:1rem;cursor:pointer;color:var(--ink)}
 .qty b{min-width:20px;text-align:center}
 .removeBtn{margin-top:7px;background:transparent;border:1px solid var(--line);color:#b12704;border-radius:9px;padding:6px 11px;font-weight:700;font-size:.8rem;cursor:pointer;min-height:2.25rem}
 .dfoot{border-top:1px solid var(--line);padding:12px 19px;overflow:auto}
@@ -355,6 +358,7 @@ footer .bigbrand{font-family:Archivo,sans-serif;font-weight:900;font-size:1.15re
 footer .bigbrand em{font-style:normal;color:var(--yellow);margin-left:.22em}
 
 /* Toasts */
+.emailhint{margin:4px 0 0;font-size:.92rem;color:#8a5a00;background:#fff6dd;border:1px solid #f0d48a;border-radius:10px;padding:8px 10px}.emailhint .hintfix{margin-left:6px;background:#0b5cad;color:#fff;border:0;border-radius:999px;padding:5px 12px;font-weight:700;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(90px);background:var(--ink);color:var(--bg);padding:13px 22px;border-radius:999px;font-weight:700;z-index:120;transition:transform .28s;max-width:92vw;text-align:center;font-size:.93rem;pointer-events:none;box-shadow:0 14px 30px rgba(0,0,0,.3)}
 .toast.show{transform:translateX(-50%)}
 .coupontoast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:#14532d;color:#e7f6ec;padding:13px 22px;border-radius:999px;font-weight:800;z-index:110;transition:transform .3s ease;max-width:92vw;text-align:center;font-size:.93rem;pointer-events:none;box-shadow:0 12px 28px rgba(10,40,20,.35)}
@@ -454,6 +458,7 @@ footer a{padding:9px 0;margin:0}
 </style>
 </head>
 <body>
+<a class="skiplink" href="#contenido" id="skipLink">Saltar al contenido</a>
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto grande"><button type="button" class="lbclose" id="lbClose" aria-label="Cerrar foto">✕</button><figure><img id="lbImg" alt="Foto grande" /><figcaption id="lbCap"></figcaption></figure></div>
 
 <header class="topbar">
@@ -461,7 +466,7 @@ footer a{padding:9px 0;margin:0}
     <a class="brand" href="#inicio" data-nav="home" aria-label="E&K MultiServices Pro LLC — Impresión, bordado, pintura, Utah"><span class="mark">E&amp;K</span> <span><b>MULTISERVICES <em>PRO LLC</em></b> <small>IMPRESIÓN · BORDADO · PINTURA · UTAH</small></span></a>
     <div class="hactions">
       <button class="iconbtn" id="searchBtn" aria-expanded="false" aria-controls="searchPanel" aria-label="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg></button>
-      <button class="iconbtn cartbtn" id="openCart" aria-label="Abrir mi pedido"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:#231a00"><path d="M3 4h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.2L21 8H6"/><circle cx="10" cy="21" r="1" fill="#231a00"/><circle cx="18" cy="21" r="1" fill="#231a00"/></svg><span class="lbl">Mi pedido</span> <span class="cartcount" id="cartCount" hidden>0</span></button>
+      <button class="iconbtn cartbtn" id="openCart" aria-expanded="false" aria-controls="drawer" aria-label="Abrir mi pedido"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:#231a00"><path d="M3 4h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.2L21 8H6"/><circle cx="10" cy="21" r="1" fill="#231a00"/><circle cx="18" cy="21" r="1" fill="#231a00"/></svg><span class="lbl">Mi pedido</span> <span class="cartcount" id="cartCount" hidden>0</span></button>
       <button class="iconbtn" id="menuBtn" aria-expanded="false" aria-controls="mainMenu">Menú</button>
     </div>
   </div>
@@ -472,12 +477,13 @@ footer a{padding:9px 0;margin:0}
         <input id="searchInput" type="search" placeholder="Buscar: camisas, gorras, soportes 3D, bordado, pintura…" aria-label="Buscar productos y servicios" />
         <button type="submit" aria-label="Buscar">Buscar</button>
       </form>
+      <div class="searchchips" id="searchChips"><span>Busca rápido:</span><button type="button" data-suggest="camisa">camisa</button><button type="button" data-suggest="gorra">gorra</button><button type="button" data-suggest="llavero">llavero</button><button type="button" data-suggest="soporte">soporte</button><button type="button" data-suggest="bordado">bordado</button><button type="button" data-suggest="pintura">pintura</button><button type="button" data-suggest="taza">taza</button></div>
       <button class="panelclose" id="searchClose" aria-label="Ocultar búsqueda"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></svg></button>
     </div>
   </div>
-  <nav class="panel mainmenu" id="mainMenu" hidden aria-label="Menú principal">
+  <nav class="panel mainmenu" id="mainMenu" hidden role="dialog" aria-modal="true" aria-label="Menú principal">
     <div class="wrap">
-      <button type="button" class="panelclose menuclose" id="menuClose" aria-label="Cerrar menú">✕ Cerrar</button>
+      <button class="panelclose menuclose" id="menuClose" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="vertical-align:-3px"><path d="M5 5 L19 19 M19 5 L5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></svg> Cerrar</button>
       <a href="#inicio" data-nav="home">Inicio <span class="arr">→</span></a>
       <a href="#dtf" data-nav="dtf">Estampados DTF <span class="arr">→</span></a>
       <a href="#prendas" data-nav="prendas">Busca tu prenda <span class="arr">→</span></a>
@@ -497,7 +503,7 @@ footer a{padding:9px 0;margin:0}
 </header>
 
 <div class="wrap searchresults" id="searchResults" hidden>
-  <div class="sres-head"><h2>Resultados</h2><span class="sres-count" id="searchCount"></span></div>
+  <div class="sres-head"><h2>Resultados</h2><span class="sres-count" id="searchCount" aria-live="polite"></span></div>
   <div class="sres-grid" id="searchGrid"></div>
 </div>
 
@@ -658,10 +664,11 @@ footer a{padding:9px 0;margin:0}
       <form class="formcard rv" id="quoteForm">
         <p class="formsec" style="margin-top:0">Tus datos</p>
         <div class="formgrid">
-          <label>Nombre *<input name="nombre" required autocomplete="given-name" placeholder="Tu nombre" /></label>
-          <label>Apellido *<input name="apellido" required autocomplete="family-name" placeholder="Tu apellido" /></label>
-          <label>Tu correo *<input name="email" type="email" required autocomplete="email" placeholder="Para responderte" /></label>
-          <label>Tu teléfono (opcional)<input name="telefono" type="tel" autocomplete="tel" placeholder="Por si prefieres llamada" /></label>
+          <label>Nombre *<input name="nombre" required autocomplete="given-name" autocapitalize="words" placeholder="Tu nombre" /></label>
+          <label>Apellido *<input name="apellido" required autocomplete="family-name" autocapitalize="words" placeholder="Tu apellido" /></label>
+          <label>Tu correo *<input name="email" type="email" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="Para responderte" /></label>
+          <p class="emailhint" id="emailHint" hidden></p>
+          <label>Tu teléfono (opcional)<input name="telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="Por si prefieres llamada" /></label>
           <label>Ciudad / Estado<input name="ciudad" autocomplete="address-level2" placeholder="Ej. Ciudad, Utah" /></label>
         </div>
         <p class="formsec">Tu pedido</p>
@@ -675,17 +682,17 @@ footer a{padding:9px 0;margin:0}
             </select>
           </label>
           <label>Producto o servicio *<input name="producto" id="qProducto" required placeholder="Ej. Camisa frente + espalda" /></label>
-          <label>Cantidad *<input name="cantidad" type="number" min="1" max="9999" step="1" value="1" required /></label>
+          <label>Cantidad *<input name="cantidad" type="number" min="1" max="9999" step="1" value="1" inputmode="numeric" required /></label>
           <label id="qColorWrap">Color y modelo<input name="color" placeholder="Ej. Negra, Gildan G500" /></label>
         </div>
         <div id="qDtfFields">
-          <p class="formsec">Tu diseño (Estampados DTF)</p>
+          <p class="formsec">Tu diseño (DTF / Bordado)</p>
           <div class="formgrid">
             <label>¿Dónde va el diseño?
-              <select name="lado" id="qLado"><option value="frente">Solo frente</option><option value="frente-espalda">Frente + espalda</option><option value="espalda">Solo espalda</option></select>
+              <select name="lado" id="qLado"><option value="frente">Solo frente</option><option value="frente-espalda">Frente + espalda</option><option value="espalda">Solo espalda</option><option value="pecho">Pecho izquierdo</option><option value="manga">Manga</option></select>
             </label>
-            <label>Ancho del diseño (cm)<input name="ancho" id="qAncho" type="number" min="1" max="33" step="0.5" placeholder="Máx. 33 cm" /></label>
-            <label>Alto en la espalda (cm)<input name="alto" id="qAlto" type="number" min="1" max="35" step="0.5" placeholder="Máx. 35 cm" /></label>
+            <label>Ancho del diseño (cm)<input name="ancho" id="qAncho" type="number" min="1" max="33" step="0.5" inputmode="decimal" placeholder="Máx. 33 cm" /></label>
+            <label>Alto en la espalda (cm)<input name="alto" id="qAlto" type="number" inputmode="decimal" min="1" max="35" step="0.5" placeholder="Máx. 35 cm" /></label>
           </div>
           <div class="limitbox" id="limitBox"><b>Límites del diseño</b> Ancho máximo 33 cm · Alto máximo en la espalda 35 cm. No hacemos diseños que cubran toda la espalda de lado a lado: si tu diseño es más grande, lo ajustamos a 33 cm.</div>
         </div>
@@ -969,7 +976,7 @@ footer a{padding:9px 0;margin:0}
       </div>
       <button class="btn btn-blue" type="button" id="svcAdd" style="margin-top:16px">✉ Pedir cotización gratis →</button>
       <p class="formnote">⏱ Tiempo estimado: te lo confirmamos en tu cotización gratis a domicilio, según el tamaño del trabajo.</p>
-      <p class="formnote">Se abre tu cotización con este servicio ya escrito, lista para enviar por correo. No se agrega al carrito: los servicios se cotizan a domicilio.</p>
+      <p class="formnote">Se abre tu cotización con este servicio ya escrito, lista para enviar por correo. El servicio queda como línea en «Mi pedido» para cotizarlo junto a tus productos, a domicilio y sin cantidad de prendas.</p>
     </div>
     <div class="backbar" style="padding-bottom:30px"><a class="backbtn" href="#inicio" data-nav="home">← Volver al inicio</a></div>
   </div>
@@ -1053,6 +1060,7 @@ footer a{padding:9px 0;margin:0}
   <div class="wrap cols">
     <div>
       <p class="bigbrand">E&amp;K <em>MULTISERVICES <br />PRO LLC</em></p>
+      <p>© <span id="footYear">2026</span> E&amp;K MultiServices Pro LLC · Utah</p>
       <p>Impresión personalizada, bordado, pintura y limpieza en Utah. Calidad en cada pieza: si sale mal, no se vende.</p>
       <a class="footmail" href="mailto:K.R.MULTISERVICESPRO@gmail.com">✉ Escríbenos</a>
     </div>
@@ -1087,9 +1095,9 @@ footer a{padding:9px 0;margin:0}
 
 <!-- ================= CART ================= -->
 <div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="Mi pedido">
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Mi pedido">
   <header><h2>Mi pedido</h2><button id="closeCart" aria-label="Cerrar pedido"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></button></header>
-  <div class="items" id="cartItems"></div>
+  <div class="items" id="cartItems"></div><p class="carthint" id="cartHint">Desliza para ver todo tu pedido ↓</p>
   <div class="dfoot" id="cartFoot">
     <label>Entrega
       <select id="shipSelect">
@@ -1101,7 +1109,7 @@ footer a{padding:9px 0;margin:0}
     <label>Cupón
       <span class="couponrow"><input type="text" id="couponInput" placeholder="Ej. EK10" /><button type="button" id="couponBtn">Aplicar</button></span>
     </label>
-    <p class="couponmsg" id="couponMsg" hidden></p>
+    <p class="couponmsg" id="couponMsg" role="status" hidden></p><button type="button" id="couponRemove" class="clearbtn" hidden style="min-height:38px;margin-top:6px">Quitar cupón EK10</button>
     <div style="margin-top:12px">
       <div class="trow"><span>Productos</span><span>Por cotización</span></div>
       <div class="trow"><span>Envío</span><span id="shipOut">Por cotización</span></div>
@@ -1386,6 +1394,23 @@ function gfZoneRect(){
   if (loc === "espalda" || (loc === "frente-espalda" && view === "espalda")) return { x:82, y:86, w:76, h:64, label:"ESPALDA" };
   return { x:82, y:86, w:76, h:64, label:"FRENTE" };
 }
+function gfBackSVG(colorHex){
+  var light = (colorHex.toLowerCase() === "#f5f5f2" || colorHex.toLowerCase() === "#e3d9c2");
+  var edge = light ? "#9aa0a6" : "rgba(0,0,0,.25)";
+  return '<svg viewBox="0 0 220 300" role="img" aria-label="Espalda de la prenda (ilustración)">'
+    + '<circle cx="110" cy="28" r="19" fill="#3a2a1a"/>'
+    + '<rect x="102" y="46" width="16" height="12" rx="5" fill="#e8b98a"/>'
+    + '<path d="M62 78 Q110 58 158 78 L168 108 L154 116 L154 210 Q154 220 144 220 L76 220 Q66 220 66 210 L66 116 L52 108 Z" fill="'+colorHex+'" stroke="'+edge+'" stroke-width="2"/>'
+    + '<path d="M62 78 L44 128 L58 134 L70 104 Z" fill="'+colorHex+'" stroke="'+edge+'" stroke-width="2"/>'
+    + '<path d="M158 78 L176 128 L162 134 L150 104 Z" fill="'+colorHex+'" stroke="'+edge+'" stroke-width="2"/>'
+    + '<circle cx="50" cy="140" r="9" fill="#e8b98a"/><circle cx="170" cy="140" r="9" fill="#e8b98a"/>'
+    + '<path d="M76 220 L76 282 L96 282 L104 220 Z" fill="#2b3a4a"/><path d="M116 220 L124 282 L144 282 L144 220 Z" fill="#2b3a4a"/>'
+    + '<rect x="72" y="282" width="26" height="10" rx="4" fill="#141414"/><rect x="122" y="282" width="26" height="10" rx="4" fill="#141414"/>'
+    + '<rect x="82" y="86" width="76" height="64" rx="6" fill="rgba(255,194,31,.35)" stroke="#ffc21f" stroke-width="2.5" stroke-dasharray="7 5"/>'
+    + '<text x="120" y="122" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="10" fill="#231a00">TU DISEÑO</text>'
+    + '<text x="120" y="166" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="9" fill="#0b5cad">ESPALDA</text>'
+    + '</svg>';
+}
 function gfPersonSVG(colorHex){
   var z = gfZoneRect();
   var light = (colorHex.toLowerCase() === "#f5f5f2" || colorHex.toLowerCase() === "#e3d9c2");
@@ -1408,9 +1433,9 @@ function gfPersonSVG(colorHex){
 }
 function gfZonePct(){
   var loc = gfState.loc, view = gfState.view;
-  if (loc === "pecho") return "left:57%;top:56%;width:16%;height:11%";
-  if (loc === "manga") return "left:11%;top:64%;width:14%;height:17%";
-  return "left:34%;top:58%;width:32%;height:26%";
+  if (loc === "pecho") return "left:58%;top:32%;width:15%;height:10%";
+  if (loc === "manga") return "left:8%;top:36%;width:13%;height:15%";
+  return "left:35%;top:33%;width:30%;height:24%";
 }
 function gfRenderDetail(){
   var g = gfState.g; if (!g) return;
@@ -1419,18 +1444,21 @@ function gfRenderDetail(){
   var zone = gfZoneRect();
   var zoneTxt = (gfState.loc === "pecho" || gfState.loc === "manga") ? "TU DISEÑO" : "TU DISEÑO · " + zone.label;
   var photo = ADS_IMG[g.id] || (g.img ? IMGS[g.img] : null);
-  var personPhoto = photo
+  var backView = (gfState.loc === "espalda" || (gfState.loc === "frente-espalda" && gfState.view === "espalda"));
+  var personPhoto = backView
+    ? '<div id="gfPersonWrap">'+gfBackSVG(hex)+'</div><p style="color:var(--ink2);font-size:.82rem;margin:4px 0 0">Vista de espalda en ilustración: la foto de la prenda es de frente.</p>'
+    : (photo
     ? '<div class="gf-photo-preview"><img src="'+photo+'" alt="Foto de '+g.name+'" /><span class="gf-zone" id="gfZone" style="'+gfZonePct()+'">'+zoneTxt+'</span></div>'
-    : '<div id="gfPersonWrap">'+gfPersonSVG(hex)+'</div>';
+    : '<div id="gfPersonWrap">'+gfPersonSVG(hex)+'</div>');
   var showBack = (gfState.loc === "frente-espalda" || gfState.loc === "espalda");
   var locBtns = [["frente","Solo frente"],["frente-espalda","Frente + espalda"],["espalda","Solo espalda"],["pecho","Pecho izquierdo"],["manga","Manga"]].map(function(l){
-    return '<button type="button" data-loc="'+l[0]+'" class="'+(gfState.loc===l[0]?'on':'')+'">'+l[1]+'</button>';
+    return '<button type="button" data-loc="'+l[0]+'" aria-pressed="'+(gfState.loc===l[0])+'" class="'+(gfState.loc===l[0]?'on':'')+'">'+l[1]+'</button>';
   }).join("");
   var viewBtns = showBack
     ? '<div class="gf-viewbtns"><button type="button" data-view="frente" class="'+(gfState.view==="frente"?"on":"")+'">Ver frente</button><button type="button" data-view="espalda" class="'+(gfState.view==="espalda"?"on":"")+'">Ver espalda</button></div>'
     : "";
   var swatches = g.colors.map(function(c){
-    return '<button type="button" class="gf-sw'+(c[0]===color?' on':'')+'" data-color="'+c[0]+'"><i style="background:'+c[1]+'"></i>'+c[0]+'</button>';
+    return '<button type="button" class="gf-sw'+(c[0]===color?' on':'')+'" aria-pressed="'+(c[0]===color)+'" data-color="'+c[0]+'"><i style="background:'+c[1]+'"></i>'+c[0]+'</button>';
   }).join("");
   var qty = g.sizes.map(function(sz){
     return '<label>'+sz+'<input type="number" min="0" max="999" value="'+(gfState.qty[sz]||0)+'" data-size="'+sz+'" inputmode="numeric" /></label>';
@@ -1439,7 +1467,7 @@ function gfRenderDetail(){
     + '<button type="button" data-cat="dtf" class="'+(gfState.cat==="dtf"?"on":"")+'">Estampado DTF</button>'
     + '<button type="button" data-cat="emb" class="'+(gfState.cat==="emb"?"on":"")+'">Bordado</button></div>';
   $("gfDetail").innerHTML = '<div class="gf-detail-grid">'
-    + '<div class="gf-person">'+personPhoto+'<p style="font-weight:800;margin:10px 0 0">'+g.name+'</p><p style="color:var(--ink2);font-size:.88rem;margin:4px 0 0">Color: <b id="gfColorName">'+color+'</b> · Así queda tu diseño sobre la prenda</p><p style="color:var(--ink2);font-size:.82rem;margin:2px 0 0">El color se muestra como referencia sobre la foto; la prenda real es del color elegido.</p>'+viewBtns+'</div>'
+    + '<div class="gf-person">'+personPhoto+'<p style="font-weight:800;margin:10px 0 0">'+g.name+'</p><p style="color:var(--ink2);font-size:.88rem;margin:4px 0 0">Color: <b id="gfColorName">'+color+'</b> · Dónde va tu diseño en la prenda</p><p style="color:var(--ink2);font-size:.82rem;margin:2px 0 0">La foto es de referencia: tu prenda real será del color elegido y el recuadro marca la zona del diseño.</p>'+viewBtns+'</div>'
     + '<div>'
     + '<p class="gf-step">Paso 1 · Elige el color</p><div class="gf-swatches">'+swatches+'</div>'
     + '<p class="gf-step">¿Dónde va el diseño?</p><div class="gf-loc">'+locBtns+'</div>'
@@ -1529,7 +1557,7 @@ $("gfDetail").addEventListener("click", function(e){
       appendQuoteProduct(gfState.cat, g.name, gfColorText, total, gfMsg);
     }
     gfState.pkg = null;
-    var ladoMap = { "frente":"frente", "frente-espalda":"frente-espalda", "espalda":"espalda", "pecho":"frente", "manga":"frente" };
+    var ladoMap = { "frente":"frente", "frente-espalda":"frente-espalda", "espalda":"espalda", "pecho":"pecho", "manga":"manga" };
     $("qLado").value = ladoMap[gfState.loc];
     showView("home");
     setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 120);
@@ -1596,10 +1624,10 @@ function renderEmbFinder(){
   }).join("");
 }
 function ebZonePct(){
-  if (ebState.loc === "pecho") return "left:57%;top:56%;width:16%;height:11%";
-  if (ebState.loc === "gorra") return "left:38%;top:13%;width:24%;height:12%";
-  if (ebState.loc === "manga") return "left:11%;top:64%;width:14%;height:17%";
-  return "left:34%;top:58%;width:32%;height:26%";
+  if (ebState.loc === "pecho") return "left:58%;top:32%;width:15%;height:10%";
+  if (ebState.loc === "gorra") return "left:38%;top:20%;width:24%;height:12%";
+  if (ebState.loc === "manga") return "left:8%;top:36%;width:13%;height:15%";
+  return "left:35%;top:33%;width:30%;height:24%";
 }
 function ebZoneLabel(){
   return { "pecho":"PECHO IZQUIERDO", "espalda":"ESPALDA", "gorra":"FRENTE DE GORRA", "manga":"MANGA" }[ebState.loc];
@@ -1609,21 +1637,23 @@ function ebRenderDetail(){
   var hex = g.colors.filter(function(c){ return c[0] === ebState.color; })[0][1];
   var photo = (g.ads && ADS_IMG[g.ads]) || (g.img ? IMGS[g.img] : null);
   var ebZoneTxt = (ebState.loc === "espalda") ? "TU BORDADO · " + ebZoneLabel() : "TU BORDADO";
-  var personPhoto = photo
+  var personPhoto = (ebState.loc === "espalda")
+    ? '<div class="gf-person">'+gfBackSVG(hex)+'<p style="font-size:.85rem;color:var(--ink2)">Vista de espalda en ilustración: la foto de la prenda es de frente.</p></div>'
+    : (photo
     ? '<div class="gf-photo-preview"><img src="'+photo+'" alt="Foto de '+g.name+'" /><span class="gf-zone" style="'+ebZonePct()+'">'+ebZoneTxt+'</span></div>'
-    : '<div class="gf-person">'+gfPersonSVG(hex)+'<p style="font-size:.85rem;color:var(--ink2)">Zona del bordado: <b>'+ebZoneLabel()+'</b></p></div>';
+    : '<div class="gf-person">'+gfPersonSVG(hex)+'<p style="font-size:.85rem;color:var(--ink2)">Zona del bordado: <b>'+ebZoneLabel()+'</b></p></div>');
   var locOpts = (g.type === "Gorra") ? [["gorra","Frente de gorra"]] : (g.type === "Gorro") ? [["gorra","Frente"]] : [["pecho","Pecho izquierdo"],["espalda","Espalda"],["manga","Manga"]];
   var locBtns = locOpts.map(function(l){
-    return '<button type="button" data-ebloc="'+l[0]+'" class="'+(ebState.loc===l[0]?'on':'')+'">'+l[1]+'</button>';
+    return '<button type="button" data-ebloc="'+l[0]+'" aria-pressed="'+(ebState.loc===l[0])+'" class="'+(ebState.loc===l[0]?'on':'')+'">'+l[1]+'</button>';
   }).join("");
   var swatches = g.colors.map(function(c){
-    return '<button type="button" class="gf-sw'+(c[0]===ebState.color?' on':'')+'" data-ebcolor="'+c[0]+'"><i style="background:'+c[1]+'"></i>'+c[0]+'</button>';
+    return '<button type="button" class="gf-sw'+(c[0]===ebState.color?' on':'')+'" aria-pressed="'+(c[0]===ebState.color)+'" data-ebcolor="'+c[0]+'"><i style="background:'+c[1]+'"></i>'+c[0]+'</button>';
   }).join("");
   var qty = g.sizes.map(function(sz){
     return '<label>'+sz+'<input type="number" min="0" max="999" value="'+(ebState.qty[sz]||0)+'" data-ebsize="'+sz+'" inputmode="numeric" /></label>';
   }).join("");
   $("ebDetail").innerHTML = '<div class="gf-detail-grid">'
-    + '<div class="gf-person">'+personPhoto+'<p style="font-weight:800;margin:10px 0 0">'+g.name+'</p><p style="color:var(--ink2);font-size:.88rem;margin:4px 0 0">Color: <b>'+ebState.color+'</b> · Así queda tu diseño sobre la prenda</p><p style="color:var(--ink2);font-size:.82rem;margin:2px 0 0">El color se muestra como referencia sobre la foto; la prenda real es del color elegido.</p></div>'
+    + '<div class="gf-person">'+personPhoto+'<p style="font-weight:800;margin:10px 0 0">'+g.name+'</p><p style="color:var(--ink2);font-size:.88rem;margin:4px 0 0">Color: <b>'+ebState.color+'</b> · Dónde va tu bordado en la prenda</p><p style="color:var(--ink2);font-size:.82rem;margin:2px 0 0">La foto es de referencia: tu prenda real será del color elegido y el recuadro marca la zona del bordado.</p></div>'
     + '<div>'
     + '<p class="gf-step">Paso 1 · Elige el color</p><div class="gf-swatches">'+swatches+'</div>'
     + '<p class="gf-step">¿Dónde va el bordado?</p><div class="gf-loc">'+locBtns+'</div>'
@@ -1683,6 +1713,7 @@ $("ebDetail").addEventListener("click", function(e){
     });
     if (total === 0) { toast("Pon al menos 1 en alguna talla"); return; }
     var locName = { "pecho":"Pecho izquierdo", "espalda":"Espalda", "gorra":"Frente de gorra", "manga":"Manga" }[ebState.loc];
+    $("qLado").value = { "pecho":"pecho", "espalda":"espalda", "gorra":"pecho", "manga":"manga" }[ebState.loc] || "pecho";
     var summary = g.name + " — " + ebState.color + " — " + parts.join(", ") + " — Bordado: " + locName;
     var ebSizes = sizesFromParts(parts);
     var ebKey = g.id + "|emb|" + ebState.color + "|" + ebState.loc;
@@ -1857,8 +1888,21 @@ $("tdDetail").addEventListener("click", function(e){
     toast("Agregado a tu cotización: " + x.name + " · " + tdState.color);
   }
 });
+document.addEventListener("focusin", function(e){
+  var el = e.target;
+  if (el && el.matches && el.matches('input[data-size], input[data-ebsize], #tdQty, input[name="cantidad"]')) {
+    if (el.value === "0" || el.id === "tdQty") { try { el.select(); } catch (err) {} }
+  }
+});
 $("tdDetail").addEventListener("input", function(e){
-  if (e.target.id === "tdQty") { tdState.qty = Math.min(999, Math.max(1, parseInt(e.target.value || "1", 10) || 1)); tdRenderDetail(); }
+  if (e.target.id === "tdQty") {
+    /* Sin re-render: redibujar el detalle destruía el campo y el cliente
+       perdía el foco a mitad de teclear (25 terminaba en 1). Solo se
+       actualiza el texto del total; la normalización va al salir. */
+    tdState.qty = Math.min(999, Math.max(0, parseInt(e.target.value || "0", 10) || 0));
+    var t = $("tdDetail").querySelector(".gf-total b");
+    if (t) t.textContent = tdState.qty + (tdState.qty === 1 ? " pieza" : " piezas");
+  }
 });
 
 /* ---------- Pide tu servicio (Pintura y Limpieza) ---------- */
@@ -1900,6 +1944,7 @@ $("svcAdd").addEventListener("click", function(){
   var sv = svcState.s; if (!sv) { toast("Elige primero un servicio"); return; }
   var tipo = $("svcTipo").value;
   var tam = $("svcTamano").value.trim();
+  if (!tam) { toast("Cuéntanos el tamaño o cuántas habitaciones para cotizarte bien"); $("svcTamano").focus(); return; }
   var fecha = $("svcFecha").value;
   if (fecha && fecha < todayLocal()) { toast("Elige una fecha de hoy en adelante para tu servicio"); $("svcFecha").focus(); return; }
   var msg = $("svcMensaje").value.trim();
@@ -1909,6 +1954,7 @@ $("svcAdd").addEventListener("click", function(){
   var qt = tipoMap[tipo] || tipoBySvc[sv.id];
   if (qt) $("qTipoTrabajo").value = qt;
   $("qTamano").value = tam;
+  renderCart();
   saveCart();
   showView("home");
   setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 120);
@@ -1999,8 +2045,18 @@ window.addEventListener("hashchange", function(){
   if (wantQuote) setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 160);
 })();
 var _scrollLockY = null;
+/* Encabezado compacto al bajar en teléfono: 124px fijos comían pantalla. */
+var _hdrScrolled = false;
+window.addEventListener("scroll", function(){
+  var y = window.scrollY || _scrollLockY || 0;
+  if (!_hdrScrolled && y > 110) { _hdrScrolled = true; document.querySelector(".topbar").classList.add("scrolled"); }
+  else if (_hdrScrolled && y < 60) { _hdrScrolled = false; document.querySelector(".topbar").classList.remove("scrolled"); }
+}, { passive: true });
+document.querySelectorAll(".view").forEach(function(v){ v.setAttribute("tabindex", "-1"); });
+$("skipLink").addEventListener("click", function(e){ e.preventDefault(); var v = document.querySelector(".view.active"); if (v) { v.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: "instant" }); } });
+var _fy = $("footYear"); if (_fy) _fy.textContent = new Date().getFullYear();
 function syncScrollLock(){
-  var open = !$("mainMenu").hidden || !$("searchPanel").hidden || $("drawer").classList.contains("open") || !$("lightbox").hidden;
+  var open = !$("mainMenu").hidden || $("drawer").classList.contains("open") || !$("lightbox").hidden;
   document.documentElement.classList.toggle("noscroll", open);
   if (open && _scrollLockY === null) {
     _scrollLockY = window.scrollY || 0;
@@ -2037,17 +2093,17 @@ $("menuClose").addEventListener("click", function(){ closePanels(); $("menuBtn")
 $("menuBtn").addEventListener("click", function(){
   var open = $("mainMenu").hidden;
   closePanels();
-  if (open) { $("mainMenu").hidden = false; syncScrollLock(); $("menuBtn").setAttribute("aria-expanded","true"); $("couponToast").classList.remove("show"); }
+  if (open) { $("mainMenu").hidden = false; syncScrollLock(); $("menuBtn").setAttribute("aria-expanded","true"); $("couponToast").classList.remove("show"); $("menuClose").focus({ preventScroll: true }); }
 });
 $("searchBtn").addEventListener("click", function(){
   var open = $("searchPanel").hidden;
   closePanels();
-  if (open) { $("searchPanel").hidden = false; syncScrollLock(); document.body.style.top = "0px"; $("searchBtn").setAttribute("aria-expanded","true"); setTimeout(function(){ $("searchInput").focus(); }, 60); }
+  if (open) { $("searchPanel").hidden = false; syncScrollLock(); $("searchBtn").setAttribute("aria-expanded","true"); syncSearchChips(); setTimeout(function(){ $("searchInput").focus(); }, 60); }
 });
-$("searchClose").addEventListener("click", closePanels);
+$("searchClose").addEventListener("click", function(){ closePanels(); $("searchBtn").focus({ preventScroll: true }); });
 
 /* ---------- Search ---------- */
-function hideSearchResults(){ $("searchResults").hidden = true; }
+function hideSearchResults(){ $("searchResults").hidden = true; $("searchResults").style.marginTop = "0px"; }
 function normSearch(s){
   return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
@@ -2081,33 +2137,43 @@ function doSearch(){
     var hay = normSearch(p.name + " " + p.desc + " " + CATS[p.cat].name);
     return { p: p, s: tokens.length ? hayScore(hay) : 1 };
   });
-  var partial = tokens.length > 1 && !scored.some(function(x){ return x.s === tokens.length; });
-  var hits = scored.filter(function(x){ return !tokens.length || x.s === tokens.length || (partial && x.s >= 1); })
+  var extraCands = [];
+  function collectExtra(hay, html){ var s = hayScore(hay); if (s >= 1) extraCands.push({ s: s, html: html }); }
+  var partial = false;
+  var hits = scored.filter(function(x){ return !tokens.length || x.s === tokens.length; })
     .sort(function(a, b){ return b.s - a.s; })
     .map(function(x){ return x.p; });
   var hitBases = {}; hits.forEach(function(p){ hitBases[normSearch(p.name.split(" — ")[0])] = 1; });
   var extraCards = "", extraCount = 0;
-  function matchHay(hay){ var s = hayScore(hay); return s === tokens.length || (partial && s >= 1); }
+  function matchHay(hay){ return hayScore(hay) === tokens.length; }
   if (tokens.length) {
     if (!cat || cat === "dtf") GARMENTS.forEach(function(g){
-      if (extraCount >= 18 || g.use !== "dtf") return;
+      if (g.use !== "dtf") return;
       var hay = normSearch(g.name + " " + g.brand + " " + g.type + " " + g.fabric + " dtf estampado " + g.colors.map(function(c){ return c[0]; }).join(" "));
-      if (!hitBases[normSearch(g.name.split(" — ")[0])] && matchHay(hay)) { extraCount++; extraCards += '<button class="sres-card" data-gfsearch="'+g.id+'"><b>'+g.name+'</b> <span>'+g.brand+' · '+g.fabric+' · Elige color y talla</span> <em>Estampados DTF · Precio por cotización</em></button>'; }
+      if (!hitBases[normSearch(g.name.split(" — ")[0])]) collectExtra(hay, '<button class="sres-card" data-gfsearch="'+g.id+'"><b>'+g.name+'</b> <span>'+g.brand+' · '+g.fabric+' · Elige color y talla</span> <em>Estampados DTF · Precio por cotización</em></button>');
     });
     if (!cat || cat === "emb") EMB_GARMENTS.forEach(function(g){
-      if (extraCount >= 18) return;
       var hay = normSearch(g.name + " " + g.brand + " " + g.type + " " + g.fabric + " bordado " + g.colors.map(function(c){ return c[0]; }).join(" "));
-      if (!hitBases[normSearch(g.name.split(" — ")[0])] && matchHay(hay)) { extraCount++; extraCards += '<button class="sres-card" data-ebsearch="'+g.id+'"><b>'+g.name+'</b> <span>'+g.brand+' · '+g.fabric+' · Elige color y talla</span> <em>Bordado · Precio por cotización</em></button>'; }
+      if (!hitBases[normSearch(g.name.split(" — ")[0])]) collectExtra(hay, '<button class="sres-card" data-ebsearch="'+g.id+'"><b>'+g.name+'</b> <span>'+g.brand+' · '+g.fabric+' · Elige color y talla</span> <em>Bordado · Precio por cotización</em></button>');
     });
     if (!cat || cat === "p3d") PIECES3D.forEach(function(x){
-      if (extraCount >= 18) return;
       var hay = normSearch(x.name + " " + x.type + " " + x.use + " " + (x.desc || "") + " impresion 3d " + x.materials.join(" ") + " " + x.colors.map(function(c){ return c[0]; }).join(" "));
-      if (!hitBases[normSearch(x.name.split(" — ")[0])] && matchHay(hay)) { extraCount++; extraCards += '<button class="sres-card" data-tdsearch="'+x.id+'"><b>'+x.name+'</b> <span>'+x.type+' · '+x.use+' · Elige material y color</span> <em>Impresión 3D · Precio por cotización</em></button>'; }
+      if (!hitBases[normSearch(x.name.split(" — ")[0])]) collectExtra(hay, '<button class="sres-card" data-tdsearch="'+x.id+'"><b>'+x.name+'</b> <span>'+x.type+' · '+x.use+' · Elige material y color</span> <em>Impresión 3D · Precio por cotización</em></button>');
     });
     if (tokens.indexOf("taza") !== -1 && (!cat || cat === "dtf" || cat === "p3d")) {
-      extraCount++;
-      extraCards += '<button class="sres-card" data-quotereq="Taza personalizada"><b>Taza personalizada — a tu medida</b> <span>Cuéntanos tu idea y te la cotizamos gratis</span> <em>Cotización gratis</em></button>';
+      collectExtra("taza", '<button class="sres-card" data-quotereq="Taza personalizada"><b>Taza personalizada — a tu medida</b> <span>Cuéntanos tu idea y te la cotizamos gratis</span> <em>Cotización gratis</em></button>');
     }
+    var anyFull = hits.length > 0 || extraCands.some(function(c){ return c.s === tokens.length; });
+    if (!anyFull && tokens.length > 1) {
+      hits = scored.filter(function(x){ return x.s >= 1; }).sort(function(a, b){ return b.s - a.s; }).map(function(x){ return x.p; });
+      hits.forEach(function(p){ hitBases[normSearch(p.name.split(" — ")[0])] = 1; });
+    }
+    extraCands.sort(function(a, b){ return b.s - a.s; });
+    extraCands.forEach(function(c){
+      if (extraCount >= 18) return;
+      if (anyFull && c.s !== tokens.length) return;
+      extraCount++; extraCards += c.html;
+    });
   }
   var grid = $("searchGrid");
   if (!hits.length && !extraCount) {
@@ -2125,12 +2191,15 @@ function doSearch(){
   /* Scroll so the results title clears the sticky header (plus the open
      search panel, which hangs below it) on phone and desktop alike. */
   var headH = document.querySelector(".topbar").offsetHeight + ($("searchPanel").hidden ? 0 : $("searchPanel").offsetHeight) + 14;
+  res.style.marginTop = $("searchPanel").hidden ? "0px" : $("searchPanel").offsetHeight + "px";
   var y = window.scrollY + res.getBoundingClientRect().top - headH;
   window.scrollTo({ top: Math.max(0, y), behavior:"smooth" });
 }
 $("searchForm").addEventListener("submit", function(e){ e.preventDefault(); doSearch(); });
 var searchDebounce = null;
-$("searchInput").addEventListener("input", function(){ clearTimeout(searchDebounce); searchDebounce = setTimeout(function(){ var v = $("searchInput").value.trim(); if (v.length >= 2) doSearch(); else hideSearchResults(); syncScrollLock(); }, 250); });
+function syncSearchChips(){ var v = $("searchInput").value.trim(); $("searchChips").style.display = v.length >= 2 ? "none" : "flex"; }
+$("searchChips").addEventListener("click", function(e){ var b = e.target.closest("[data-suggest]"); if (!b) return; $("searchCat").value = ""; $("searchInput").value = b.getAttribute("data-suggest"); syncSearchChips(); doSearch(); });
+$("searchInput").addEventListener("input", function(){ syncSearchChips(); clearTimeout(searchDebounce); searchDebounce = setTimeout(function(){ var v = $("searchInput").value.trim(); if (v.length >= 2) doSearch(); else hideSearchResults(); syncScrollLock(); }, 250); });
 $("searchGrid").addEventListener("click", function(e){
   var sg = e.target.closest("[data-suggest]");
   if (sg) { $("searchCat").value = ""; $("searchInput").value = sg.getAttribute("data-suggest"); doSearch(); return; }
@@ -2297,6 +2366,7 @@ function restoreCart(){
   }
   if (saved.entrega) {
     var er = $("quoteForm").querySelector('input[name="entrega"][value="' + saved.entrega + '"]');
+    if (er) { er.checked = true; syncDeliveryFromForm(); }
     if (er) er.checked = true;
   }
   if (saved.categoria && CATS[saved.categoria]) $("qCategoria").value = saved.categoria;
@@ -2305,6 +2375,7 @@ function restoreCart(){
 
 var toastTimer = null;
 function toast(msg){
+  var t = $("toast"); t.style.pointerEvents = "";
   var t = $("toast"); t.textContent = msg; t.classList.add("show");
   clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
 }
@@ -2360,7 +2431,7 @@ function removeRequest(name){
 function renderCart(){
   var n = cartCount();
   var svcs = chosenServices(); var reqs = chosenRequests();
-  var badge = $("cartCount"); var badgeN = n + svcs.length + reqs.length; badge.hidden = badgeN === 0; badge.textContent = badgeN;
+  var badge = $("cartCount"); var badgeN = n + svcs.length + reqs.length; badge.hidden = badgeN === 0; badge.textContent = badgeN; $("openCart").setAttribute("aria-label", badgeN ? ("Abrir mi pedido, " + badgeN + (badgeN === 1 ? " en tu pedido" : " en tu pedido")) : "Abrir mi pedido");
   var box = $("cartItems");
   var ids = Object.keys(cart);
   if (!ids.length && !svcs.length && !reqs.length && couponApplied) { couponApplied = false; $("couponInput").value = ""; $("couponMsg").hidden = true; $("couponMsg").textContent = ""; }
@@ -2392,6 +2463,7 @@ function renderCart(){
   if (reqs.length) box.innerHTML += reqLinesHtml(reqs, ids.length || svcs.length);
   $("shipOut").textContent = $("shipSelect").value === "por-cotizacion" ? "Por cotización" : "Gratis";
   $("discountRow").hidden = !couponApplied;
+  $("couponRemove").hidden = !couponApplied;
   saveCart();
   updateCategoria();
 }
@@ -2440,11 +2512,56 @@ function syncQuoteAfterCart(removedId){
   updateCategoria();
   saveCart();
 }
+var _undoSnap = null;
+function snapshotOrder(){
+  try {
+    var qf = $("quoteForm");
+    _undoSnap = {
+      cart: JSON.parse(JSON.stringify(cart)), coupon: couponApplied,
+      dyn: JSON.parse(JSON.stringify(PRODUCTS.filter(function(p){ return p.dyn; }))),
+      producto: qf.querySelector('input[name="producto"]').value,
+      color: qf.querySelector('input[name="color"]').value,
+      mensaje: qf.querySelector('textarea[name="mensaje"]').value,
+      cantidad: qf.querySelector('input[name="cantidad"]').value,
+      categoria: $("qCategoria").value, lado: $("qLado").value,
+      tipo: $("qTipoTrabajo").value, tamano: $("qTamano").value
+    };
+  } catch (e) { _undoSnap = null; }
+}
+function restoreOrder(){
+  if (!_undoSnap) return;
+  var sn = _undoSnap; _undoSnap = null;
+  cart = sn.cart; couponApplied = sn.coupon;
+  PRODUCTS = PRODUCTS.filter(function(p){ return !p.dyn; });
+  sn.dyn.forEach(function(p){ PRODUCTS.push(p); });
+  var qf = $("quoteForm");
+  qf.querySelector('input[name="producto"]').value = sn.producto;
+  qf.querySelector('input[name="color"]').value = sn.color;
+  qf.querySelector('textarea[name="mensaje"]').value = sn.mensaje;
+  qf.querySelector('input[name="cantidad"]').value = sn.cantidad;
+  $("qCategoria").value = sn.categoria; $("qLado").value = sn.lado;
+  $("qTipoTrabajo").value = sn.tipo; $("qTamano").value = sn.tamano;
+  if (couponApplied) { $("couponInput").value = "EK10"; }
+  renderCart(); updateCategoria(); saveCart();
+  toast("Tu pedido volvió como estaba");
+}
+function toastUndo(msg){
+  var t = $("toast");
+  t.innerHTML = ""; t.appendChild(document.createTextNode(msg + " "));
+  var b = document.createElement("button"); b.type = "button"; b.textContent = "Deshacer";
+  b.style.cssText = "background:#ffc21f;color:#231a00;border:0;border-radius:999px;padding:5px 14px;font-weight:800;cursor:pointer;margin-left:4px";
+  b.addEventListener("click", function(){ restoreOrder(); });
+  t.appendChild(b);
+  t.classList.add("show"); t.style.pointerEvents = "auto";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); t.style.pointerEvents = ""; }, 7000);
+}
 $("cartItems").addEventListener("click", function(e){
   if (e.target.closest("[data-nav]")) closeCart();
-  var rms = e.target.closest("[data-remove-svc]"); if (rms) { removeService(rms.getAttribute("data-remove-svc")); return; }
-  var rmr = e.target.closest("[data-remove-req]"); if (rmr) { removeRequest(rmr.getAttribute("data-remove-req")); return; }
+  var rms = e.target.closest("[data-remove-svc]"); if (rms) { snapshotOrder(); removeService(rms.getAttribute("data-remove-svc")); toastUndo("Servicio quitado de tu pedido."); return; }
+  var rmr = e.target.closest("[data-remove-req]"); if (rmr) { snapshotOrder(); removeRequest(rmr.getAttribute("data-remove-req")); toastUndo("Quitado de tu pedido."); return; }
   var inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]"), rem = e.target.closest("[data-remove]");
+  if (rem || dec || e.target.closest("[data-dec-size]")) snapshotOrder();
   var removedId = null, changedId = null;
   var incS = e.target.closest("[data-inc-size]"), decS = e.target.closest("[data-dec-size]");
   if (incS || decS) {
@@ -2473,6 +2590,7 @@ $("cartItems").addEventListener("click", function(e){
   }
   renderCart();
   syncQuoteAfterCart(removedId);
+  if (removedId) toastUndo("Quitado de tu pedido.");
 });
 document.addEventListener("click", function(e){
   var b = e.target.closest("[data-add]");
@@ -2536,7 +2654,18 @@ document.addEventListener("click", function(e){
   $("svcDetail").hidden = false; markDetailOpen();
   setTimeout(function(){ var t = $("svcDetail"); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 90);
 });
-$("shipSelect").addEventListener("change", renderCart);
+function syncDeliveryFromCart(){
+  var want = $("shipSelect").value === "por-cotizacion" ? "Envío a todo Estados Unidos (por cotización)" : "Recoger en persona (gratis)";
+  $("quoteForm").querySelectorAll('input[name="entrega"]').forEach(function(r){ r.checked = r.value === want; });
+}
+function syncDeliveryFromForm(){
+  var el = $("quoteForm").querySelector('input[name="entrega"]:checked');
+  if (el) $("shipSelect").value = el.value.indexOf("Envío") === 0 ? "por-cotizacion" : "0";
+}
+$("shipSelect").addEventListener("change", function(){ syncDeliveryFromCart(); renderCart(); saveCart(); });
+$("couponRemove").addEventListener("click", function(){ couponApplied = false; $("couponInput").value = ""; $("couponMsg").hidden = true; $("couponMsg").textContent = ""; renderCart(); saveCart(); toast("Cupón EK10 quitado"); });
+$("couponInput").addEventListener("input", function(){ if (!couponApplied) { $("couponMsg").hidden = true; } });
+$("quoteForm").querySelectorAll('input[name="entrega"]').forEach(function(r){ r.addEventListener("change", function(){ syncDeliveryFromForm(); renderCart(); }); });
 $("couponBtn").addEventListener("click", function(){
   var v = $("couponInput").value.trim().toUpperCase();
   var msg = $("couponMsg");
@@ -2549,6 +2678,7 @@ $("couponBtn").addEventListener("click", function(){
 });
 $("clearCart").addEventListener("click", function(){
   var had = Object.keys(cart).map(function(id){ var p = productById(id); return p ? p.name.split(" — ")[0] : ""; });
+  snapshotOrder();
   cart = {}; couponApplied = false; $("couponInput").value = ""; $("couponMsg").hidden = true; $("couponMsg").textContent = ""; renderCart();
   var qf = $("quoteForm");
   var prod = qf.querySelector('input[name="producto"]');
@@ -2568,7 +2698,7 @@ $("clearCart").addEventListener("click", function(){
   var msg = qf.querySelector('textarea[name="mensaje"]');
   msg.value = freeIdeaText(msg.value);
   msg.value = msg.value.split("\n").filter(function(l){ return l.indexOf("Pedido a tu medida: ") !== 0; }).join("\n");
-  saveCart(); renderCart(); toast("Pedido vaciado");
+  saveCart(); renderCart(); toastUndo("Pedido vaciado.");
 });
 document.addEventListener("click", function(e){
   var b = e.target.closest("#gfAdd,#ebAdd,#tdAdd,#svcAdd");
@@ -2578,14 +2708,33 @@ document.addEventListener("click", function(e){
   setTimeout(function(){ delete b.dataset.busy; }, 700);
 }, true);
 document.addEventListener("change", function(e){
-  if (e.target.id === "tdQty") { e.target.value = Math.min(999, Math.max(1, parseInt(e.target.value || "1", 10) || 1)); }
+  if (e.target.id === "tdQty") { e.target.value = Math.min(999, Math.max(1, parseInt(e.target.value || "1", 10) || 1)); tdState.qty = parseInt(e.target.value, 10); var _tt = $("tdDetail").querySelector(".gf-total b"); if (_tt) _tt.textContent = tdState.qty + (tdState.qty === 1 ? " pieza" : " piezas"); }
   if (e.target.matches && e.target.matches("input[data-size]")) { e.target.value = Math.min(999, Math.max(0, parseInt(e.target.value || "0", 10) || 0)); }
 });
-function openCart(){ renderCart(); $("cartItems").scrollTop = 0; $("drawer").classList.add("open"); $("overlay").classList.add("open"); syncScrollLock(); }
-function closeCart(){ $("drawer").classList.remove("open"); $("overlay").classList.remove("open"); syncScrollLock(); }
+function syncCartHint(){ var b = $("cartItems"); var more = b.scrollHeight > b.clientHeight + 8 && b.scrollTop + b.clientHeight < b.scrollHeight - 8; b.classList.toggle("more", more); $("cartHint").classList.toggle("show", more); }
+$("cartItems").addEventListener("scroll", syncCartHint);
+function openCart(){ renderCart(); $("cartItems").scrollTop = 0; setTimeout(syncCartHint, 60); $("drawer").classList.add("open"); $("overlay").classList.add("open"); $("openCart").setAttribute("aria-expanded","true"); syncScrollLock(); $("closeCart").focus({ preventScroll: true }); }
+function closeCart(){ var hadFocus = $("drawer").contains(document.activeElement); $("drawer").classList.remove("open"); $("overlay").classList.remove("open"); $("openCart").setAttribute("aria-expanded","false"); syncScrollLock(); if (hadFocus) $("openCart").focus({ preventScroll: true }); }
 $("openCart").addEventListener("click", openCart);
 $("closeCart").addEventListener("click", closeCart);
 $("overlay").addEventListener("click", closeCart);
+/* Foco atrapado: con un panel abierto, Tab no se escapa al fondo. */
+document.addEventListener("keydown", function(e){
+  if (e.key !== "Tab") return;
+  var box = null;
+  if (!$("lightbox").hidden) box = [$("lightbox")];
+  else if ($("drawer").classList.contains("open")) box = [$("drawer")];
+  else if (!$("mainMenu").hidden) box = [$("mainMenu")];
+  else if (!$("searchPanel").hidden) box = $("searchResults").hidden ? [$("searchPanel")] : [$("searchPanel"), $("searchResults")];
+  if (!box) return;
+  var els = [];
+  box.forEach(function(b){ b.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])').forEach(function(el){ if (el.getClientRects().length && getComputedStyle(el).visibility !== "hidden") els.push(el); }); });
+  if (!els.length) return;
+  var first = els[0], last = els[els.length - 1], act = document.activeElement;
+  var inside = els.indexOf(act) !== -1;
+  if (e.shiftKey && (!inside || act === first)) { e.preventDefault(); last.focus({ preventScroll: true }); }
+  else if (!e.shiftKey && (!inside || act === last)) { e.preventDefault(); first.focus({ preventScroll: true }); }
+});
 document.addEventListener("keydown", function(e){
   if (e.key !== "Escape") return;
   var wasCart = $("drawer").classList.contains("open");
@@ -2610,7 +2759,8 @@ $("sendOrder").addEventListener("click", function(){
    up, and each choice appends its own line to the message. */
 function appendQuoteProduct(catKey, producto, colorText, qty, msgLine){
   var qf = $("quoteForm");
-  $("qCategoria").value = catKey;
+  var _cartIds = Object.keys(cart); var _firstP = _cartIds.length ? productById(_cartIds[0]) : null;
+  $("qCategoria").value = _firstP ? _firstP.cat : catKey;
   $("qCategoria").dispatchEvent(new Event("change"));
   var prod = qf.querySelector('input[name="producto"]');
   var col = qf.querySelector('input[name="color"]');
@@ -2626,6 +2776,7 @@ function appendQuoteProduct(catKey, producto, colorText, qty, msgLine){
   }
   if (qty) cant.value = cartCount();
   if (msgLine && msg.value.indexOf(msgLine) === -1) msg.value = msg.value ? msg.value + "\n" + msgLine : msgLine;
+  updateCategoria();
 }
 
 /* ---------- Quote form ---------- */
@@ -2648,13 +2799,16 @@ function setSvcMinDate(){ var f = $("svcFecha"); if (f) f.min = todayLocal(); }
 $("qAncho").addEventListener("input", checkLimits);
 $("qAncho").addEventListener("input", saveCart);
 $("qLado").addEventListener("change", saveCart);
+$("qLado").addEventListener("change", updateCategoria);
 $("qTipoTrabajo").addEventListener("change", saveCart);
 $("qTamano").addEventListener("input", saveCart);
 $("quoteForm").querySelectorAll('input[name="entrega"]').forEach(function(r){ r.addEventListener("change", saveCart); });
 $("qAlto").addEventListener("input", checkLimits);
 $("qAlto").addEventListener("input", saveCart);
 $("qMensaje").addEventListener("input", saveCart);
+$("qMensaje").addEventListener("input", function(e){ e.target.style.height = "auto"; e.target.style.height = Math.min(320, Math.max(110, e.target.scrollHeight)) + "px"; });
 $("quoteForm").querySelectorAll('input[name="nombre"],input[name="apellido"],input[name="email"],input[name="telefono"],input[name="ciudad"],input[name="producto"],input[name="color"],input[name="cantidad"]').forEach(function(el){ el.addEventListener("input", saveCart); });
+$("quoteForm").querySelector('input[name="cantidad"]').addEventListener("change", function(e){ var v = parseInt(e.target.value, 10); e.target.value = isNaN(v) ? 1 : Math.min(9999, Math.max(1, v)); });
 var designFileName = "";
 $("qDesignFile").addEventListener("change", function(){
   var f = this.files && this.files[0];
@@ -2693,13 +2847,16 @@ function updateCategoria(){
   var hasOtherSeg = segs.some(function(seg){
     return svcNames.indexOf(seg) === -1 && !Object.keys(cart).some(function(id){ var p = productById(id); return p && seg.indexOf(p.name.split(" — ")[0]) !== -1; });
   });
-  var isDtf = v === "dtf" || cartHasDtf;
+  var cartHasEmb = Object.keys(cart).some(function(id){ var p = productById(id); return p && p.cat === "emb"; });
+  var isDtf = v === "dtf" || v === "emb" || cartHasDtf || cartHasEmb;
   var isPaint = v === "pintura" || hasSvc;
   var purePaint = isPaint && !Object.keys(cart).length && !hasOtherSeg;
   $("qDtfFields").style.display = isDtf ? "" : "none";
+  var _lado = $("qLado").value; var _altoWrap = $("qAlto").closest("label"); if (_altoWrap) _altoWrap.style.display = (_lado === "espalda" || _lado === "frente-espalda") ? "" : "none";
   $("qPaintFields").hidden = !isPaint;
   $("qDelivery").style.display = purePaint ? "none" : "";
   $("qColorWrap").style.display = purePaint ? "none" : "";
+  $("quoteForm").querySelector('input[name="color"]').placeholder = v === "p3d" ? "Ej. Negro, PLA" : v === "emb" ? "Ej. Negra, gorra Richardson" : v === "pintura" ? "Ej. Blanco hueso" : "Ej. Negra, Gildan G500";
   $("qProducto").placeholder = v === "pintura" ? "Ej. Pintura de una habitación"
     : v === "emb" ? "Ej. Gorra con logo bordado"
     : v === "p3d" ? "Ej. Soporte para control"
@@ -2783,7 +2940,7 @@ function buildQuoteLines(){
   }
   if (otherExtra.length || (!ids.length && catKey !== "pintura")) lines.push("Color y modelo: " + (f.get("color") || "—"));
   if (hasDtf) {
-    lines.push("Lado del diseño: " + (f.get("lado") || "frente"));
+    lines.push("Lado del diseño: " + ({ "frente":"Solo frente", "frente-espalda":"Frente + espalda", "espalda":"Solo espalda", "pecho":"Pecho izquierdo", "manga":"Manga" }[f.get("lado")] || f.get("lado") || "Solo frente"));
     var anchoN = parseFloat(f.get("ancho")), altoN = parseFloat(f.get("alto"));
     var anchoTxt = "—", altoTxt = "—";
     if (anchoN && anchoN > 0) anchoTxt = anchoN > 33 ? "33 cm (ajustado al máximo 33)" : anchoN + " cm (máx. 33)";
@@ -2820,8 +2977,35 @@ $("quoteForm").addEventListener("invalid", function(e){
     toast(_miss.length ? "Para enviar falta: " + _miss.join(", ") : "Completa los campos con * para enviar tu cotización");
   }
 }, true);
+/* Aviso de correo mal escrito: la respuesta de la cotización va a ese
+   correo; un dominio con typo (gmial.com) pierde la venta en silencio. */
+var EMAIL_TYPOS = { "gmial.com":"gmail.com", "gamil.com":"gmail.com", "gmal.com":"gmail.com", "gmail.con":"gmail.com", "gmail.cmo":"gmail.com", "gmail.cm":"gmail.com", "googlemail.con":"googlemail.com", "hotmial.com":"hotmail.com", "hotmal.com":"hotmail.com", "hotmail.con":"hotmail.com", "outlok.com":"outlook.com", "outlook.con":"outlook.com", "yaho.com":"yahoo.com", "yahoo.con":"yahoo.com", "icloud.con":"icloud.com", "iclould.com":"icloud.com", "aol.con":"aol.com", "live.con":"live.com", "msn.con":"msn.com" };
+function emailDomain(v){ var m = String(v || "").trim().toLowerCase().match(/@([^\s@]+)$/); return m ? m[1] : ""; }
+function checkEmailHint(){
+  var el = $("quoteForm").querySelector('input[name="email"]'); var hint = $("emailHint");
+  if (!el || !hint) return;
+  var v = (el.value || "").trim(); var dom = emailDomain(v);
+  hint.innerHTML = ""; hint.hidden = true;
+  if (!v || v.indexOf("@") === -1) return;
+  var fix = EMAIL_TYPOS[dom];
+  if (!fix && /\.(con|cmo|cm|om)$/.test(dom)) fix = dom.replace(/\.(con|cmo|cm|om)$/, ".com");
+  if (fix && fix !== dom) {
+    var good = v.slice(0, v.lastIndexOf("@") + 1) + fix;
+    hint.innerHTML = 'Revisa tu correo: ¿quisiste decir <b>' + good.replace(/</g, "&lt;") + '</b>? <button type="button" class="hintfix" id="emailFixBtn">Usar ese correo</button>';
+    hint.hidden = false;
+    $("emailFixBtn").addEventListener("click", function(){ el.value = good; el.dispatchEvent(new Event("input", { bubbles: true })); hint.hidden = true; toast("Correo corregido"); });
+  } else if (dom && dom.indexOf(".") === -1) {
+    hint.innerHTML = 'A tu correo le falta el dominio completo, ej. <b>nombre@correo.com</b> — ahí te llega la respuesta.';
+    hint.hidden = false;
+  }
+}
+$("quoteForm").querySelector('input[name="email"]').addEventListener("blur", checkEmailHint);
+$("quoteForm").querySelector('input[name="email"]').addEventListener("input", function(){ clearTimeout(window._ehT); window._ehT = setTimeout(checkEmailHint, 600); });
 $("quoteForm").addEventListener("submit", function(e){
   e.preventDefault();
+  var _em = ($("quoteForm").querySelector('input[name="email"]').value || "").trim();
+  var _dom = emailDomain(_em);
+  if (_em && _dom && _dom.indexOf(".") === -1) { toast("Revisa tu correo: debe llevar un dominio completo, ej. nombre@correo.com"); $("quoteForm").querySelector('input[name="email"]').focus(); checkEmailHint(); return; }
   var prodVal = ($("quoteForm").querySelector('input[name="producto"]').value || "").trim();
   if (!Object.keys(cart).length && !prodVal) { toast("Primero agrega un producto o escribe qué necesitas"); $("quoteForm").querySelector('input[name="producto"]').focus(); return; }
   var q = buildQuoteLines();
@@ -2835,7 +3019,21 @@ function fallbackCopy(text){
   try { document.execCommand("copy"); } catch (err) {}
   document.body.removeChild(ta);
 }
+function formMissingFields(){
+  var qf = $("quoteForm"); var labels = { nombre:"Nombre", apellido:"Apellido", email:"Correo", cantidad:"Cantidad", producto:"Producto o servicio" };
+  var miss = [], firstEl = null;
+  ["nombre","apellido","email","cantidad"].forEach(function(n){
+    var el = qf.querySelector('[name="' + n + '"]'); if (!el) return;
+    var bad = !el.checkValidity();
+    if (n === "cantidad" && !(parseInt(el.value, 10) >= 1)) bad = true;
+    if (n === "email" && el.value.trim() && emailDomain(el.value).indexOf(".") === -1) bad = true;
+    if (bad) { miss.push(labels[n]); if (!firstEl) firstEl = el; }
+  });
+  return { miss: miss, firstEl: firstEl };
+}
 $("copyQuote").addEventListener("click", function(){
+  var _mf = formMissingFields();
+  if (_mf.miss.length) { toast("Para copiar tu cotización falta: " + _mf.miss.join(", ")); if (_mf.firstEl) _mf.firstEl.focus(); return; }
   var prodVal = ($("quoteForm").querySelector('input[name="producto"]').value || "").trim();
   if (!Object.keys(cart).length && !prodVal) { toast("Primero agrega un producto o escribe qué necesitas"); $("quoteForm").querySelector('input[name="producto"]').focus(); return; }
   var q = buildQuoteLines();

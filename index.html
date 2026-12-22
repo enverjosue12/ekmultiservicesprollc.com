@@ -474,7 +474,7 @@ footer a{padding:9px 0;margin:0}
     <div class="wrap">
       <form class="searchbar" id="searchForm" role="search">
         <select id="searchCat" aria-label="Categoría de búsqueda"><option value="">Todo</option><option value="dtf">Estampados DTF</option><option value="p3d">Impresión 3D</option><option value="emb">Bordado</option><option value="pintura">Pintura y Limpieza</option></select>
-        <input id="searchInput" type="search" placeholder="Buscar productos y servicios…" aria-label="Buscar productos y servicios" />
+        <input id="searchInput" type="search" placeholder="Buscar… ej. camisa, taza" aria-label="Buscar productos y servicios" />
         <button type="submit" aria-label="Buscar">Buscar</button>
       </form>
       <div class="searchchips" id="searchChips"><span>Busca rápido:</span><button type="button" data-suggest="camisa">camisa</button><button type="button" data-suggest="gorra">gorra</button><button type="button" data-suggest="llavero">llavero</button><button type="button" data-suggest="soporte">soporte</button><button type="button" data-suggest="bordado">bordado</button><button type="button" data-suggest="pintura">pintura</button><button type="button" data-suggest="taza">taza</button></div>
@@ -739,6 +739,7 @@ footer a{padding:9px 0;margin:0}
         </div>
         <button class="btn btn-blue" type="submit" style="margin-top:18px">✉ Enviar y pedir cotización gratis</button>
         <button class="btn btn-ghost" type="button" id="copyQuote" style="margin-top:12px;color:var(--blue);border-color:var(--blue)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="flex:0 0 auto"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2"/></svg> Copiar cotización</button>
+        <button class="btn btn-ghost" type="button" id="clearDatos" style="color:var(--ink2);border-color:#c9d2e0;font-size:.85rem">Borrar mis datos guardados en este equipo</button>
         <p class="formnote">Al enviar se abre tu correo con el pedido ya escrito. Si no tienes correo configurado, usa «Copiar cotización» y pégala en tu correo. También puedes escribirnos directo con el botón Escríbenos del pie de página.</p>
       </form>
     </div>
@@ -1364,7 +1365,7 @@ function renderFinder(){
     return;
   }
   $("gfGrid").innerHTML = hits.map(function(g){
-    var dots = g.colors.slice(0,8).map(function(c){ return '<i style="background:'+c[1]+'" title="'+c[0]+'"></i>'; }).join("");
+    var dots = g.colors.map(function(c){ return '<i style="background:'+c[1]+'" title="'+c[0]+'"></i>'; }).join("");
     return '<button class="gf-card" data-gf="'+g.id+'">'
       + '<span class="gf-photo">'+gfPhotoHTML(g)+'</span>' + ' ' + '<span class="gf-mid"><span class="gf-name">'+g.name+'</span>' + ' ' + '<span class="gf-dots">'+dots+'</span>' + ' ' + '<span class="gf-sub">'+g.type+' · '+g.fabric+' · Tallas '+gfSizeLabel(g)+'</span>' + ' ' + '<span class="gf-quote">Precio por cotización · Ver colores y tallas →</span></span>'
       + '<span class="gf-brand"><b>'+g.brand.toUpperCase()+'</b><i>'+g.code+'</i></span></button>';
@@ -1482,7 +1483,8 @@ function gfRenderDetail(){
     + '<button class="btn btn-ghost" type="button" id="gfBack" style="color:var(--blue);border-color:var(--blue)">← Volver a las prendas</button>'
     + '<p class="formnote">⏱ Tiempo estimado: te lo confirmamos en tu cotización según la cantidad y la fila de producción, antes de pagar nada.</p>' + '<p class="formnote">Al agregarla se abre tu cotización con esta prenda, el color, las tallas y dónde va el diseño, ya listos.</p>'
     + '</div></div>';
-  $("gfDetail").classList.add("open"); markDetailOpen();
+  var _detEl = $("gfDetail"), _gridEl = $("gfGrid"); if (_detEl.parentNode && _gridEl && _detEl.nextElementSibling !== _gridEl) _detEl.parentNode.insertBefore(_detEl, _gridEl);
+  _detEl.classList.add("open"); markDetailOpen();
   gfUpdateTotal();
   scrollDetailIntoView("gfDetail");
 }
@@ -1636,7 +1638,7 @@ function renderEmbFinder(){
   if (ebState.g && !hits.some(function(h){ return h.id === ebState.g.id; })) { ebState.g = null; closeDetails(); }
   if (!hits.length) { $("ebGrid").innerHTML = '<p style="color:var(--ink2)">Sin prendas con esos filtros. Prueba quitar un filtro o buscar otra marca.</p>'; return; }
   $("ebGrid").innerHTML = hits.map(function(g){
-    var dots = g.colors.slice(0,8).map(function(c){ return '<i style="background:'+c[1]+'" title="'+c[0]+'"></i>'; }).join("");
+    var dots = g.colors.map(function(c){ return '<i style="background:'+c[1]+'" title="'+c[0]+'"></i>'; }).join("");
     return '<button class="gf-card" data-eb="'+g.id+'">'
       + '<span class="gf-photo">'+ebPhotoHTML(g)+'</span>' + ' ' + '<span class="gf-mid"><span class="gf-name">'+g.name+'</span>' + ' ' + '<span class="gf-dots">'+dots+'</span>' + ' ' + '<span class="gf-sub">'+g.type+' · '+g.fabric+' · Tallas '+gfSizeLabel(g)+'</span>' + ' ' + '<span class="gf-quote">Precio por cotización · Ver colores y tallas →</span></span>'
       + '<span class="gf-brand"><b>'+g.brand.toUpperCase()+'</b><i>BORDADO</i></span></button>';
@@ -1682,7 +1684,8 @@ function ebRenderDetail(){
     + '<button class="btn btn-ghost" type="button" id="ebBack" style="color:var(--blue);border-color:var(--blue)">← Volver a las prendas</button>'
     + '<p class="formnote">⏱ Tiempo estimado: te lo confirmamos en tu cotización según la cantidad y la fila de producción, antes de pagar nada.</p>' + '<p class="formnote">Al agregarla se abre tu cotización con esta prenda, el color, las tallas y dónde va el bordado, ya listos.</p>'
     + '</div></div>';
-  $("ebDetail").classList.add("open"); markDetailOpen();
+  var _detEl = $("ebDetail"), _gridEl = $("ebGrid"); if (_detEl.parentNode && _gridEl && _detEl.nextElementSibling !== _gridEl) _detEl.parentNode.insertBefore(_detEl, _gridEl);
+  _detEl.classList.add("open"); markDetailOpen();
   ebUpdateTotal();
   scrollDetailIntoView("ebDetail");
 }
@@ -1823,7 +1826,7 @@ function render3dFinder(){
   if (tdState.p && !hits.some(function(h){ return h.id === tdState.p.id; })) { tdState.p = null; closeDetails(); }
   if (!hits.length) { $("tdGrid").innerHTML = '<p style="color:var(--ink2)">Sin piezas con esos filtros. Prueba quitar un filtro o buscar otro tipo.</p>'; return; }
   $("tdGrid").innerHTML = hits.map(function(x){
-    var dots = x.colors.slice(0,8).map(function(c){ return '<i style="background:'+c[1]+'" title="'+c[0]+'"></i>'; }).join("");
+    var dots = x.colors.map(function(c){ return '<i style="background:'+c[1]+'" title="'+c[0]+'"></i>'; }).join("");
     return '<button class="gf-card" data-td="'+x.id+'">'
       + '<span class="gf-photo"><img src="'+IMGS[x.img]+'" alt="Impresora 3D trabajando en la pieza" loading="lazy" /><span class="gf-reflabel">Foto del proceso</span></span>'
       + '<span class="gf-mid"><span class="gf-name">'+x.name+'</span>' + ' ' + '<span class="gf-dots">'+dots+'</span>' + ' ' + '<span class="gf-sub">'+x.type+' · '+x.use+' · Materiales: '+x.materials.join(" / ")+'</span>' + ' ' + '<span class="gf-quote">Precio por cotización · Ver material y color →</span></span>'
@@ -1852,7 +1855,8 @@ function tdRenderDetail(){
     + '<button class="btn btn-ghost" type="button" id="tdBack" style="color:var(--blue);border-color:var(--blue)">← Volver a las piezas</button>'
     + '<p class="formnote">⏱ Tiempo estimado: te lo confirmamos en tu cotización según el tamaño, la cantidad y la fila de producción, antes de pagar nada.</p>' + '<p class="formnote">Al agregarla se abre tu cotización con esta pieza, el material, el color y la cantidad, ya listos.</p>'
     + '</div></div>';
-  $("tdDetail").classList.add("open"); markDetailOpen();
+  var _detEl = $("tdDetail"), _gridEl = $("tdGrid"); if (_detEl.parentNode && _gridEl && _detEl.nextElementSibling !== _gridEl) _detEl.parentNode.insertBefore(_detEl, _gridEl);
+  _detEl.classList.add("open"); markDetailOpen();
   scrollDetailIntoView("tdDetail");
 }
 function tdOpen(id){
@@ -2016,6 +2020,8 @@ function showView(key, push){
 var detailOpen = false;
 function scrollDetailIntoView(id){
   var d = $(id); if (!d) return;
+  var r0 = d.getBoundingClientRect();
+  if (r0.top >= 0 && r0.top <= window.innerHeight * 0.55) return; /* ya se ve: no saltar al cambiar color/lado */
   d.scrollIntoView({ behavior:"smooth", block:"start" });
   setTimeout(function(){
     if (!d.classList.contains("open")) return;
@@ -2148,15 +2154,32 @@ $("searchBtn").addEventListener("click", function(){
 $("searchClose").addEventListener("click", function(){ closePanels(); $("searchBtn").focus({ preventScroll: true }); });
 
 /* ---------- Search ---------- */
-function hideSearchResults(){ $("searchResults").hidden = true; $("searchResults").style.marginTop = "0px"; }
+function hideSearchResults(){ $("searchResults").hidden = true; $("searchResults").style.marginTop = "0px"; $("searchCount").textContent = ""; $("searchGrid").innerHTML = ""; }
 function normSearch(s){
   return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 function stemSearch(w){
   if (w.length > 4 && /es$/.test(w)) w = w.slice(0, -2);
   else if (w.length > 3 && /s$/.test(w)) w = w.slice(0, -1);
-  var syn = { sudadera: "hoodie", playera: "camisa", remera: "camisa", polera: "camisa", cachucha: "gorra", camiseta: "camisa", franela: "camisa", sueter: "hoodie", buzo: "hoodie", gorro: "gorra", uniforme: "empresa", uniform: "empresa", mug: "taza", vaso: "taza", celular: "telefono", movil: "telefono", phone: "telefono", smartphone: "telefono" };
-  return syn[w] || w;
+  var syn = { sudadera: "hoodie", playera: "camisa", remera: "camisa", polera: "camisa", cachucha: "gorra", camiseta: "camisa", franela: "camisa", sueter: "hoodie", buzo: "hoodie", gorro: "gorra", uniforme: "empresa", uniform: "empresa", mug: "taza", vaso: "taza", celular: "telefono", movil: "telefono", phone: "telefono", smartphone: "telefono", navidad: "regalo", navideno: "regalo", navidena: "regalo", cumpleanos: "regalo", aniversario: "regalo", bebe: "nino", bebes: "nino", baby: "nino" };
+  if (syn[w]) return syn[w];
+  /* Typo de una letra (camiza, llabero, bordao…): se corrige contra las
+     palabras clave de la tienda para no devolver 0 resultados. */
+  if (w.length >= 4) {
+    var vocab = ["camisa","gorra","taza","llavero","bordado","pintura","limpieza","hoodie","polo","soporte","regalo","empresa","uniforme","sudadera","nino","nina"];
+    for (var i = 0; i < vocab.length; i++) {
+      var v = vocab[i];
+      if (Math.abs(v.length - w.length) > 1) continue;
+      var diff = 0, a = 0, b = 0;
+      while (a < w.length && b < v.length) {
+        if (w[a] === v[b]) { a++; b++; }
+        else { diff++; if (diff > 1) break; if (w.length > v.length) a++; else if (v.length > w.length) b++; else { a++; b++; } }
+      }
+      diff += (w.length - a) + (v.length - b);
+      if (diff === 1) return syn[v] || v;
+    }
+  }
+  return w;
 }
 function doSearch(){
   var q = normSearch($("searchInput").value.trim());
@@ -2348,7 +2371,11 @@ function rebuildDyn(p, qty){
   return { oldName: oldName, name: name, colorText: colorText, msgLine: msgLine };
 }
 function isAutoLine(l){
-  return l.indexOf("Prenda elegida en ") !== -1 || l.indexOf("Pieza elegida en ") !== -1 || l.indexOf("Servicio elegido en ") !== -1;
+  if (l.indexOf("Prenda elegida en ") !== -1 || l.indexOf("Pieza elegida en ") !== -1 || l.indexOf("Servicio elegido en ") !== -1) return true;
+  /* Formato automático de versiones anteriores («…Color: Blanco · Tallas:
+     M: 2, L: 1 · Solo frente · Ancho 20.5 cm»): quedaba guardado como
+     idea libre y contradecía el pedido nuevo. Se reconoce y se limpia. */
+  return /Color:.*·\s*Tallas:/.test(l) || /·\s*Tallas:.*(Solo frente|Frente \+ espalda|Solo espalda)/.test(l);
 }
 function freeIdeaText(v){
   return (v || "").split("\n").filter(function(l){ return !isAutoLine(l); }).join("\n").trim();
@@ -2557,7 +2584,7 @@ function renderCart(){
           + '<br /><button class="removeBtn" data-remove="' + id + '">Quitar</button></div>';
         if (/^td/.test(id)) return head + '<div class="qty"><button data-dec="' + id + '" aria-label="Quitar uno">−</button><b>' + cart[id] + '</b><button data-inc="' + id + '" aria-label="Agregar uno">+</button></div></div>';
         var szs = p.dynSizes || sizesFromParts((detParts[1] || "").split(", "));
-        var chips = Object.keys(szs).map(function(k){ return '<span class="szchip"><b>' + k + '</b><button data-dec-size="' + id + '|' + k + '" aria-label="Quitar uno de la talla ' + k + '">−</button><b>' + szs[k] + '</b><button data-inc-size="' + id + '|' + k + '" aria-label="Agregar uno de la talla ' + k + '">+</button></span>'; }).join("");
+        var chips = Object.keys(szs).filter(function(k){ return szs[k] > 0; }).map(function(k){ return '<span class="szchip"><b>' + k + '</b><button data-dec-size="' + id + '|' + k + '" aria-label="Quitar uno de la talla ' + k + '">−</button><b>' + szs[k] + '</b><button data-inc-size="' + id + '|' + k + '" aria-label="Agregar uno de la talla ' + k + '">+</button></span>'; }).join("");
         return head + '<div class="szchips">' + chips + '</div></div>';
       }
       return '<div class="item"><div class="info"><b>'+p.name+'</b> <span>'+CATS[p.cat].name+' · Precio por cotización · Tiempo est.: '+p.time+'</span>'
@@ -2679,6 +2706,7 @@ $("cartItems").addEventListener("click", function(e){
       var szS = cpS.dynSizes || sizesFromParts(cpS.name.split(" — ").splice(-3)[1].split(", "));
       if (incS && (szS[pp[1]] || 0) >= 999) { toast("Máximo 999 en la talla " + pp[1]); return; }
       szS[pp[1]] = Math.max(0, Math.min(999, (szS[pp[1]] || 0) + (incS ? 1 : -1)));
+      if (szS[pp[1]] === 0) delete szS[pp[1]];
       cpS.dynSizes = szS;
       var totS = Object.keys(szS).reduce(function(s, k){ return s + szS[k]; }, 0);
       if (totS <= 0) { delete cart[pp[0]]; removedId = pp[0]; }
@@ -2802,6 +2830,12 @@ $("clearCart").addEventListener("click", function(){
     qf.querySelector('input[name="color"]').value = "";
     qf.querySelector('input[name="cantidad"]').value = 1;
   }
+  /* Sin pedido no quedan lado/medidas/color automáticos del pedido viejo. */
+  $("qLado").value = "frente"; $("qAncho").value = ""; $("qAlto").value = "";
+  medidaAjustada.qAncho = false; medidaAjustada.qAlto = false;
+  var _colEl = qf.querySelector('input[name="color"]');
+  if (/·.*\b(XS|S|M|L|XL|2XL|3XL|4XL|5XL):\s*\d/.test(_colEl.value)) _colEl.value = "";
+  qf.querySelector('input[name="cantidad"]').value = 1;
   $("qCategoria").value = "dtf"; updateCategoria();
   $("qTipoTrabajo").selectedIndex = 0; $("qTamano").value = "";
   var msg = qf.querySelector('textarea[name="mensaje"]');
@@ -2914,14 +2948,20 @@ function blockBadMedida(){
   }
   return false;
 }
+var medidaAjustada = { qAncho: false, qAlto: false };
 function checkLimits(){
   var box = $("limitBox");
   var wEl = $("qAncho"), hEl = $("qAlto");
   var w = parseCm(wEl.value), h = parseCm(hEl.value);
   var badText = (wEl.value.trim() && !(w > 0)) || (hEl.value.trim() && !(h > 0));
   var adjusted = false;
-  if (w && w > 33) { wEl.value = 33; w = 33; adjusted = true; }
-  if (h && h > 35) { hEl.value = 35; h = 35; adjusted = true; }
+  if (w && w > 33) { wEl.value = 33; w = 33; adjusted = true; medidaAjustada.qAncho = true; }
+  if (h && h > 35) { hEl.value = 35; h = 35; adjusted = true; medidaAjustada.qAlto = true; }
+  /* El aviso de ajuste se queda visible hasta que el cliente escriba él
+     mismo una medida dentro del límite (antes se borraba al salir del
+     campo y el recorte parecía silencioso). */
+  if (medidaAjustada.qAncho && w === 33) adjusted = true;
+  if (medidaAjustada.qAlto && h === 35) adjusted = true;
   if (w && w < 0) wEl.value = "";
   if (h && h < 0) hEl.value = "";
   box.className = "limitbox " + ((adjusted || badText) ? "warn" : "ok");
@@ -2938,13 +2978,14 @@ function checkLimits(){
 }
 function todayLocal(){ var t = new Date(); var m = ("0" + (t.getMonth() + 1)).slice(-2), d = ("0" + t.getDate()).slice(-2); return t.getFullYear() + "-" + m + "-" + d; }
 function setSvcMinDate(){ var f = $("svcFecha"); if (f) f.min = todayLocal(); }
-$("qAncho").addEventListener("input", checkLimits);
+$("qAncho").addEventListener("input", function(){ var v = parseCm($("qAncho").value); if (!(v > 33)) medidaAjustada.qAncho = false; checkLimits(); });
 $("qAncho").addEventListener("input", saveCart);
 function normalizeCmField(el, max){
   var raw = String(el.value || "").trim();
   if (!raw) return;
   var n = parseCm(raw);
   if (!(n > 0)) { el.value = ""; toast("Escribe la medida en cm, ej. 20.5"); checkLimits(); saveCart(); return; }
+  if (n > max) toast("Medida ajustada al máximo: " + max + " cm");
   el.value = fmtCm(Math.min(max, n));
   checkLimits(); saveCart();
 }
@@ -2996,13 +3037,19 @@ $("qLado").addEventListener("change", syncLadoToCart);
 $("qTipoTrabajo").addEventListener("change", saveCart);
 $("qTamano").addEventListener("input", saveCart);
 $("quoteForm").querySelectorAll('input[name="entrega"]').forEach(function(r){ r.addEventListener("change", saveCart); });
-$("qAlto").addEventListener("input", checkLimits);
+$("qAlto").addEventListener("input", function(){ var v = parseCm($("qAlto").value); if (!(v > 35)) medidaAjustada.qAlto = false; checkLimits(); });
 $("qAlto").addEventListener("input", saveCart);
 $("qAlto").addEventListener("change", function(){ normalizeCmField($("qAlto"), 35); });
 $("qMensaje").addEventListener("input", saveCart);
 $("qMensaje").addEventListener("input", function(e){ e.target.style.height = "auto"; e.target.style.height = Math.min(320, Math.max(110, e.target.scrollHeight)) + "px"; });
 $("quoteForm").querySelectorAll('input[name="nombre"],input[name="apellido"],input[name="email"],input[name="telefono"],input[name="ciudad"],input[name="producto"],input[name="color"],input[name="cantidad"]').forEach(function(el){ el.addEventListener("input", saveCart); });
-$("quoteForm").querySelector('input[name="cantidad"]').addEventListener("change", function(e){ var v = parseInt(e.target.value, 10); e.target.value = isNaN(v) ? 1 : Math.min(9999, Math.max(1, v)); });
+$("quoteForm").querySelector('input[name="cantidad"]').addEventListener("change", function(e){
+  var raw = String(e.target.value || "").trim();
+  var v = parseInt(raw, 10);
+  var nv = isNaN(v) ? 1 : Math.min(9999, Math.max(1, v));
+  if (raw && nv !== v) toast("Cantidad ajustada a " + nv + " (mínimo 1, máximo 9999)");
+  e.target.value = nv;
+});
 var designFileNames = [];
 function updateFileUI(){
   $("qFileName").textContent = designFileNames.length ? (designFileNames.length === 1 ? designFileNames[0] : designFileNames.length + " archivos: " + designFileNames.join(", ")) : "Ningún archivo elegido todavía";
@@ -3309,6 +3356,12 @@ function formMissingFields(){
   if (ciudadEl && $("qDelivery").style.display !== "none" && entEl && entEl.value.indexOf("Envío") === 0 && !ciudadEl.value.trim()) { miss.push(labels.ciudad); if (!firstEl) firstEl = ciudadEl; }
   return { miss: miss, firstEl: firstEl };
 }
+$("clearDatos").addEventListener("click", function(){
+  var qf = $("quoteForm");
+  ["nombre","apellido","email","telefono","ciudad"].forEach(function(n){ var el = qf.querySelector('input[name="'+n+'"]'); if (el) el.value = ""; });
+  saveCart();
+  toast("Tus datos personales se borraron de este equipo");
+});
 $("copyQuote").addEventListener("click", function(){
   var _mf = formMissingFields();
   if (_mf.miss.length) { toast("Para copiar tu cotización falta: " + _mf.miss.join(", ")); if (_mf.firstEl) _mf.firstEl.focus(); return; }

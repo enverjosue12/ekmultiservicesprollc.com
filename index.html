@@ -78,7 +78,9 @@ a{color:var(--blue)}
 .cartcount{position:absolute;top:-9px;right:-7px;background:#e53238;color:#fff;border-radius:999px;min-width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:900;padding:0 5px;border:2px solid var(--blue-dark)}
 .panel{position:absolute;top:100%;left:0;right:0;background:var(--blue-deep);box-shadow:0 22px 38px rgba(0,0,0,.45);z-index:70;padding:14px 0}
 .panel[hidden]{display:none}
-.panel .wrap{display:flex;gap:10px;align-items:stretch}
+.panel .wrap{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+#searchPanel .searchbar{flex:1 1 320px}
+#searchPanel .searchchips{order:3;flex:1 1 100%;color:#d7e7f8;padding-top:2px}
 .searchbar{flex:1;display:flex;background:#fff;border-radius:14px;overflow:hidden;border:3px solid transparent;min-width:0}
 .searchbar:focus-within{border-color:var(--yellow)}
 .searchbar select{border:0;background:#eef2f7;color:#333;font-size:.85rem;padding:0 8px;flex:0 0 auto;width:152px}
@@ -149,8 +151,8 @@ a{color:var(--blue)}
 .hero-chips span{background:rgba(255,255,255,.13);border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 15px;font-weight:700;font-size:.86rem;backdrop-filter:blur(2px)}
 .hero-chips span b{color:var(--yellow)}
 .wave{display:block;width:100%;height:64px;margin-top:44px;position:relative;z-index:2}
-.hero-art{position:absolute;right:-30px;top:90px;width:340px;z-index:1;opacity:.95}
-@media(max-width:900px){.hero-art{display:none}}
+.hero-art{position:absolute;right:8px;top:90px;width:310px;z-index:1;opacity:.95}
+@media(max-width:1100px){.hero-art{display:none}}
 
 /* ---------- Marquee ---------- */
 .marquee{background:var(--yellow);color:#231a00;overflow:hidden;padding:13px 0;border-block:3px solid #231a00;transform:rotate(-1deg) scale(1.02);margin:26px 0 6px}
@@ -345,7 +347,7 @@ section.blk{padding:58px 0 10px}
 
 /* ---------- Footer ---------- */
 footer{margin-top:64px;background:var(--blue-dark);color:#d7e7f8;padding:46px 0 50px;position:relative;overflow:hidden}
-footer::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,194,31,.12);right:-100px;top:-120px}
+footer::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,194,31,.07);right:-170px;top:-180px;pointer-events:none}
 footer .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 40px;position:relative;z-index:2}
 @media(max-width:1023px){footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){footer .cols{grid-template-columns:1fr}}
@@ -513,7 +515,7 @@ footer a{padding:9px 0;margin:0}
   <div class="hero">
     <div class="hero-grid"></div>
     <svg class="floaty" style="--rot:12deg;top:36px;right:12%" width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 4 L32 22 L50 27 L32 32 L27 50 L22 32 L4 27 L22 22 Z" fill="#ffc21f"/></svg>
-    <svg class="floaty f3" style="--rot:-14deg;top:150px;left:2%" width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 3 L43 40 L3 40 Z" fill="none" stroke="#ffc21f" stroke-width="5" stroke-linejoin="round"/></svg>
+    <svg class="floaty f3" style="--rot:-14deg;top:62%;left:1.5%" width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 3 L43 40 L3 40 Z" fill="none" stroke="#ffc21f" stroke-width="5" stroke-linejoin="round"/></svg>
     <svg class="hero-art floaty f2" viewBox="0 0 340 300" aria-hidden="true">
       <path d="M110 60 L60 40 L25 95 L70 115 L70 260 Q70 275 85 275 L255 275 Q270 275 270 260 L270 115 L315 95 L280 40 L230 60 Q215 88 170 88 Q125 88 110 60 Z" fill="#ffffff" opacity="0.14"/>
       <path d="M110 60 L60 40 L25 95 L70 115 L70 260 Q70 275 85 275 L255 275 Q270 275 270 260 L270 115 L315 95 L280 40 L230 60 Q215 88 170 88 Q125 88 110 60 Z" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
@@ -1541,7 +1543,7 @@ $("gfDetail").addEventListener("click", function(e){
     var parts = [], total = 0, gfAdjusted = false;
     document.querySelectorAll("#gfDetail input[data-size]").forEach(function(inp){
       var rawQ = parseInt(inp.value || "0", 10) || 0;
-      if (rawQ < 0 || rawQ > 999) gfAdjusted = true;
+      if (rawQ < 0 || rawQ > 999 || /[.,]/.test(inp.value || "")) gfAdjusted = true;
       var q = Math.min(999, Math.max(0, rawQ));
       if (q > 0) { parts.push(inp.getAttribute("data-size") + ": " + q); total += q; }
     });
@@ -1578,8 +1580,8 @@ $("gfDetail").addEventListener("click", function(e){
     $("qLado").value = ladoMap[gfState.loc];
     updateCategoria(); saveCart();
     showView("home");
-    setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 120);
-    toast("Agregado a tu cotización: " + g.name + " · " + gfState.color + (gfAdjusted ? " — cantidades ajustadas: van de 0 a 999 por talla" : ""));
+    setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"auto", block:"start" }); }, 120);
+    toast("Agregado a tu cotización: " + g.name + " · " + gfState.color + (gfAdjusted ? " — cantidades ajustadas a números enteros de 0 a 999 por talla" : ""));
   }
 });
 $("gfDetail").addEventListener("input", function(e){
@@ -1731,7 +1733,7 @@ $("ebDetail").addEventListener("click", function(e){
     var parts = [], total = 0, ebAdjusted = false;
     document.querySelectorAll("#ebDetail input[data-ebsize]").forEach(function(inp){
       var rawQ = parseInt(inp.value || "0", 10) || 0;
-      if (rawQ < 0 || rawQ > 999) ebAdjusted = true;
+      if (rawQ < 0 || rawQ > 999 || /[.,]/.test(inp.value || "")) ebAdjusted = true;
       var q = Math.min(999, Math.max(0, rawQ));
       if (q > 0) { parts.push(inp.getAttribute("data-ebsize") + ": " + q); total += q; }
     });
@@ -1766,8 +1768,8 @@ $("ebDetail").addEventListener("click", function(e){
     }
     ebState.pkg = null;
     showView("home");
-    setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 120);
-    toast("Agregado a tu cotización: " + g.name + " · " + ebState.color + (ebAdjusted ? " — cantidades ajustadas: van de 0 a 999 por talla" : ""));
+    setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"auto", block:"start" }); }, 120);
+    toast("Agregado a tu cotización: " + g.name + " · " + ebState.color + (ebAdjusted ? " — cantidades ajustadas a números enteros de 0 a 999 por talla" : ""));
   }
 });
 $("ebDetail").addEventListener("input", function(e){
@@ -1895,7 +1897,7 @@ $("tdDetail").addEventListener("click", function(e){
     var _qtyEl = $("tdQty");
     var _qtyRaw = parseInt((_qtyEl ? _qtyEl.value : tdState.qty) || "0", 10) || 0;
     var _qty = Math.min(999, Math.max(0, _qtyRaw));
-    var tdAdjusted = _qtyRaw > 999 || _qtyRaw < 0;
+    var tdAdjusted = _qtyRaw > 999 || _qtyRaw < 0 || /[.,]/.test((_qtyEl ? _qtyEl.value : "") || "");
     if (_qty < 1) { toast("Escribe cuántas piezas quieres — mínimo 1"); if (_qtyEl) { _qtyEl.focus(); try { _qtyEl.select(); } catch (err) {} } return; }
     tdState.qty = _qty;
     var summary = x.name + " — " + tdState.material + " — " + tdState.color + " — " + tdState.qty + (tdState.qty === 1 ? " pieza" : " piezas");
@@ -1919,8 +1921,8 @@ $("tdDetail").addEventListener("click", function(e){
       appendQuoteProduct("p3d", x.name, tdColorText, tdState.qty, "Pieza elegida en Busca tu pieza 3D: " + summary + ". Trabajo: Impresión 3D.");
     }
     showView("home");
-    setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 120);
-    toast("Agregado a tu cotización: " + x.name + " · " + tdState.color + (tdAdjusted ? " — máximo 999 piezas por línea" : ""));
+    setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"auto", block:"start" }); }, 120);
+    toast("Agregado a tu cotización: " + x.name + " · " + tdState.color + (tdAdjusted ? " — cantidad ajustada a un número entero, máximo 999 por línea" : ""));
   }
 });
 document.addEventListener("focusin", function(e){
@@ -1997,7 +1999,7 @@ $("svcAdd").addEventListener("click", function(){
   renderCart();
   saveCart();
   showView("home");
-  setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 120);
+  setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"auto", block:"start" }); }, 120);
   toast("Tu servicio está listo en la cotización: " + sv.name);
 });
 
@@ -2159,9 +2161,12 @@ function normSearch(s){
   return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 function stemSearch(w){
+  var syn = { sudadera: "hoodie", playera: "camisa", remera: "camisa", polera: "camisa", cachucha: "gorra", camiseta: "camisa", franela: "camisa", sueter: "hoodie", buzo: "hoodie", gorro: "gorra", uniforme: "empresa", uniform: "empresa", mug: "taza", vaso: "taza", celular: "telefono", movil: "telefono", phone: "telefono", smartphone: "telefono", navidad: "regalo", navideno: "regalo", navidena: "regalo", cumpleanos: "regalo", aniversario: "regalo", bebe: "nino", bebes: "nino", baby: "nino", iglesia: "empresa", chaqueta: "chamarra", chamarra: "chamarra" };
+  /* Sinónimo primero: si se recorta el plural antes, "cumpleanos" queda
+     "cumpleano" y "bebes" queda "beb", y el sinónimo nunca casa. */
+  if (syn[w]) return syn[w];
   if (w.length > 4 && /es$/.test(w)) w = w.slice(0, -2);
   else if (w.length > 3 && /s$/.test(w)) w = w.slice(0, -1);
-  var syn = { sudadera: "hoodie", playera: "camisa", remera: "camisa", polera: "camisa", cachucha: "gorra", camiseta: "camisa", franela: "camisa", sueter: "hoodie", buzo: "hoodie", gorro: "gorra", uniforme: "empresa", uniform: "empresa", mug: "taza", vaso: "taza", celular: "telefono", movil: "telefono", phone: "telefono", smartphone: "telefono", navidad: "regalo", navideno: "regalo", navidena: "regalo", cumpleanos: "regalo", aniversario: "regalo", bebe: "nino", bebes: "nino", baby: "nino" };
   if (syn[w]) return syn[w];
   /* Typo de una letra (camiza, llabero, bordao…): se corrige contra las
      palabras clave de la tienda para no devolver 0 resultados. */
@@ -2217,11 +2222,11 @@ function doSearch(){
   if (tokens.length) {
     if (!cat || cat === "dtf") GARMENTS.forEach(function(g){
       if (g.use !== "dtf") return;
-      var hay = normSearch(g.name + " " + g.brand + " " + g.type + " " + g.fabric + " dtf estampado " + g.colors.map(function(c){ return c[0]; }).join(" "));
+      var hay = normSearch(g.name + " " + g.brand + " " + g.type + " " + g.fabric + " " + (g.desc || "") + " dtf estampado " + g.colors.map(function(c){ return c[0]; }).join(" "));
       if (!hitBases[normSearch(g.name.split(" — ")[0])]) { var _mc = null; g.colors.forEach(function(c){ if (!_mc && tokenHit(normSearch(c[0]), tokens[0] || "") || (!_mc && tokens.some(function(t){ return tokenHit(normSearch(c[0]), t); }))) _mc = c[0]; }); collectExtra(hay, '<button class="sres-card" data-gfsearch="'+g.id+'"'+(_mc ? ' data-gfcolor="'+_mc+'"' : "")+'><b>'+g.name+'</b> <span>'+g.brand+' · '+g.fabric+(_mc ? " · Color: " + _mc : "")+' · Elige color y talla</span> <em>Estampados DTF · Precio por cotización</em></button>'); }
     });
     if (!cat || cat === "emb") EMB_GARMENTS.forEach(function(g){
-      var hay = normSearch(g.name + " " + g.brand + " " + g.type + " " + g.fabric + " bordado " + g.colors.map(function(c){ return c[0]; }).join(" "));
+      var hay = normSearch(g.name + " " + g.brand + " " + g.type + " " + g.fabric + " " + (g.desc || "") + " bordado " + g.colors.map(function(c){ return c[0]; }).join(" "));
       if (!hitBases[normSearch(g.name.split(" — ")[0])]) { var _mc2 = null; g.colors.forEach(function(c){ if (!_mc2 && tokens.some(function(t){ return tokenHit(normSearch(c[0]), t); })) _mc2 = c[0]; }); collectExtra(hay, '<button class="sres-card" data-ebsearch="'+g.id+'"'+(_mc2 ? ' data-ebcolor="'+_mc2+'"' : "")+'><b>'+g.name+'</b> <span>'+g.brand+' · '+g.fabric+(_mc2 ? " · Color: " + _mc2 : "")+' · Elige color y talla</span> <em>Bordado · Precio por cotización</em></button>'); }
     });
     if (!cat || cat === "p3d") PIECES3D.forEach(function(x){
@@ -2293,7 +2298,7 @@ $("searchGrid").addEventListener("click", function(e){
     if (_qm2.value.indexOf(_reqLine) === -1) _qm2.value = _qm2.value ? _qm2.value + "\n" + _reqLine : _reqLine;
     renderCart();
     saveCart();
-    setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 120);
+    setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"auto", block:"start" }); }, 120);
     toast("«" + reqName + "» quedó en tu cotización — completa tus datos y envíala");
     return;
   }
@@ -2441,6 +2446,7 @@ function saveCart(){
     var svcMsgs = (qf.querySelector('textarea[name="mensaje"]').value || "").split("\n").filter(function(l){ return l.indexOf("Servicio elegido en Pide tu servicio: ") === 0; });
     var entregaEl = qf.querySelector('input[name="entrega"]:checked');
     localStorage.setItem("ek-cart-v1", JSON.stringify({
+      ts: Date.now(),
       cart: cart, coupon: couponApplied, dyn: PRODUCTS.filter(function(p){ return p.dyn; }),
       svc: svcSegs.length ? { names: svcSegs, msgs: svcMsgs, tipo: $("qTipoTrabajo").value, tamano: $("qTamano").value } : null,
       design: { lado: $("qLado").value, ancho: $("qAncho").value, alto: $("qAlto").value },
@@ -2469,9 +2475,26 @@ function restoreCart(){
     var dq = $("quoteForm");
     ["nombre","apellido","email","telefono","ciudad"].forEach(function(n){ var el = dq.querySelector('input[name="'+n+'"]'); if (el && saved.datos[n]) el.value = saved.datos[n]; });
     var prodEl2 = dq.querySelector('input[name="producto"]');
-    if (saved.datos.producto) saved.datos.producto.split(" + ").forEach(function(seg){ if (seg && prodEl2.value.indexOf(seg) === -1) prodEl2.value = prodEl2.value ? prodEl2.value + " + " + seg : seg; });
+    var hasSavedCart = !!(saved.cart && Object.keys(saved.cart).length);
+    var datosStale = saved.ts && (Date.now() - saved.ts > 14 * 24 * 3600 * 1000);
+    if (saved.datos.producto && (hasSavedCart || !datosStale)) {
+      var knownNames = {};
+      PRODUCTS.forEach(function(pp){ knownNames[pp.name] = 1; });
+      GARMENTS.forEach(function(gg){ knownNames[gg.name] = 1; });
+      EMB_GARMENTS.forEach(function(gg){ knownNames[gg.name] = 1; });
+      PIECES3D.forEach(function(xx){ knownNames[xx.name] = 1; });
+      SERVICES.forEach(function(sv){ knownNames[sv.name] = 1; });
+      saved.datos.producto.split(" + ").forEach(function(seg){
+        if (!seg) return;
+        /* Nombre del catálogo sin carrito = resto automático de un pedido
+           anterior; no debe mezclarse con el pedido nuevo. */
+        if (!hasSavedCart && knownNames[seg]) return;
+        if (prodEl2.value.indexOf(seg) === -1) prodEl2.value = prodEl2.value ? prodEl2.value + " + " + seg : seg;
+      });
+    }
     var colEl2 = dq.querySelector('input[name="color"]');
-    if (!colEl2.value && saved.datos.color && !(saved.cart && Object.keys(saved.cart).length)) colEl2.value = saved.datos.color;
+    if (!colEl2.value && saved.datos.color && !hasSavedCart && !datosStale
+        && !/·\s*(XS|S|M|L|XL|2XL|3XL|4XL|5XL|OSFA|Única|Unica)\s*:\s*\d/.test(saved.datos.color)) colEl2.value = saved.datos.color;
   }
   if (!saved.cart) { if (savedIdea) $("quoteForm").querySelector('textarea[name="mensaje"]').value = savedIdea; cartRestored = true; if (saved.detail) restoreSavedDetail(saved.detail); return; }
   (saved.dyn || []).forEach(function(p){ if (p && typeof p.id === "string" && typeof p.name === "string" && CATS[p.cat] && !productById(p.id)) PRODUCTS.push(p); });
@@ -2893,7 +2916,7 @@ $("sendOrder").addEventListener("click", function(){
   if (!ids.length && !chosenServices().length && !chosenRequests().length) { toast("Tu pedido está vacío — agrega algo primero"); return; }
   closeCart();
   showView("home");
-  setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }, 120);
+  setTimeout(function(){ var t = $("cotizar"); if (t) t.scrollIntoView({ behavior:"auto", block:"start" }); }, 120);
   toast("Completa tus datos y envía tu cotización");
 });
 
@@ -3359,8 +3382,15 @@ function formMissingFields(){
 $("clearDatos").addEventListener("click", function(){
   var qf = $("quoteForm");
   ["nombre","apellido","email","telefono","ciudad"].forEach(function(n){ var el = qf.querySelector('input[name="'+n+'"]'); if (el) el.value = ""; });
+  /* Sin pedido en el carrito, producto/color/medidas son restos del
+     formulario: también se borran. Con pedido, son parte de la cotización. */
+  if (!Object.keys(cart).length) {
+    ["producto","color"].forEach(function(n){ var el = qf.querySelector('input[name="'+n+'"]'); if (el) el.value = ""; });
+    $("qAncho").value = ""; $("qAlto").value = "";
+    var cantEl = qf.querySelector('input[name="cantidad"]'); if (cantEl) cantEl.value = "1";
+  }
   saveCart();
-  toast("Tus datos personales se borraron de este equipo");
+  toast("Tus datos guardados se borraron de este equipo");
 });
 $("copyQuote").addEventListener("click", function(){
   var _mf = formMissingFields();
@@ -3437,7 +3467,7 @@ setSvcMinDate();
 
 /* EK10 toast: slim pill docked at the very bottom edge (below the hero
    content, over the wave/marquee band), dismisses itself after 3 seconds. */
-setTimeout(function(){ $("couponToast").classList.add("show"); }, 6000);
+setTimeout(function(){ if (currentView === "home" && $("mainMenu").hidden && $("searchPanel").hidden && !$("drawer").classList.contains("open")) $("couponToast").classList.add("show"); }, 6000);
 setTimeout(function(){ $("couponToast").classList.remove("show"); }, 9000);
 })();
 </script>

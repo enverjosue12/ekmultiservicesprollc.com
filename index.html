@@ -515,7 +515,7 @@ footer a{padding:9px 0;margin:0}
   <div class="hero">
     <div class="hero-grid"></div>
     <svg class="floaty" style="--rot:12deg;top:36px;right:12%" width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 4 L32 22 L50 27 L32 32 L27 50 L22 32 L4 27 L22 22 Z" fill="#ffc21f"/></svg>
-    <svg class="floaty f3" style="--rot:-14deg;top:62%;left:1.5%" width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 3 L43 40 L3 40 Z" fill="none" stroke="#ffc21f" stroke-width="5" stroke-linejoin="round"/></svg>
+    <svg class="floaty f3" style="--rot:-14deg;top:80%;left:-16px;opacity:.5" width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 3 L43 40 L3 40 Z" fill="none" stroke="#ffc21f" stroke-width="5" stroke-linejoin="round"/></svg>
     <svg class="hero-art floaty f2" viewBox="0 0 340 300" aria-hidden="true">
       <path d="M110 60 L60 40 L25 95 L70 115 L70 260 Q70 275 85 275 L255 275 Q270 275 270 260 L270 115 L315 95 L280 40 L230 60 Q215 88 170 88 Q125 88 110 60 Z" fill="#ffffff" opacity="0.14"/>
       <path d="M110 60 L60 40 L25 95 L70 115 L70 260 Q70 275 85 275 L255 275 Q270 275 270 260 L270 115 L315 95 L280 40 L230 60 Q215 88 170 88 Q125 88 110 60 Z" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
@@ -1508,7 +1508,7 @@ function pkgTarget(pkg){
 }
 function gfUpdateTotal(){
   var total = 0;
-  document.querySelectorAll("#gfDetail input[data-size]").forEach(function(inp){ total += Math.min(999, Math.max(0, parseInt(inp.value || "0", 10) || 0)); });
+  document.querySelectorAll("#gfDetail input[data-size]").forEach(function(inp){ total += Math.min(999, Math.max(0, parseQtyVal(inp.value))); });
   var t = $("gfTotal"); if (t) { var _pt = pkgTarget(gfState.pkg); t.textContent = total + (total === 1 ? " prenda" : " prendas") + (_pt ? " · Paquete: " + _pt.txt + ((_pt.min && total >= _pt.min && total <= _pt.max) ? " ✓" : "") : ""); }
   return total;
 }
@@ -1542,7 +1542,7 @@ $("gfDetail").addEventListener("click", function(e){
     var g = gfState.g; if (!g) return;
     var parts = [], total = 0, gfAdjusted = false;
     document.querySelectorAll("#gfDetail input[data-size]").forEach(function(inp){
-      var rawQ = parseInt(inp.value || "0", 10) || 0;
+      var rawQ = parseQtyVal(inp.value);
       if (rawQ < 0 || rawQ > 999 || /[.,]/.test(inp.value || "")) gfAdjusted = true;
       var q = Math.min(999, Math.max(0, rawQ));
       if (q > 0) { parts.push(inp.getAttribute("data-size") + ": " + q); total += q; }
@@ -1585,10 +1585,10 @@ $("gfDetail").addEventListener("click", function(e){
   }
 });
 $("gfDetail").addEventListener("input", function(e){
-  if (e.target.matches("input[data-size]")) { gfState.qty[e.target.getAttribute("data-size")] = parseInt(e.target.value || "0", 10) || 0; gfUpdateTotal(); saveCart(); }
+  if (e.target.matches("input[data-size]")) { gfState.qty[e.target.getAttribute("data-size")] = parseQtyVal(e.target.value); gfUpdateTotal(); saveCart(); }
 });
 $("gfDetail").addEventListener("change", function(e){
-  if (e.target.matches("input[data-size]")) { var raw = parseInt(e.target.value || "0", 10) || 0; var q = Math.min(999, Math.max(0, raw)); e.target.value = q; gfState.qty[e.target.getAttribute("data-size")] = q; gfUpdateTotal(); saveCart(); if (raw > 999) toast("Máximo 999 por talla — dejamos 999"); else if (raw < 0) toast("Las cantidades van de 0 en adelante — dejamos 0"); }
+  if (e.target.matches("input[data-size]")) { var raw = parseQtyVal(e.target.value); var q = Math.min(999, Math.max(0, raw)); e.target.value = q; gfState.qty[e.target.getAttribute("data-size")] = q; gfUpdateTotal(); saveCart(); if (raw > 999) toast("Máximo 999 por talla — dejamos 999"); else if (raw < 0) toast("Las cantidades van de 0 en adelante — dejamos 0"); }
 });
 
 
@@ -1693,7 +1693,7 @@ function ebRenderDetail(){
 }
 function ebUpdateTotal(){
   var total = 0;
-  document.querySelectorAll("#ebDetail input[data-ebsize]").forEach(function(inp){ total += Math.min(999, Math.max(0, parseInt(inp.value || "0", 10) || 0)); });
+  document.querySelectorAll("#ebDetail input[data-ebsize]").forEach(function(inp){ total += Math.min(999, Math.max(0, parseQtyVal(inp.value))); });
   var t = $("ebTotal"); if (t) t.textContent = total + (total === 1 ? " prenda" : " prendas");
   return total;
 }
@@ -1732,7 +1732,7 @@ $("ebDetail").addEventListener("click", function(e){
     var g = ebState.g; if (!g) return;
     var parts = [], total = 0, ebAdjusted = false;
     document.querySelectorAll("#ebDetail input[data-ebsize]").forEach(function(inp){
-      var rawQ = parseInt(inp.value || "0", 10) || 0;
+      var rawQ = parseQtyVal(inp.value);
       if (rawQ < 0 || rawQ > 999 || /[.,]/.test(inp.value || "")) ebAdjusted = true;
       var q = Math.min(999, Math.max(0, rawQ));
       if (q > 0) { parts.push(inp.getAttribute("data-ebsize") + ": " + q); total += q; }
@@ -1773,10 +1773,10 @@ $("ebDetail").addEventListener("click", function(e){
   }
 });
 $("ebDetail").addEventListener("input", function(e){
-  if (e.target.matches("input[data-ebsize]")) { ebState.qty[e.target.getAttribute("data-ebsize")] = parseInt(e.target.value || "0", 10) || 0; ebUpdateTotal(); saveCart(); }
+  if (e.target.matches("input[data-ebsize]")) { ebState.qty[e.target.getAttribute("data-ebsize")] = parseQtyVal(e.target.value); ebUpdateTotal(); saveCart(); }
 });
 $("ebDetail").addEventListener("change", function(e){
-  if (e.target.matches("input[data-ebsize]")) { var raw = parseInt(e.target.value || "0", 10) || 0; var q = Math.min(999, Math.max(0, raw)); e.target.value = q; ebState.qty[e.target.getAttribute("data-ebsize")] = q; ebUpdateTotal(); saveCart(); if (raw > 999) toast("Máximo 999 por talla — dejamos 999"); else if (raw < 0) toast("Las cantidades van de 0 en adelante — dejamos 0"); }
+  if (e.target.matches("input[data-ebsize]")) { var raw = parseQtyVal(e.target.value); var q = Math.min(999, Math.max(0, raw)); e.target.value = q; ebState.qty[e.target.getAttribute("data-ebsize")] = q; ebUpdateTotal(); saveCart(); if (raw > 999) toast("Máximo 999 por talla — dejamos 999"); else if (raw < 0) toast("Las cantidades van de 0 en adelante — dejamos 0"); }
 });
 
 /* ---------- Busca tu pieza 3D ---------- */
@@ -1895,7 +1895,7 @@ $("tdDetail").addEventListener("click", function(e){
   if (e.target.closest("#tdAdd")) {
     var x = tdState.p; if (!x) return;
     var _qtyEl = $("tdQty");
-    var _qtyRaw = parseInt((_qtyEl ? _qtyEl.value : tdState.qty) || "0", 10) || 0;
+    var _qtyRaw = parseQtyVal(_qtyEl ? _qtyEl.value : tdState.qty);
     var _qty = Math.min(999, Math.max(0, _qtyRaw));
     var tdAdjusted = _qtyRaw > 999 || _qtyRaw < 0 || /[.,]/.test((_qtyEl ? _qtyEl.value : "") || "");
     if (_qty < 1) { toast("Escribe cuántas piezas quieres — mínimo 1"); if (_qtyEl) { _qtyEl.focus(); try { _qtyEl.select(); } catch (err) {} } return; }
@@ -1936,14 +1936,14 @@ $("tdDetail").addEventListener("input", function(e){
     /* Sin re-render: redibujar el detalle destruía el campo y el cliente
        perdía el foco a mitad de teclear (25 terminaba en 1). Solo se
        actualiza el texto del total; la normalización va al salir. */
-    tdState.qty = Math.min(999, Math.max(0, parseInt(e.target.value || "0", 10) || 0));
+    tdState.qty = Math.min(999, Math.max(0, parseQtyVal(e.target.value)));
     var t = $("tdDetail").querySelector(".gf-total b");
     if (t) t.textContent = tdState.qty + (tdState.qty === 1 ? " pieza" : " piezas");
     saveCart();
   }
 });
 $("tdDetail").addEventListener("change", function(e){
-  if (e.target.id === "tdQty") { var raw = parseInt(e.target.value || "0", 10) || 0; var q = Math.min(999, Math.max(0, raw)); e.target.value = q; tdState.qty = q; var t = $("tdDetail").querySelector(".gf-total b"); if (t) t.textContent = q + (q === 1 ? " pieza" : " piezas"); saveCart(); if (raw > 999) toast("Máximo 999 piezas — dejamos 999"); else if (raw < 0) toast("Las cantidades van de 0 en adelante — dejamos 0"); }
+  if (e.target.id === "tdQty") { var raw = parseQtyVal(e.target.value); var q = Math.min(999, Math.max(0, raw)); e.target.value = q; tdState.qty = q; var t = $("tdDetail").querySelector(".gf-total b"); if (t) t.textContent = q + (q === 1 ? " pieza" : " piezas"); saveCart(); if (raw > 999) toast("Máximo 999 piezas — dejamos 999"); else if (raw < 0) toast("Las cantidades van de 0 en adelante — dejamos 0"); }
 });
 
 /* ---------- Pide tu servicio (Pintura y Limpieza) ---------- */
@@ -2161,7 +2161,11 @@ function normSearch(s){
   return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 function stemSearch(w){
-  var syn = { sudadera: "hoodie", playera: "camisa", remera: "camisa", polera: "camisa", cachucha: "gorra", camiseta: "camisa", franela: "camisa", sueter: "hoodie", buzo: "hoodie", gorro: "gorra", uniforme: "empresa", uniform: "empresa", mug: "taza", vaso: "taza", celular: "telefono", movil: "telefono", phone: "telefono", smartphone: "telefono", navidad: "regalo", navideno: "regalo", navidena: "regalo", cumpleanos: "regalo", aniversario: "regalo", bebe: "nino", bebes: "nino", baby: "nino", iglesia: "empresa", chaqueta: "chamarra", chamarra: "chamarra" };
+  var syn = { sudadera: "hoodie", playera: "camisa", remera: "camisa", polera: "camisa", cachucha: "gorra", camiseta: "camisa", franela: "camisa", sueter: "hoodie", buzo: "hoodie", gorro: "gorra", uniforme: "empresa", uniform: "empresa", mug: "taza", vaso: "taza", celular: "telefono", movil: "telefono", phone: "telefono", smartphone: "telefono", navidad: "regalo", navideno: "regalo", navidena: "regalo", cumpleanos: "regalo", aniversario: "regalo", bebe: "nino", bebes: "nino", baby: "nino", iglesia: "empresa", chaqueta: "chamarra", chamarra: "chamarra", futbol: "equipo", soccer: "equipo",
+    pintor: "pintura", limpiar: "limpieza", apartamento: "casa", departamento: "casa", oficina: "casa",
+    bano: "casa", techo: "casa", puerta: "casa", mascota: "perrito", abrigo: "chamarra",
+    graduacion: "camisa", boda: "camisa", quinceanera: "camisa", halloween: "camisa",
+    madres: "regalo", padres: "regalo", valentin: "regalo" };
   /* Sinónimo primero: si se recorta el plural antes, "cumpleanos" queda
      "cumpleano" y "bebes" queda "beb", y el sinónimo nunca casa. */
   if (syn[w]) return syn[w];
@@ -2189,7 +2193,7 @@ function stemSearch(w){
 function doSearch(){
   var q = normSearch($("searchInput").value.trim());
   var rawTokens = q ? q.split(/\s+/).map(stemSearch) : [];
-  var stopW = { para:1, con:1, de:1, del:1, tu:1, tus:1, mi:1, mis:1, un:1, una:1, unos:1, unas:1, el:1, la:1, los:1, las:1, y:1, e:1, en:1, a:1, al:1, por:1, personalizado:1, personalizada:1, personalizados:1, personalizadas:1, custom:1, diseno:1 };
+  var stopW = { san:1, para:1, con:1, de:1, del:1, tu:1, tus:1, mi:1, mis:1, un:1, una:1, unos:1, unas:1, el:1, la:1, los:1, las:1, y:1, e:1, en:1, a:1, al:1, por:1, personalizado:1, personalizada:1, personalizados:1, personalizadas:1, custom:1, diseno:1 };
   var tokens = rawTokens.filter(function(t){ return !stopW[t]; });
   if (!tokens.length) tokens = rawTokens;
   function tokenHit(hay, t){
@@ -2207,7 +2211,9 @@ function doSearch(){
     if (cat && p.cat !== cat) return false;
     return true;
   }).map(function(p){
-    var hay = normSearch(p.name + " " + p.desc + " " + CATS[p.cat].name);
+    var catWords = p.cat === "pintura" ? (/^limpieza/i.test(p.name) ? "limpieza" : "pintura")
+      : p.cat === "dtf" ? "dtf estampado" : p.cat === "emb" ? "bordado" : "impresion 3d";
+    var hay = normSearch(p.name + " " + p.desc + " " + catWords);
     return { p: p, s: tokens.length ? hayScore(hay) : 1 };
   });
   var extraCands = [];
@@ -2237,6 +2243,7 @@ function doSearch(){
       collectExtra("taza", '<button class="sres-card" data-quotereq="Taza personalizada"><b>Taza personalizada — a tu medida</b> <span>Cuéntanos tu idea y te la cotizamos gratis</span> <em>Cotización gratis</em></button>');
     }
     var anyFull = hits.length > 0 || extraCands.some(function(c){ return c.s === tokens.length; });
+    if (!anyFull && tokens.length > 1) partial = true;
     if (!anyFull && tokens.length > 1) {
       hits = scored.filter(function(x){ return x.s >= 1; }).sort(function(a, b){ return b.s - a.s; }).map(function(x){ return x.p; });
       hits.forEach(function(p){ hitBases[normSearch(p.name.split(" — ")[0])] = 1; });
@@ -2258,7 +2265,9 @@ function doSearch(){
     }).join("") + extraCards;
   }
   var totalHits = hits.length + extraCount;
-  $("searchCount").textContent = totalHits + (totalHits === 1 ? " resultado" : " resultados") + (q ? ' para “'+$("searchInput").value.trim()+'”' : "");
+  $("searchCount").textContent = partial && totalHits
+    ? "Sin resultados exactos para “" + $("searchInput").value.trim() + "” — esto es lo más parecido:"
+    : totalHits + (totalHits === 1 ? " resultado" : " resultados") + (q ? ' para “'+$("searchInput").value.trim()+'”' : "");
   var res = $("searchResults");
   res.hidden = false;
   /* Scroll so the results title clears the sticky header (plus the open
@@ -2330,6 +2339,7 @@ $("searchGrid").addEventListener("click", function(e){
 var cart = {}; /* id -> qty */
 var couponApplied = false;
 function cartCount(){ return Object.keys(cart).reduce(function(s,k){ return s + cart[k]; }, 0); }
+function parseQtyVal(v){ var n = Number(String(v == null ? "" : v).trim().replace(",", ".")); return isNaN(n) ? 0 : Math.trunc(n); }
 function productById(id){ for (var i=0;i<PRODUCTS.length;i++) if (PRODUCTS[i].id === id) return PRODUCTS[i]; return null; }
 function sizesFromParts(parts){ var o = {}; parts.forEach(function(p){ var m = p.split(": "); o[m[0]] = parseInt(m[1], 10) || 0; }); return o; }
 function partsFromSizes(o){ return Object.keys(o).filter(function(k){ return o[k] > 0; }).map(function(k){ return k + ": " + o[k]; }); }
@@ -2712,7 +2722,7 @@ function toastUndo(msg){
   t.appendChild(b);
   t.classList.add("show"); t.style.pointerEvents = "auto";
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(function(){ t.classList.remove("show"); t.style.pointerEvents = ""; }, 7000);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); t.style.pointerEvents = ""; }, 12000);
 }
 $("cartItems").addEventListener("click", function(e){
   if (e.target.closest("[data-nav]")) closeCart();
@@ -2874,8 +2884,8 @@ document.addEventListener("click", function(e){
   setTimeout(function(){ delete b.dataset.busy; }, 700);
 }, true);
 document.addEventListener("change", function(e){
-  if (e.target.id === "tdQty") { var _q = Math.min(999, Math.max(0, parseInt(e.target.value || "0", 10) || 0)); e.target.value = _q > 0 ? _q : ""; tdState.qty = _q; var _tt = $("tdDetail").querySelector(".gf-total b"); if (_tt) _tt.textContent = tdState.qty + (tdState.qty === 1 ? " pieza" : " piezas"); }
-  if (e.target.matches && e.target.matches("input[data-size]")) { e.target.value = Math.min(999, Math.max(0, parseInt(e.target.value || "0", 10) || 0)); }
+  if (e.target.id === "tdQty") { var _q = Math.min(999, Math.max(0, parseQtyVal(e.target.value))); e.target.value = _q > 0 ? _q : ""; tdState.qty = _q; var _tt = $("tdDetail").querySelector(".gf-total b"); if (_tt) _tt.textContent = tdState.qty + (tdState.qty === 1 ? " pieza" : " piezas"); }
+  if (e.target.matches && e.target.matches("input[data-size]")) { e.target.value = Math.min(999, Math.max(0, parseQtyVal(e.target.value))); }
 });
 function syncCartHint(){ var b = $("cartItems"); var empty = !Object.keys(cart).length && !chosenServices().length && !chosenRequests().length; var more = !empty && b.scrollHeight > b.clientHeight + 8 && b.scrollTop + b.clientHeight < b.scrollHeight - 8; b.classList.toggle("more", more); $("cartHint").classList.toggle("show", more); }
 $("cartItems").addEventListener("scroll", syncCartHint);
@@ -3068,8 +3078,17 @@ $("qMensaje").addEventListener("input", function(e){ e.target.style.height = "au
 $("quoteForm").querySelectorAll('input[name="nombre"],input[name="apellido"],input[name="email"],input[name="telefono"],input[name="ciudad"],input[name="producto"],input[name="color"],input[name="cantidad"]').forEach(function(el){ el.addEventListener("input", saveCart); });
 $("quoteForm").querySelector('input[name="cantidad"]').addEventListener("change", function(e){
   var raw = String(e.target.value || "").trim();
-  var v = parseInt(raw, 10);
+  var v = Math.trunc(Number(raw.replace(",", ".")));
   var nv = isNaN(v) ? 1 : Math.min(9999, Math.max(1, v));
+  /* Con pedido en «Mi pedido», la cantidad es el total del pedido: otra
+     cifra tecleada contradice el detalle por tallas y no va en el correo. */
+  var orderTotal = cartCount() + chosenServices().length + chosenRequests().length;
+  if (orderTotal > 0 && nv !== orderTotal) {
+    e.target.value = orderTotal;
+    toast("La cantidad sale de tu pedido (" + orderTotal + ") — cámbiala en «Mi pedido»");
+    saveCart();
+    return;
+  }
   if (raw && nv !== v) toast("Cantidad ajustada a " + nv + " (mínimo 1, máximo 9999)");
   e.target.value = nv;
 });
@@ -3156,7 +3175,7 @@ function updateCategoria(){
 }
 $("qCategoria").addEventListener("change", updateCategoria);
 $("qProducto").addEventListener("input", updateCategoria);
-$("qProducto").addEventListener("input", saveCart);
+$("qProducto").addEventListener("input", function(){ renderCart(); saveCart(); });
 $("qCategoria").addEventListener("change", saveCart);
 updateCategoria();
 function buildQuoteLines(){
@@ -3382,13 +3401,18 @@ function formMissingFields(){
 $("clearDatos").addEventListener("click", function(){
   var qf = $("quoteForm");
   ["nombre","apellido","email","telefono","ciudad"].forEach(function(n){ var el = qf.querySelector('input[name="'+n+'"]'); if (el) el.value = ""; });
-  /* Sin pedido en el carrito, producto/color/medidas son restos del
-     formulario: también se borran. Con pedido, son parte de la cotización. */
-  if (!Object.keys(cart).length) {
+  /* Sin pedido, producto/color/medidas son restos del formulario: también
+     se borran. Con pedido, son parte de la cotización. OJO: un servicio de
+     pintura o un pedido a tu medida NO vive en `cart`, vive como segmento
+     en Producto — contar solo `cart` borraba el servicio y dejaba el
+     contador en 1 con el carrito vacío (2026-12-24). */
+  var hasOrder = Object.keys(cart).length > 0 || chosenServices().length > 0 || chosenRequests().length > 0;
+  if (!hasOrder) {
     ["producto","color"].forEach(function(n){ var el = qf.querySelector('input[name="'+n+'"]'); if (el) el.value = ""; });
-    $("qAncho").value = ""; $("qAlto").value = "";
+    $("qAncho").value = ""; $("qAlto").value = ""; $("qTamano").value = "";
     var cantEl = qf.querySelector('input[name="cantidad"]'); if (cantEl) cantEl.value = "1";
   }
+  renderCart();
   saveCart();
   toast("Tus datos guardados se borraron de este equipo");
 });

@@ -88,7 +88,7 @@ a{color:var(--blue)}
 .searchbar button{border:0;background:var(--yellow);color:#231a00;padding:0 20px;font-size:1.1rem;cursor:pointer;font-weight:900}
 .panelclose{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5);border-radius:12px;padding:0 16px;font-weight:800;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center}
 .panelclose svg{display:block}
-.mainmenu{max-height:calc(100vh - 80px);overflow-y:auto}
+.mainmenu{max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow-y:auto;-webkit-overflow-scrolling:touch}
 .mainmenu .wrap{flex-direction:column;align-items:stretch;gap:0;padding-top:4px;padding-bottom:10px}
 .mainmenu a{color:#fff;text-decoration:none;font-weight:700;font-size:1.02rem;padding:13px 12px;border-radius:10px;border-bottom:1px solid rgba(255,255,255,.13);display:flex;justify-content:space-between;align-items:center}
 .mainmenu a:last-child{border-bottom:0}
@@ -1330,9 +1330,23 @@ gfFill("gfColor", gfUnique("color", function(g){ return g.colors.map(function(c)
 gfFill("gfTela", gfUnique("fabric", function(g){ return [g.fabric]; }));
 gfFill("gfFit", gfUnique("fit", function(g){ return [g.fit]; }));
 
+function finderMatch(qRaw, hayRaw){
+  var q = normSearch((qRaw || "").trim());
+  if (!q) return true;
+  var stopW = { para:1, con:1, de:1, del:1, tu:1, mi:1, un:1, una:1, el:1, la:1, los:1, las:1, y:1, en:1, a:1, al:1, por:1, personalizado:1, personalizada:1 };
+  var tokens = q.split(/\s+/).map(stemSearch).filter(function(t){ return !stopW[t]; });
+  if (!tokens.length) tokens = q.split(/\s+/).map(stemSearch);
+  var hay = normSearch(hayRaw);
+  return tokens.every(function(t){
+    if (t.length === 1 || /^\d+$/.test(t)) return hay.split(/[^a-z0-9]+/).indexOf(t) !== -1;
+    if (hay.indexOf(t) !== -1) return true;
+    if (/a$/.test(t) && hay.indexOf(t.slice(0, -1) + "o") !== -1) return true;
+    if (/o$/.test(t) && hay.indexOf(t.slice(0, -1) + "a") !== -1) return true;
+    return false;
+  });
+}
 function gfMatches(g){
-  var q = $("gfQ").value.trim().toLowerCase();
-  if (q && (g.name + " " + g.brand + " " + g.type + " " + g.fabric).toLowerCase().indexOf(q) === -1) return false;
+  if (!finderMatch($("gfQ").value, g.name + " " + g.brand + " " + g.type + " " + g.fabric + " " + (g.fit || "") + " " + (g.desc || "") + " " + g.sizes.join(" ") + " " + g.colors.map(function(c){ return c[0]; }).join(" "))) return false;
   if ($("gfTipo").value && g.type !== $("gfTipo").value) return false;
   if ($("gfMarca").value && g.brand !== $("gfMarca").value) return false;
   if ($("gfTalla").value && g.sizes.indexOf($("gfTalla").value) === -1) return false;
@@ -1454,7 +1468,7 @@ function gfRenderDetail(){
   var personPhoto = backView
     ? '<div id="gfPersonWrap">'+gfBackSVG(hex)+'</div><p style="color:var(--ink2);font-size:.82rem;margin:4px 0 0">Vista de espalda en ilustración: la foto de la prenda es de frente.</p>'
     : (photo
-    ? '<div class="gf-photo-preview"><img src="'+photo+'" alt="Foto de '+g.name+'" /><span class="gf-zone" id="gfZone" style="'+gfZonePct()+'">'+zoneTxt+'</span>' + (gfState.loc === "pecho-manga" ? '<span class="gf-zone" style="left:8%;top:36%;width:13%;height:15%">TU DISEÑO</span>' : "") + '</div>'
+    ? '<div class="gf-photo-preview"><img src="'+photo+'" alt="Foto de '+g.name+'" loading="lazy" /><span class="gf-zone" id="gfZone" style="'+gfZonePct()+'">'+zoneTxt+'</span>' + (gfState.loc === "pecho-manga" ? '<span class="gf-zone" style="left:8%;top:36%;width:13%;height:15%">TU DISEÑO</span>' : "") + '</div>'
     : '<div id="gfPersonWrap">'+gfPersonSVG(hex)+'</div>');
   var showBack = (gfState.loc === "frente-espalda" || gfState.loc === "espalda");
   var locBtns = [["frente","Solo frente"],["frente-espalda","Frente + espalda"],["espalda","Solo espalda"],["pecho","Pecho izquierdo"],["manga","Manga"],["pecho-manga","Pecho + manga"]].map(function(l){
@@ -1618,8 +1632,7 @@ ebFill("ebMarca", ebUnique(function(g){ return [g.brand]; }));
 ebFill("ebTalla", ebUnique(function(g){ return g.sizes; }));
 ebFill("ebColor", ebUnique(function(g){ return g.colors.map(function(c){ return c[0]; }); }));
 function ebMatches(g){
-  var q = $("ebQ").value.trim().toLowerCase();
-  if (q && (g.name + " " + g.brand + " " + g.type).toLowerCase().indexOf(q) === -1) return false;
+  if (!finderMatch($("ebQ").value, g.name + " " + g.brand + " " + g.type + " " + g.fabric + " " + (g.desc || "") + " bordado " + g.sizes.join(" ") + " " + g.colors.map(function(c){ return c[0]; }).join(" "))) return false;
   if ($("ebTipo").value && g.type !== $("ebTipo").value) return false;
   if ($("ebMarca").value && g.brand !== $("ebMarca").value) return false;
   if ($("ebTalla").value && g.sizes.indexOf($("ebTalla").value) === -1) return false;
@@ -1663,7 +1676,7 @@ function ebRenderDetail(){
   var personPhoto = (ebState.loc === "espalda")
     ? '<div class="gf-person">'+gfBackSVG(hex)+'<p style="font-size:.85rem;color:var(--ink2)">Vista de espalda en ilustración: la foto de la prenda es de frente.</p></div>'
     : (photo
-    ? '<div class="gf-photo-preview"><img src="'+photo+'" alt="Foto de '+g.name+'" /><span class="gf-zone" style="'+ebZonePct()+'">'+ebZoneTxt+'</span>' + (ebState.loc === "pecho-manga" ? '<span class="gf-zone" style="left:8%;top:36%;width:13%;height:15%">TU BORDADO</span>' : "") + '</div>'
+    ? '<div class="gf-photo-preview"><img src="'+photo+'" alt="Foto de '+g.name+'" loading="lazy" /><span class="gf-zone" style="'+ebZonePct()+'">'+ebZoneTxt+'</span>' + (ebState.loc === "pecho-manga" ? '<span class="gf-zone" style="left:8%;top:36%;width:13%;height:15%">TU BORDADO</span>' : "") + '</div>'
     : '<div class="gf-person">'+gfPersonSVG(hex)+'<p style="font-size:.85rem;color:var(--ink2)">Zona del bordado: <b>'+ebZoneLabel()+'</b></p></div>');
   var locOpts = (g.type === "Gorra") ? [["gorra","Frente de gorra"]] : (g.type === "Gorro") ? [["gorra","Frente"]] : [["pecho","Pecho izquierdo"],["espalda","Espalda"],["manga","Manga"],["pecho-manga","Pecho + manga"]];
   var locBtns = locOpts.map(function(l){
@@ -1811,8 +1824,7 @@ tdFill("tdUso", tdUnique(function(x){ return [x.use]; }));
 tdFill("tdMaterial", tdUnique(function(x){ return x.materials; }));
 tdFill("tdColor", tdUnique(function(x){ return x.colors.map(function(c){ return c[0]; }); }));
 function tdMatches(x){
-  var q = $("tdQ").value.trim().toLowerCase();
-  if (q && (x.name + " " + x.type + " " + x.use).toLowerCase().indexOf(q) === -1) return false;
+  if (!finderMatch($("tdQ").value, x.name + " " + x.type + " " + x.use + " " + (x.desc || "") + " " + x.materials.join(" ") + " " + x.colors.map(function(c){ return c[0]; }).join(" "))) return false;
   if ($("tdTipo").value && x.type !== $("tdTipo").value) return false;
   if ($("tdUso").value && x.use !== $("tdUso").value) return false;
   if ($("tdMaterial").value && x.materials.indexOf($("tdMaterial").value) === -1) return false;
@@ -1845,7 +1857,7 @@ function tdRenderDetail(){
     return '<button type="button" class="gf-sw'+(c[0]===tdState.color?' on':'')+'" data-tdcolor="'+c[0]+'"><i style="background:'+c[1]+'"></i>'+c[0]+'</button>';
   }).join("");
   $("tdDetail").innerHTML = '<div class="gf-detail-grid">'
-    + '<div class="gf-person"><div class="gf-photo-preview"><img src="'+IMGS[x.img]+'" alt="Impresora 3D trabajando en la pieza" /></div>'
+    + '<div class="gf-person"><div class="gf-photo-preview"><img src="'+IMGS[x.img]+'" alt="Impresora 3D trabajando en la pieza" loading="lazy" /></div>'
     + '<p style="font-weight:800;margin:10px 0 0">'+x.name+'</p><p style="color:var(--ink2);font-size:.88rem;margin:4px 0 0">Material: <b>'+tdState.material+'</b> · Color: <b>'+tdState.color+'</b></p><p style="color:var(--ink2);font-size:.82rem;margin:2px 0 0">La foto muestra el proceso de impresión, no la pieza terminada: cada pieza se hace a tu medida y se prueba antes de entregar.</p></div>'
     + '<div>'
     + '<p class="gf-step">Paso 1 · Elige el material</p><div class="gf-loc">'+matBtns+'</div>'
@@ -2165,7 +2177,7 @@ function stemSearch(w){
     pintor: "pintura", limpiar: "limpieza", apartamento: "casa", departamento: "casa", oficina: "casa",
     bano: "casa", techo: "casa", puerta: "casa", mascota: "perrito", abrigo: "chamarra",
     graduacion: "camisa", boda: "camisa", quinceanera: "camisa", halloween: "camisa",
-    madres: "regalo", padres: "regalo", valentin: "regalo" };
+    madres: "regalo", padres: "regalo", valentin: "regalo", madre: "regalo", mama: "regalo", padre: "regalo", papa: "regalo", cumple: "regalo", quince: "camisa", nuevo: "regalo", shower: "nino", airbnb: "limpieza", restaurante: "empresa", salon: "empresa", barberia: "empresa", hombre: "camisa", deportiva: "camisa", deportivo: "camisa", interior: "habitacion", grande: "2xl", plus: "2xl" };
   /* Sinónimo primero: si se recorta el plural antes, "cumpleanos" queda
      "cumpleano" y "bebes" queda "beb", y el sinónimo nunca casa. */
   if (syn[w]) return syn[w];
@@ -2193,10 +2205,11 @@ function stemSearch(w){
 function doSearch(){
   var q = normSearch($("searchInput").value.trim());
   var rawTokens = q ? q.split(/\s+/).map(stemSearch) : [];
-  var stopW = { san:1, para:1, con:1, de:1, del:1, tu:1, tus:1, mi:1, mis:1, un:1, una:1, unos:1, unas:1, el:1, la:1, los:1, las:1, y:1, e:1, en:1, a:1, al:1, por:1, personalizado:1, personalizada:1, personalizados:1, personalizadas:1, custom:1, diseno:1 };
+  var stopW = { san:1, para:1, con:1, de:1, del:1, tu:1, tus:1, mi:1, mis:1, un:1, una:1, unos:1, unas:1, el:1, la:1, los:1, las:1, y:1, e:1, en:1, a:1, al:1, por:1, personalizado:1, personalizada:1, personalizados:1, personalizadas:1, custom:1, diseno:1, dia:1, talla:1, size:1, ano:1, fit:1 };
   var tokens = rawTokens.filter(function(t){ return !stopW[t]; });
   if (!tokens.length) tokens = rawTokens;
   function tokenHit(hay, t){
+    if (t.length === 1 || /^\d+$/.test(t)) return hay.split(/[^a-z0-9]+/).indexOf(t) !== -1;
     if (hay.indexOf(t) !== -1) return true;
     if (/a$/.test(t) && hay.indexOf(t.slice(0, -1) + "o") !== -1) return true;
     if (/o$/.test(t) && hay.indexOf(t.slice(0, -1) + "a") !== -1) return true;
@@ -2217,7 +2230,7 @@ function doSearch(){
     return { p: p, s: tokens.length ? hayScore(hay) : 1 };
   });
   var extraCands = [];
-  function collectExtra(hay, html){ var s = hayScore(hay); if (s >= 1) extraCands.push({ s: s, html: html }); }
+  function collectExtra(hay, html, name){ var s = hayScore(hay); if (s >= 1) extraCands.push({ s: s, html: html, base: name ? normSearch(name.split(" — ")[0]) : "" }); }
   var partial = false;
   var hits = scored.filter(function(x){ return !tokens.length || x.s === tokens.length; })
     .sort(function(a, b){ return b.s - a.s; })
@@ -2228,16 +2241,16 @@ function doSearch(){
   if (tokens.length) {
     if (!cat || cat === "dtf") GARMENTS.forEach(function(g){
       if (g.use !== "dtf") return;
-      var hay = normSearch(g.name + " " + g.brand + " " + g.type + " " + g.fabric + " " + (g.desc || "") + " dtf estampado " + g.colors.map(function(c){ return c[0]; }).join(" "));
-      if (!hitBases[normSearch(g.name.split(" — ")[0])]) { var _mc = null; g.colors.forEach(function(c){ if (!_mc && tokenHit(normSearch(c[0]), tokens[0] || "") || (!_mc && tokens.some(function(t){ return tokenHit(normSearch(c[0]), t); }))) _mc = c[0]; }); collectExtra(hay, '<button class="sres-card" data-gfsearch="'+g.id+'"'+(_mc ? ' data-gfcolor="'+_mc+'"' : "")+'><b>'+g.name+'</b> <span>'+g.brand+' · '+g.fabric+(_mc ? " · Color: " + _mc : "")+' · Elige color y talla</span> <em>Estampados DTF · Precio por cotización</em></button>'); }
+      var hay = normSearch(g.name + " " + g.brand + " " + g.type + " " + g.fabric + " " + (g.desc || "") + " dtf estampado " + g.sizes.join(" ") + " " + g.colors.map(function(c){ return c[0]; }).join(" "));
+      if (!hitBases[normSearch(g.name.split(" — ")[0])]) { var _mc = null; g.colors.forEach(function(c){ if (!_mc && tokenHit(normSearch(c[0]), tokens[0] || "") || (!_mc && tokens.some(function(t){ return tokenHit(normSearch(c[0]), t); }))) _mc = c[0]; }); collectExtra(hay, '<button class="sres-card" data-gfsearch="'+g.id+'"'+(_mc ? ' data-gfcolor="'+_mc+'"' : "")+'><b>'+g.name+'</b> <span>'+g.brand+' · '+g.fabric+(_mc ? " · Color: " + _mc : "")+' · Elige color y talla</span> <em>Estampados DTF · Precio por cotización</em></button>', g.name); }
     });
     if (!cat || cat === "emb") EMB_GARMENTS.forEach(function(g){
-      var hay = normSearch(g.name + " " + g.brand + " " + g.type + " " + g.fabric + " " + (g.desc || "") + " bordado " + g.colors.map(function(c){ return c[0]; }).join(" "));
-      if (!hitBases[normSearch(g.name.split(" — ")[0])]) { var _mc2 = null; g.colors.forEach(function(c){ if (!_mc2 && tokens.some(function(t){ return tokenHit(normSearch(c[0]), t); })) _mc2 = c[0]; }); collectExtra(hay, '<button class="sres-card" data-ebsearch="'+g.id+'"'+(_mc2 ? ' data-ebcolor="'+_mc2+'"' : "")+'><b>'+g.name+'</b> <span>'+g.brand+' · '+g.fabric+(_mc2 ? " · Color: " + _mc2 : "")+' · Elige color y talla</span> <em>Bordado · Precio por cotización</em></button>'); }
+      var hay = normSearch(g.name + " " + g.brand + " " + g.type + " " + g.fabric + " " + (g.desc || "") + " bordado " + g.sizes.join(" ") + " " + g.colors.map(function(c){ return c[0]; }).join(" "));
+      if (!hitBases[normSearch(g.name.split(" — ")[0])]) { var _mc2 = null; g.colors.forEach(function(c){ if (!_mc2 && tokens.some(function(t){ return tokenHit(normSearch(c[0]), t); })) _mc2 = c[0]; }); collectExtra(hay, '<button class="sres-card" data-ebsearch="'+g.id+'"'+(_mc2 ? ' data-ebcolor="'+_mc2+'"' : "")+'><b>'+g.name+'</b> <span>'+g.brand+' · '+g.fabric+(_mc2 ? " · Color: " + _mc2 : "")+' · Elige color y talla</span> <em>Bordado · Precio por cotización</em></button>', g.name); }
     });
     if (!cat || cat === "p3d") PIECES3D.forEach(function(x){
       var hay = normSearch(x.name + " " + x.type + " " + x.use + " " + (x.desc || "") + " impresion 3d " + x.materials.join(" ") + " " + x.colors.map(function(c){ return c[0]; }).join(" "));
-      if (!hitBases[normSearch(x.name.split(" — ")[0])]) { var _mc3 = null; x.colors.forEach(function(c){ if (!_mc3 && tokens.some(function(t){ return tokenHit(normSearch(c[0]), t); })) _mc3 = c[0]; }); collectExtra(hay, '<button class="sres-card" data-tdsearch="'+x.id+'"'+(_mc3 ? ' data-tdcolor="'+_mc3+'"' : "")+'><b>'+x.name+'</b> <span>'+x.type+' · '+x.use+(_mc3 ? " · Color: " + _mc3 : "")+' · Elige material y color</span> <em>Impresión 3D · Precio por cotización</em></button>'); }
+      if (!hitBases[normSearch(x.name.split(" — ")[0])]) { var _mc3 = null; x.colors.forEach(function(c){ if (!_mc3 && tokens.some(function(t){ return tokenHit(normSearch(c[0]), t); })) _mc3 = c[0]; }); collectExtra(hay, '<button class="sres-card" data-tdsearch="'+x.id+'"'+(_mc3 ? ' data-tdcolor="'+_mc3+'"' : "")+'><b>'+x.name+'</b> <span>'+x.type+' · '+x.use+(_mc3 ? " · Color: " + _mc3 : "")+' · Elige material y color</span> <em>Impresión 3D · Precio por cotización</em></button>', x.name); }
     });
     if (tokens.indexOf("taza") !== -1 && (!cat || cat === "dtf" || cat === "p3d")) {
       collectExtra("taza", '<button class="sres-card" data-quotereq="Taza personalizada"><b>Taza personalizada — a tu medida</b> <span>Cuéntanos tu idea y te la cotizamos gratis</span> <em>Cotización gratis</em></button>');
@@ -2249,9 +2262,13 @@ function doSearch(){
       hits.forEach(function(p){ hitBases[normSearch(p.name.split(" — ")[0])] = 1; });
     }
     extraCands.sort(function(a, b){ return b.s - a.s; });
+    var seenExtra = {};
     extraCands.forEach(function(c){
       if (extraCount >= 18) return;
+      var kind = c.html.indexOf("data-ebsearch") !== -1 ? "eb" : c.html.indexOf("data-tdsearch") !== -1 ? "td" : "gf";
+      if (c.base && (hitBases[c.base] || seenExtra[kind + "|" + c.base])) return;
       if (anyFull && c.s !== tokens.length) return;
+      if (c.base) seenExtra[kind + "|" + c.base] = 1;
       extraCount++; extraCards += c.html;
     });
   }

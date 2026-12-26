@@ -2236,7 +2236,7 @@ function doSearch(){
   var extraCands = [];
   function collectExtra(hay, html, name){ var s = hayScore(hay); if (s >= 1) extraCands.push({ s: s, html: html, base: name ? normSearch(name.split(" — ")[0]) : "" }); }
   var partial = false;
-  var hits = scored.filter(function(x){ return !tokens.length || x.s === tokens.length; })
+  var hits = scored.filter(function(x){ return (!tokens.length && !infoTarget) || x.s === tokens.length; })
     .sort(function(a, b){ return b.s - a.s; })
     .map(function(x){ return x.p; });
   var hitBases = {}; hits.forEach(function(p){ hitBases[normSearch(p.name.split(" — ")[0])] = 1; });

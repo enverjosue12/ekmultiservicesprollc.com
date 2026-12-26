@@ -1331,9 +1331,9 @@ gfFill("gfTela", gfUnique("fabric", function(g){ return [g.fabric]; }));
 gfFill("gfFit", gfUnique("fit", function(g){ return [g.fit]; }));
 
 function finderMatch(qRaw, hayRaw){
-  var q = normSearch((qRaw || "").trim());
+  var q = normSearch((qRaw || "").trim()).replace(/-/g, " ");
   if (!q) return true;
-  var stopW = { para:1, con:1, de:1, del:1, tu:1, mi:1, un:1, una:1, el:1, la:1, los:1, las:1, y:1, en:1, a:1, al:1, por:1, personalizado:1, personalizada:1 };
+  var stopW = { para:1, con:1, de:1, del:1, tu:1, mi:1, un:1, una:1, el:1, la:1, los:1, las:1, y:1, en:1, a:1, al:1, por:1, personalizado:1, personalizada:1, custom:1, personalized:1, personalised:1, diseno:1, design:1, the:1, for:1, and:1, with:1, my:1, your:1, top:1, out:1, post:1, in:1, on:1, of:1, to:1, t:1, neck:1 };
   var tokens = q.split(/\s+/).map(stemSearch).filter(function(t){ return !stopW[t]; });
   if (!tokens.length) tokens = q.split(/\s+/).map(stemSearch);
   var hay = normSearch(hayRaw);
@@ -2177,7 +2177,7 @@ function stemSearch(w){
     pintor: "pintura", limpiar: "limpieza", apartamento: "casa", departamento: "casa", oficina: "casa",
     bano: "casa", techo: "casa", puerta: "casa", mascota: "perrito", abrigo: "chamarra",
     graduacion: "camisa", boda: "camisa", quinceanera: "camisa", halloween: "camisa",
-    madres: "regalo", padres: "regalo", valentin: "regalo", madre: "regalo", mama: "regalo", padre: "regalo", papa: "regalo", cumple: "regalo", quince: "camisa", nuevo: "regalo", shower: "nino", airbnb: "limpieza", restaurante: "empresa", salon: "empresa", barberia: "empresa", hombre: "camisa", deportiva: "camisa", deportivo: "camisa", interior: "habitacion", grande: "2xl", plus: "2xl" };
+    madres: "regalo", padres: "regalo", valentin: "regalo", madre: "regalo", mama: "regalo", padre: "regalo", papa: "regalo", cumple: "regalo", quince: "camisa", nuevo: "regalo", shower: "nino", airbnb: "limpieza", restaurante: "empresa", salon: "empresa", barberia: "empresa", hombre: "camisa", deportiva: "camisa", deportivo: "camisa", interior: "habitacion", grande: "2xl", plus: "2xl", shirt: "camisa", tshirt: "camisa", tee: "camisa", embroidery: "bordado", embroidered: "bordado", painting: "pintura", painter: "pintura", paint: "pintura", cleaning: "limpieza", clean: "limpieza", keychain: "llavero", hat: "gorra", cap: "gorra", sweatshirt: "hoodie", crewneck: "hoodie", crew: "hoodie", towel: "toalla", cotton: "algodon", polyester: "poliester", black: "negro", white: "blanco", red: "rojo", blue: "navy", azul: "navy", verde: "green", gray: "grey", gris: "grey", women: "mujer", woman: "mujer", men: "camisa", man: "camisa", kids: "nino", children: "nino", youth: "nino", gift: "regalo", team: "equipo", church: "empresa", school: "empresa", office: "casa", apartment: "casa", house: "casa", home: "casa", deep: "profunda", jersey: "camisa", name: "nombre", bag: "bolsa", sign: "letrero", plaque: "placa", stand: "soporte", holder: "soporte", controller: "control", watch: "reloj", planter: "maceta", construccion: "remodelacion", move: "limpieza" };
   /* Sinónimo primero: si se recorta el plural antes, "cumpleanos" queda
      "cumpleano" y "bebes" queda "beb", y el sinónimo nunca casa. */
   if (syn[w]) return syn[w];
@@ -2203,11 +2203,15 @@ function stemSearch(w){
   return w;
 }
 function doSearch(){
-  var q = normSearch($("searchInput").value.trim());
+  var q = normSearch($("searchInput").value.trim()).replace(/-/g, " ");
   var rawTokens = q ? q.split(/\s+/).map(stemSearch) : [];
-  var stopW = { san:1, para:1, con:1, de:1, del:1, tu:1, tus:1, mi:1, mis:1, un:1, una:1, unos:1, unas:1, el:1, la:1, los:1, las:1, y:1, e:1, en:1, a:1, al:1, por:1, personalizado:1, personalizada:1, personalizados:1, personalizadas:1, custom:1, diseno:1, dia:1, talla:1, size:1, ano:1, fit:1 };
-  var tokens = rawTokens.filter(function(t){ return !stopW[t]; });
-  if (!tokens.length) tokens = rawTokens;
+  var stopW = { san:1, para:1, con:1, de:1, del:1, tu:1, tus:1, mi:1, mis:1, un:1, una:1, unos:1, unas:1, el:1, la:1, los:1, las:1, y:1, e:1, en:1, a:1, al:1, por:1, personalizado:1, personalizada:1, personalizados:1, personalizadas:1, custom:1, diseno:1, design:1, dia:1, talla:1, size:1, ano:1, fit:1, the:1, for:1, and:1, with:1, my:1, your:1, top:1, out:1, post:1, personalized:1, personalised:1, in:1, on:1, of:1, to:1, t:1, neck:1 };
+  var infoCotizar = { precio:1, cuesta:1, cuestan:1, cuanto:1, vale:1, cotizacion:1, cotizar:1, price:1, cost:1, quote:1, how:1, much:1, foto:1, photo:1, picture:1, imagen:1, image:1, urgente:1, urgent:1, rush:1, rapido:1, tiempo:1, contacto:1, contact:1, correo:1, email:1 };
+  var infoEnvio = { envio:1, enviar:1, shipping:1, ship:1, delivery:1, entrega:1, recoger:1, pickup:1, ubicacion:1, donde:1, location:1, address:1 };
+  var infoTarget = rawTokens.some(function(t){ return infoEnvio[t]; }) ? "como-pedir"
+    : rawTokens.some(function(t){ return infoCotizar[t]; }) ? "cotizar" : null;
+  var tokens = rawTokens.filter(function(t){ return !stopW[t] && !infoCotizar[t] && !infoEnvio[t]; });
+  if (!tokens.length && !infoTarget) tokens = rawTokens;
   function tokenHit(hay, t){
     if (t.length === 1 || /^\d+$/.test(t)) return hay.split(/[^a-z0-9]+/).indexOf(t) !== -1;
     if (hay.indexOf(t) !== -1) return true;
@@ -2273,16 +2277,24 @@ function doSearch(){
     });
   }
   var grid = $("searchGrid");
-  if (!hits.length && !extraCount) {
+  var infoCard = infoTarget === "como-pedir"
+    ? '<button class="sres-card" data-info="como-pedir"><b>Recoges gratis en Utah o te lo enviamos</b> <span>Recoger en persona en Utah es gratis. Envío a todo Estados Unidos, por cotización. Impuesto de Utah 7.45% incluido en tu total cotizado.</span> <em>Cómo pedir · Cotización gratis</em></button>'
+    : infoTarget === "cotizar"
+    ? '<button class="sres-card" data-info="cotizar"><b>El precio te lo cotizamos gratis</b> <span>Cuéntanos tu idea — puedes adjuntar la foto o archivo de tu diseño — y te respondemos por correo con el precio y el tiempo estimado, antes de empezar.</span> <em>Cotización gratis · Sin compromiso</em></button>'
+    : "";
+  if (!hits.length && !extraCount && infoCard) {
+    grid.innerHTML = infoCard;
+  } else if (!hits.length && !extraCount) {
     grid.innerHTML = '<p style="color:var(--ink2)">Sin resultados para tu búsqueda. Prueba con una de estas palabras — o pide tu cotización gratis y lo hacemos a tu medida.</p><div class="suggestrow">' + ["camisa","gorra","soporte","llavero","bordado","pintura"].map(function(w){ return '<button type="button" class="suggestchip" data-suggest="'+w+'">'+w+'</button>'; }).join("") + '</div>';
   } else {
-    grid.innerHTML = hits.map(function(p){
+    grid.innerHTML = infoCard + hits.map(function(p){
       var c = CATS[p.cat];
       return '<button class="sres-card" data-goto="'+p.cat+'" data-pid="'+p.id+'"><b>'+p.name+'</b> <span>'+p.desc+'</span> <em>'+c.name+' · Precio por cotización</em></button>';
     }).join("") + extraCards;
   }
   var totalHits = hits.length + extraCount;
-  $("searchCount").textContent = partial && totalHits
+  $("searchCount").textContent = infoCard && !totalHits ? "Claro desde el inicio:"
+    : partial && totalHits
     ? "Sin resultados exactos para “" + $("searchInput").value.trim() + "” — esto es lo más parecido:"
     : totalHits + (totalHits === 1 ? " resultado" : " resultados") + (q ? ' para “'+$("searchInput").value.trim()+'”' : "");
   var res = $("searchResults");
@@ -2304,6 +2316,8 @@ $("searchInput").addEventListener("input", function(){ syncSearchChips(); clearT
    búsqueda vacía, elegir categoría lista esa categoría. */
 $("searchCat").addEventListener("change", function(){ var v = $("searchInput").value.trim(); if (v.length >= 2 || $("searchCat").value) doSearch(); else hideSearchResults(); syncScrollLock(); });
 $("searchGrid").addEventListener("click", function(e){
+  var inf = e.target.closest("[data-info]");
+  if (inf) { closePanels(); showView("home"); scrollToSection(inf.getAttribute("data-info")); return; }
   var sg = e.target.closest("[data-suggest]");
   if (sg) { $("searchCat").value = ""; $("searchInput").value = sg.getAttribute("data-suggest"); doSearch(); return; }
   var gfs = e.target.closest("[data-gfsearch]");
